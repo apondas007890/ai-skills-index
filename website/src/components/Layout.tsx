@@ -4,7 +4,7 @@ import { BookOpen, Compass, Github, Menu, Moon, PlusCircle, Search, Sun, X } fro
 import { REPO_GITHUB_URL } from '../lib/constants';
 import { fetchCatalogMeta } from '../lib/data';
 
-/** Crisp geometric architectural mark for SkillAtlas (matches favicon 1:1) */
+/** Crisp geometric Atlas Compass-Diamond mark for SkillAtlas (matches favicon.svg 1:1) */
 function SkillAtlasLogo({ className = 'h-7 w-7' }: { className?: string }) {
   return (
     <svg
@@ -16,16 +16,18 @@ function SkillAtlasLogo({ className = 'h-7 w-7' }: { className?: string }) {
     >
       <rect width="32" height="32" rx="7" fill="#2563EB" />
       <path
-        d="M9.5 11.75L16 8L22.5 11.75V20.25L16 24L9.5 20.25V11.75Z"
+        d="M16 6.5L23.5 16L16 25.5L8.5 16L16 6.5Z"
         stroke="#FFFFFF"
-        strokeWidth="1.75"
+        strokeWidth="2"
+        strokeLinejoin="round"
       />
       <path
-        d="M16 8V16M16 16L22.5 11.75M16 16L9.5 11.75M16 16V24"
+        d="M16 6.5V25.5M8.5 16H23.5"
         stroke="#93C5FD"
         strokeWidth="1.5"
+        strokeLinecap="round"
       />
-      <circle cx="16" cy="16" r="2.1" fill="#FFFFFF" />
+      <circle cx="16" cy="16" r="2.4" fill="#FFFFFF" />
     </svg>
   );
 }
