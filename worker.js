@@ -140,12 +140,13 @@ async function querySkillsFromD1(env, reqUrl) {
 
   const where = [];
   const params = [];
+  let cteSql = '';
   let joinFts = '';
 
   const ftsQuery = rawQuery.length >= 2 ? buildFtsQuery(rawQuery) : '';
   if (ftsQuery) {
-    joinFts =
-      'JOIN (SELECT id, bm25(skills_fts) AS fts_rank FROM skills_fts WHERE skills_fts MATCH ?) fts ON fts.id = s.id';
+    cteSql = 'WITH fts AS MATERIALIZED (SELECT id, bm25(skills_fts) AS fts_rank FROM skills_fts WHERE skills_fts MATCH ?) ';
+    joinFts = 'JOIN fts ON fts.id = s.id';
     params.push(ftsQuery);
   } else if (rawQuery) {
     const like = `%${rawQuery}%`;
@@ -213,6 +214,7 @@ async function querySkillsFromD1(env, reqUrl) {
   }
 
   const countSql = `
+    ${cteSql}
     SELECT COUNT(DISTINCT s.id) AS total
     FROM skills s
     JOIN repositories r ON r.id = s.repo_id
@@ -221,6 +223,7 @@ async function querySkillsFromD1(env, reqUrl) {
   `;
 
   const dataSql = `
+    ${cteSql}
     SELECT
       s.*,
       r.url AS repo_url,
