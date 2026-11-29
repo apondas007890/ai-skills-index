@@ -8,6 +8,8 @@
     "validate": "node scripts/validate-skills.mjs",
     "security": "node scripts/security-check.mjs",
     "build:index": "node scripts/build-index.mjs",
+    "db:seed": "node scripts/migrate-to-d1.mjs --sql-only",
+    "db:migrate": "node scripts/migrate-to-d1.mjs",
     "sync:stars": "node scripts/sync-github-stats.mjs",
     "dev": "npm run build:index && npm --prefix website run dev",
     "build": "npm run validate && npm run build:index && npm --prefix website run build",

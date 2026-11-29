@@ -127,6 +127,15 @@ export function SkillCard({
 
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <StatusBadge status={skill.status} size="xs" />
+          <span
+            className={
+              skill.tested
+                ? 'inline-flex items-center rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300'
+                : 'inline-flex items-center rounded-md border border-zinc-200 bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800/70 dark:text-zinc-400'
+            }
+          >
+            {skill.tested ? 'Hands-on Tested' : 'Repo Signals Only'}
+          </span>
           {primaryCat && (
             <Link
               to={`/category/${primaryCat.id}`}

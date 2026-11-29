@@ -8,7 +8,6 @@ import {
   Copy,
   Shield,
   Star,
-  Terminal,
 } from 'lucide-react';
 import { getCategoryById, getSkillById, skills } from '../lib/data';
 import { SECURITY_META } from '../lib/constants';
@@ -122,6 +121,15 @@ export function SkillDetailPage() {
                 {skill.name}
               </h1>
               <StatusBadge status={skill.status} />
+              <span
+                className={
+                  skill.tested
+                    ? 'inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    : 'inline-flex items-center rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800/70 dark:text-zinc-400'
+                }
+              >
+                {skill.tested ? 'Hands-on Tested' : 'Repo Signals Only'}
+              </span>
               {skill.stars !== null && (
                 <span className="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
                   <Star className="h-3.5 w-3.5 text-amber-500" />
@@ -180,19 +188,6 @@ export function SkillDetailPage() {
             >
               {copiedKey === 'name' ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
               {copiedKey === 'name' ? 'Copied Name' : 'Copy Name'}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => copyText('install', skill.install_command || `git clone ${skill.source}`)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-2 font-mono text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
-            >
-              {copiedKey === 'install' ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Terminal className="h-3.5 w-3.5" />}
-              {copiedKey === 'install'
-                ? 'Copied Command'
-                : skill.install_command
-                ? 'Copy Install'
-                : 'Copy git clone'}
             </button>
           </div>
         </div>
@@ -263,35 +258,14 @@ export function SkillDetailPage() {
             </div>
           </div>
 
-          {(skill.notes ||
-            (skill.installation && !skill.installation.startsWith('See the upstream repository'))) && (
+          {skill.notes && (
             <div className="surface-card rounded-2xl p-6">
-              {skill.installation && !skill.installation.startsWith('See the upstream repository') && (
-                <div>
-                  <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                    Installation
-                  </h2>
-                  <p className="mt-2 text-sm text-zinc-700 dark:text-zinc-300">
-                    <RichText text={skill.installation} />
-                  </p>
-                </div>
-              )}
-              {skill.notes && (
-                <div
-                  className={
-                    skill.installation && !skill.installation.startsWith('See the upstream repository')
-                      ? 'mt-5 border-t border-zinc-200 pt-5 dark:border-zinc-800'
-                      : ''
-                  }
-                >
-                  <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                    Personal notes
-                  </h2>
-                  <p className="mt-2 text-sm text-zinc-700 dark:text-zinc-300">
-                    <RichText text={skill.notes} />
-                  </p>
-                </div>
-              )}
+              <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                Personal notes
+              </h2>
+              <p className="mt-2 text-sm text-zinc-700 dark:text-zinc-300">
+                <RichText text={skill.notes} />
+              </p>
             </div>
           )}
         </div>
