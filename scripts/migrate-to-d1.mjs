@@ -142,13 +142,9 @@ console.log(`Generated ${SEED_FILE} (${repoMap.size} repositories, ${parsedSkill
 
 if (!sqlOnly) {
   const targetFlag = isRemote ? '--remote' : '--local';
-  const npxBin = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+  const execOpts = { stdio: 'inherit', shell: process.platform === 'win32' };
   console.log(`Applying schema and seed to D1 database "${DB_NAME}" (${targetFlag})...`);
-  execFileSync(npxBin, ['wrangler', 'd1', 'execute', DB_NAME, targetFlag, '--file', SCHEMA_FILE], {
-    stdio: 'inherit',
-  });
-  execFileSync(npxBin, ['wrangler', 'd1', 'execute', DB_NAME, targetFlag, '--file', SEED_FILE], {
-    stdio: 'inherit',
-  });
+  execFileSync('npx', ['wrangler', 'd1', 'execute', DB_NAME, targetFlag, '--yes', '--file', SCHEMA_FILE], execOpts);
+  execFileSync('npx', ['wrangler', 'd1', 'execute', DB_NAME, targetFlag, '--yes', '--file', SEED_FILE], execOpts);
   console.log('D1 migration complete.');
 }
