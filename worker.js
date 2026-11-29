@@ -25,8 +25,40 @@ function safeParseJson(raw, fallback) {
   }
 }
 
-function formatSkillRow(row) {
-  return {
+function computeMatchReason(skill, rawQuery) {
+  const q = (rawQuery || '').trim().toLowerCase();
+  if (!q) return undefined;
+  const tokens = q.split(/\s+/).filter((t) => t.length >= 2);
+  if (tokens.length === 0) return undefined;
+
+  const nameLower = skill.name.toLowerCase();
+  const descLower = skill.clean_description.toLowerCase();
+  const whatLower = (skill.what_it_does || '').toLowerCase();
+
+  for (const token of tokens) {
+    if (nameLower.includes(token)) {
+      return `Matched in name: "${skill.name}"`;
+    }
+    const matchedTag = skill.tags.find((t) => t.toLowerCase().includes(token));
+    if (matchedTag) {
+      return `Matched tag #${matchedTag}`;
+    }
+    const descIdx = descLower.indexOf(token);
+    if (descIdx !== -1) {
+      const start = Math.max(0, descIdx - 24);
+      const end = Math.min(skill.clean_description.length, descIdx + token.length + 40);
+      const snippet = skill.clean_description.slice(start, end).trim();
+      return `Matched in description: "...${snippet}..."`;
+    }
+    if (whatLower.includes(token)) {
+      return `Matched in capabilities`;
+    }
+  }
+  return `Matched via stemmed search for "${rawQuery.trim()}"`;
+}
+
+function formatSkillRow(row, rawQuery = '') {
+  const skill = {
     id: row.id,
     name: row.name,
     source: row.repo_url,
@@ -59,6 +91,12 @@ function formatSkillRow(row) {
     added: row.added,
     last_reviewed: row.last_reviewed,
   };
+
+  const matchReason = computeMatchReason(skill, rawQuery);
+  if (matchReason) {
+    skill.match_reason = matchReason;
+  }
+  return skill;
 }
 
 function buildFtsQuery(raw) {
@@ -87,6 +125,130 @@ function escapeXml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
+}
+
+async function querySkillsFromD1(env, reqUrl) {
+  const rawQuery = (reqUrl.searchParams.get('q') || '').trim();
+  const categories = splitParam(reqUrl.searchParams.get('category'));
+  const statuses = splitParam(reqUrl.searchParams.get('status'));
+  const securityLevels = splitParam(reqUrl.searchParams.get('security'));
+  const agents = splitParam(reqUrl.searchParams.get('agent'));
+  const tags = splitParam(reqUrl.searchParams.get('tag'));
+  const sort = (reqUrl.searchParams.get('sort') || (rawQuery ? 'relevance' : 'quality')).trim();
+  const limit = Math.min(Math.max(Number(reqUrl.searchParams.get('limit')) || 36, 1), 100);
+  const offset = Math.max(Number(reqUrl.searchParams.get('offset')) || 0, 0);
+
+  const where = [];
+  const params = [];
+  let joinFts = '';
+
+  const ftsQuery = rawQuery.length >= 2 ? buildFtsQuery(rawQuery) : '';
+  if (ftsQuery) {
+    joinFts = 'JOIN skills_fts fts ON fts.id = s.id';
+    where.push('skills_fts MATCH ?');
+    params.push(ftsQuery);
+  } else if (rawQuery) {
+    const like = `%${rawQuery}%`;
+    where.push('(s.name LIKE ? OR s.clean_description LIKE ? OR s.tags LIKE ?)');
+    params.push(like, like, like);
+  }
+
+  if (categories.length > 0) {
+    const catClauses = categories.map(() => '(s.primary_category = ? OR s.categories LIKE ?)');
+    where.push(`(${catClauses.join(' OR ')})`);
+    for (const c of categories) {
+      params.push(c, `%"${c}"%`);
+    }
+  }
+
+  if (statuses.length > 0) {
+    where.push(`s.status IN (${statuses.map(() => '?').join(',')})`);
+    params.push(...statuses);
+  }
+
+  if (securityLevels.length > 0) {
+    where.push(`s.security_status IN (${securityLevels.map(() => '?').join(',')})`);
+    params.push(...securityLevels);
+  }
+
+  if (agents.length > 0) {
+    where.push(
+      `EXISTS (SELECT 1 FROM skill_agents sa2 WHERE sa2.skill_id = s.id AND sa2.agent_name IN (${agents
+        .map(() => '?')
+        .join(',')}))`
+    );
+    params.push(...agents);
+  }
+
+  if (tags.length > 0) {
+    const tagClauses = tags.map(() => 's.tags LIKE ?');
+    where.push(`(${tagClauses.join(' OR ')})`);
+    for (const t of tags) {
+      params.push(`%"${t}"%`);
+    }
+  }
+
+  const whereSql = where.length > 0 ? `WHERE ${where.join(' AND ')}` : '';
+
+  let orderSql = 's.quality DESC, COALESCE(r.stars, 0) DESC';
+  switch (sort) {
+    case 'relevance':
+      orderSql = ftsQuery ? 'bm25(skills_fts), s.quality DESC' : 's.quality DESC, COALESCE(r.stars, 0) DESC';
+      break;
+    case 'stars':
+      orderSql = 'COALESCE(r.stars, -1) DESC, s.quality DESC';
+      break;
+    case 'added':
+      orderSql = 's.added DESC, s.quality DESC';
+      break;
+    case 'reviewed':
+      orderSql = 's.last_reviewed DESC, s.quality DESC';
+      break;
+    case 'name':
+      orderSql = 's.name COLLATE NOCASE ASC';
+      break;
+    default:
+      orderSql = 's.quality DESC, COALESCE(r.stars, 0) DESC';
+      break;
+  }
+
+  const countSql = `
+    SELECT COUNT(DISTINCT s.id) AS total
+    FROM skills s
+    JOIN repositories r ON r.id = s.repo_id
+    ${joinFts}
+    ${whereSql}
+  `;
+
+  const dataSql = `
+    SELECT
+      s.*,
+      r.url AS repo_url,
+      r.author AS author,
+      r.stars AS stars,
+      r.license AS license,
+      r.source_type AS source_type,
+      r.last_pushed AS last_pushed,
+      GROUP_CONCAT(DISTINCT sa.agent_name) AS agents
+    FROM skills s
+    JOIN repositories r ON r.id = s.repo_id
+    LEFT JOIN skill_agents sa ON sa.skill_id = s.id
+    ${joinFts}
+    ${whereSql}
+    GROUP BY s.id
+    ORDER BY ${orderSql}
+    LIMIT ? OFFSET ?
+  `;
+
+  const [countRow, dataRes] = await Promise.all([
+    env.DB.prepare(countSql).bind(...params).first(),
+    env.DB.prepare(dataSql).bind(...params, limit, offset).all(),
+  ]);
+
+  return {
+    total: Number(countRow?.total || 0),
+    skills: dataRes.results.map((r) => formatSkillRow(r, rawQuery)),
+  };
 }
 
 export default {
@@ -228,6 +390,48 @@ export default {
       }
     }
 
+    // Public machine-readable JSON API for AI coding agents
+    if (reqUrl.pathname === '/api/skills.json' && request.method === 'GET') {
+      if (!env.DB) {
+        return Response.json({ ok: false, error: 'D1 database binding (DB) is not configured.' }, { status: 503 });
+      }
+      try {
+        const { total, skills } = await querySkillsFromD1(env, reqUrl);
+        return Response.json(
+          {
+            schema: 'skillatlas.v1',
+            total,
+            count: skills.length,
+            skills: skills.map((s) => ({
+              id: s.id,
+              name: s.name,
+              clean_description: s.clean_description,
+              primary_category: s.primary_category,
+              compatible_agents: s.compatible_agents,
+              quality: s.quality,
+              status: s.status,
+              tested: s.tested,
+              security_status: s.security_status,
+              stars: s.stars,
+              source: s.source,
+              ...(s.match_reason ? { match_reason: s.match_reason } : {}),
+            })),
+          },
+          {
+            headers: {
+              'Access-Control-Allow-Origin': '*',
+              'Cache-Control': 'public, max-age=120',
+            },
+          }
+        );
+      } catch (err) {
+        return Response.json(
+          { ok: false, error: err instanceof Error ? err.message : 'D1 query failed.' },
+          { status: 500 }
+        );
+      }
+    }
+
     // D1-powered catalog API (no installation steps exposed)
     if (reqUrl.pathname === '/api/skills' && request.method === 'GET') {
       if (!env.DB) {
@@ -237,129 +441,13 @@ export default {
         );
       }
 
-      const rawQuery = (reqUrl.searchParams.get('q') || '').trim();
-      const categories = splitParam(reqUrl.searchParams.get('category'));
-      const statuses = splitParam(reqUrl.searchParams.get('status'));
-      const securityLevels = splitParam(reqUrl.searchParams.get('security'));
-      const agents = splitParam(reqUrl.searchParams.get('agent'));
-      const tags = splitParam(reqUrl.searchParams.get('tag'));
-      const sort = (reqUrl.searchParams.get('sort') || (rawQuery ? 'relevance' : 'quality')).trim();
-      const limit = Math.min(Math.max(Number(reqUrl.searchParams.get('limit')) || 36, 1), 100);
-      const offset = Math.max(Number(reqUrl.searchParams.get('offset')) || 0, 0);
-
       try {
-        const where = [];
-        const params = [];
-        let joinFts = '';
-
-        const ftsQuery = rawQuery ? buildFtsQuery(rawQuery) : '';
-        if (ftsQuery) {
-          joinFts = 'JOIN skills_fts fts ON fts.id = s.id';
-          where.push('skills_fts MATCH ?');
-          params.push(ftsQuery);
-        } else if (rawQuery) {
-          const like = `%${rawQuery}%`;
-          where.push('(s.name LIKE ? OR s.clean_description LIKE ? OR s.tags LIKE ?)');
-          params.push(like, like, like);
-        }
-
-        if (categories.length > 0) {
-          const catClauses = categories.map(() => '(s.primary_category = ? OR s.categories LIKE ?)');
-          where.push(`(${catClauses.join(' OR ')})`);
-          for (const c of categories) {
-            params.push(c, `%"${c}"%`);
-          }
-        }
-
-        if (statuses.length > 0) {
-          where.push(`s.status IN (${statuses.map(() => '?').join(',')})`);
-          params.push(...statuses);
-        }
-
-        if (securityLevels.length > 0) {
-          where.push(`s.security_status IN (${securityLevels.map(() => '?').join(',')})`);
-          params.push(...securityLevels);
-        }
-
-        if (agents.length > 0) {
-          where.push(
-            `EXISTS (SELECT 1 FROM skill_agents sa2 WHERE sa2.skill_id = s.id AND sa2.agent_name IN (${agents
-              .map(() => '?')
-              .join(',')}))`
-          );
-          params.push(...agents);
-        }
-
-        if (tags.length > 0) {
-          const tagClauses = tags.map(() => 's.tags LIKE ?');
-          where.push(`(${tagClauses.join(' OR ')})`);
-          for (const t of tags) {
-            params.push(`%"${t}"%`);
-          }
-        }
-
-        const whereSql = where.length > 0 ? `WHERE ${where.join(' AND ')}` : '';
-
-        let orderSql = 's.quality DESC, COALESCE(r.stars, 0) DESC';
-        switch (sort) {
-          case 'relevance':
-            orderSql = ftsQuery ? 'bm25(skills_fts), s.quality DESC' : 's.quality DESC, COALESCE(r.stars, 0) DESC';
-            break;
-          case 'stars':
-            orderSql = 'COALESCE(r.stars, -1) DESC, s.quality DESC';
-            break;
-          case 'added':
-            orderSql = 's.added DESC, s.quality DESC';
-            break;
-          case 'reviewed':
-            orderSql = 's.last_reviewed DESC, s.quality DESC';
-            break;
-          case 'name':
-            orderSql = 's.name COLLATE NOCASE ASC';
-            break;
-          default:
-            orderSql = 's.quality DESC, COALESCE(r.stars, 0) DESC';
-            break;
-        }
-
-        const countSql = `
-          SELECT COUNT(DISTINCT s.id) AS total
-          FROM skills s
-          JOIN repositories r ON r.id = s.repo_id
-          ${joinFts}
-          ${whereSql}
-        `;
-
-        const dataSql = `
-          SELECT
-            s.*,
-            r.url AS repo_url,
-            r.author AS author,
-            r.stars AS stars,
-            r.license AS license,
-            r.source_type AS source_type,
-            r.last_pushed AS last_pushed,
-            GROUP_CONCAT(DISTINCT sa.agent_name) AS agents
-          FROM skills s
-          JOIN repositories r ON r.id = s.repo_id
-          LEFT JOIN skill_agents sa ON sa.skill_id = s.id
-          ${joinFts}
-          ${whereSql}
-          GROUP BY s.id
-          ORDER BY ${orderSql}
-          LIMIT ? OFFSET ?
-        `;
-
-        const [countRow, dataRes] = await Promise.all([
-          env.DB.prepare(countSql).bind(...params).first(),
-          env.DB.prepare(dataSql).bind(...params, limit, offset).all(),
-        ]);
-
+        const { total, skills } = await querySkillsFromD1(env, reqUrl);
         return Response.json({
           ok: true,
-          total: Number(countRow?.total || 0),
-          count: dataRes.results.length,
-          skills: dataRes.results.map(formatSkillRow),
+          total,
+          count: skills.length,
+          skills,
         });
       } catch (err) {
         return Response.json(
@@ -408,6 +496,7 @@ export default {
           return Response.json({ ok: false, error: 'Skill not found.' }, { status: 404 });
         }
 
+        const skill = formatSkillRow(row);
         const { results: relatedRows } = await env.DB.prepare(
           `
           SELECT
@@ -431,10 +520,20 @@ export default {
           .bind(row.primary_category, id)
           .all();
 
+        const related = relatedRows.map((r) => {
+          const rel = formatSkillRow(r);
+          const sharedTags = rel.tags.filter((t) => skill.tags.includes(t)).slice(0, 2);
+          rel.related_reason =
+            sharedTags.length > 0
+              ? `Related via ${skill.primary_category} and ${sharedTags.map((t) => `#${t}`).join(', ')}`
+              : `Related in ${skill.primary_category}`;
+          return rel;
+        });
+
         return Response.json({
           ok: true,
-          skill: formatSkillRow(row),
-          related: relatedRows.map(formatSkillRow),
+          skill,
+          related,
         });
       } catch (err) {
         return Response.json(
@@ -447,10 +546,23 @@ export default {
     if (reqUrl.pathname === '/api/submit' && request.method === 'POST') {
       try {
         const body = await request.json();
+
+        // Honeypot trap — bots that fill hidden "website" field get a silent 200
+        if (String(body?.website || '').trim()) {
+          return Response.json({ ok: true, skipped: true });
+        }
+
         const skillUrl = String(body?.url || '').trim();
         const name = String(body?.name || '').trim();
         const description = String(body?.description || '').trim();
         const verifiedInfo = String(body?.verifiedInfo || '').trim();
+
+        if (skillUrl.length > 300 || name.length > 120 || description.length > 1000 || verifiedInfo.length > 200) {
+          return Response.json(
+            { ok: false, error: 'Input exceeds maximum allowed length.' },
+            { status: 400 }
+          );
+        }
 
         let parsed;
         try {
@@ -465,6 +577,33 @@ export default {
           return Response.json({ ok: false, error: 'Name and description are required.' }, { status: 400 });
         }
 
+        // Per-IP rate limit: max 3 submissions per hour via D1
+        if (env.DB) {
+          const clientIp = request.headers.get('CF-Connecting-IP') || 'unknown';
+          const oneHourAgo = Date.now() - 3600_000;
+          try {
+            await env.DB.prepare('DELETE FROM submission_rate_limits WHERE created_at < ?')
+              .bind(oneHourAgo)
+              .run();
+            const countRow = await env.DB.prepare(
+              'SELECT COUNT(*) AS cnt FROM submission_rate_limits WHERE ip = ? AND created_at >= ?'
+            )
+              .bind(clientIp, oneHourAgo)
+              .first();
+            if (Number(countRow?.cnt || 0) >= 3) {
+              return Response.json(
+                { ok: false, error: 'Rate limit exceeded (max 3 submissions per hour). Please try again later.' },
+                { status: 429 }
+              );
+            }
+            await env.DB.prepare('INSERT INTO submission_rate_limits (ip, created_at) VALUES (?, ?)')
+              .bind(clientIp, Date.now())
+              .run();
+          } catch {
+            // Do not block submission if rate-limit table check fails
+          }
+        }
+
         if (!env.GITHUB_TOKEN) {
           return Response.json(
             { ok: false, fallback: true, error: 'GITHUB_TOKEN secret is not configured on Worker.' },
@@ -476,7 +615,7 @@ export default {
           '### Skill Submission',
           `- **URL:** ${skillUrl}`,
           `- **Name:** ${name}`,
-          verifiedInfo ? `- **Verification:** ${verifiedInfo}` : '',
+          verifiedInfo ? `- **User-provided information:** ${verifiedInfo}` : '',
           '',
           '### Short Description',
           description,

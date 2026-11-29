@@ -51,6 +51,8 @@ export interface Skill {
   installation: string;
   notes: string;
   related_skills: string[];
+  match_reason?: string;
+  related_reason?: string;
 }
 
 export interface CategoryInfo {

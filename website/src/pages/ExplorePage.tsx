@@ -144,14 +144,15 @@ export function ExplorePage() {
     let cancelled = false;
     setLoading(true);
     const timer = setTimeout(() => {
+      const effectiveQuery = query.trim().length >= 2 ? query.trim() : '';
       fetchSkillsFromD1({
-        query,
+        query: effectiveQuery,
         categories: selectedCategories,
         statuses: selectedStatuses,
         security: selectedSecurity,
         agents: selectedAgents,
         tags: selectedTags,
-        sort: query.trim() && sort === 'quality' ? 'relevance' : sort,
+        sort: effectiveQuery && sort === 'quality' ? 'relevance' : sort,
         limit: visibleCount,
       })
         .then((res) => {

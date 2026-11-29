@@ -49,5 +49,13 @@ CREATE VIRTUAL TABLE IF NOT EXISTS skills_fts USING fts5(
   name,
   clean_description,
   what_it_does,
-  tags
+  tags,
+  tokenize='porter unicode61'
 );
+
+CREATE TABLE IF NOT EXISTS submission_rate_limits (
+  ip TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_rate_limits_ip_time ON submission_rate_limits(ip, created_at);

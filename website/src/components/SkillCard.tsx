@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ChevronRight, Star } from 'lucide-react';
+import { ArrowUpRight, Bookmark, ChevronRight, GitCompareArrows, Star } from 'lucide-react';
 import type { Skill } from '../types/skill';
 import { STATUS_META } from '../lib/constants';
 import { getCategoryById } from '../lib/data';
+import { useCompare } from '../lib/compare';
+import { useFavorites } from '../lib/favorites';
 import { StatusBadge } from './StatusBadge';
 import { CategoryIcon } from './CategoryIcon';
 import { RichText } from './RichText';
@@ -24,6 +26,10 @@ export function SkillCard({
 }) {
   const primaryCat = getCategoryById(skill.primary_category);
   const statusMeta = STATUS_META[skill.status] || STATUS_META['needs-review'];
+  const { isComparing, toggleCompare } = useCompare();
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const comparing = isComparing(skill.id);
+  const saved = isFavorite(skill.id);
 
   if (view === 'list') {
     return (
@@ -150,6 +156,12 @@ export function SkillCard({
         <p className="mt-2.5 line-clamp-3 text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400">
           <RichText text={skill.description} highlightQuery={highlightQuery} />
         </p>
+
+        {(skill.match_reason || skill.related_reason) && (
+          <p className="mt-2 truncate rounded-md bg-blue-50/80 px-2 py-1 text-[11px] font-medium text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
+            {skill.match_reason || skill.related_reason}
+          </p>
+        )}
       </div>
 
       <div className="border-t border-zinc-100 px-4 py-3 dark:border-zinc-800/80">
@@ -185,13 +197,43 @@ export function SkillCard({
             )}
           </div>
 
-          <Link
-            to={`/skill/${skill.id}`}
-            className="inline-flex shrink-0 items-center gap-0.5 text-[12px] font-semibold text-blue-600 hover:underline dark:text-blue-400"
-          >
-            Details
-            <ChevronRight className="h-3.5 w-3.5" />
-          </Link>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => toggleFavorite(skill.id)}
+              title={saved ? 'Remove from saved' : 'Save to shortlist'}
+              aria-label={saved ? `Remove ${skill.name} from saved` : `Save ${skill.name}`}
+              aria-pressed={saved}
+              className={`inline-flex items-center rounded-md border p-1 transition-colors ${
+                saved
+                  ? 'border-amber-400 bg-amber-50 text-amber-600 dark:border-amber-600 dark:bg-amber-950/50 dark:text-amber-400'
+                  : 'border-zinc-200 bg-white text-zinc-400 hover:text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:text-zinc-200'
+              }`}
+            >
+              <Bookmark className="h-3 w-3" />
+            </button>
+            <button
+              type="button"
+              onClick={() => toggleCompare(skill)}
+              title={comparing ? 'Remove from comparison' : 'Add to side-by-side compare'}
+              aria-label={comparing ? `Remove ${skill.name} from compare` : `Compare ${skill.name}`}
+              aria-pressed={comparing}
+              className={`inline-flex items-center rounded-md border p-1 transition-colors ${
+                comparing
+                  ? 'border-blue-500 bg-blue-50 text-blue-600 dark:border-blue-500 dark:bg-blue-950/50 dark:text-blue-400'
+                  : 'border-zinc-200 bg-white text-zinc-400 hover:text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:text-zinc-200'
+              }`}
+            >
+              <GitCompareArrows className="h-3 w-3" />
+            </button>
+            <Link
+              to={`/skill/${skill.id}`}
+              className="inline-flex shrink-0 items-center gap-0.5 text-[12px] font-semibold text-blue-600 hover:underline dark:text-blue-400"
+            >
+              Details
+              <ChevronRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </article>

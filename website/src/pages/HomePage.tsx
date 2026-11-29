@@ -117,7 +117,7 @@ export function HomePage() {
 
   useEffect(() => {
     const trimmed = query.trim();
-    if (!trimmed) {
+    if (trimmed.length < 2) {
       setLiveMatches([]);
       setLiveTotal(0);
       return;
@@ -136,7 +136,7 @@ export function HomePage() {
             setLiveTotal(0);
           }
         });
-    }, 180);
+    }, 250);
     return () => {
       cancelled = true;
       clearTimeout(timer);
@@ -263,7 +263,7 @@ export function HomePage() {
         )}
 
         {/* Live Search Preview */}
-        {query.trim() && (
+        {query.trim().length >= 2 && (
           <div className="surface-subtle mt-4 rounded-xl p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-zinc-600 dark:text-zinc-300">
@@ -292,6 +292,53 @@ export function HomePage() {
             )}
           </div>
         )}
+      </section>
+
+      {/* Curated Starter Stacks */}
+      <section className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            Starter Stacks
+          </h2>
+          <span className="text-xs text-zinc-500 dark:text-zinc-400">
+            Task-based bundles
+          </span>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[
+            {
+              title: 'Full-Stack React + UI Polish',
+              desc: 'UI critique, accessibility audits, Tailwind & React best practices.',
+              href: '/explore?category=design&q=ui',
+            },
+            {
+              title: 'SQL & Data Engineering',
+              desc: 'Query optimization, schema design, Postgres & analytics workflows.',
+              href: '/explore?q=sql',
+            },
+            {
+              title: 'Security & Code Review',
+              desc: 'Static analysis, vulnerability scanning, and pre-merge auditing.',
+              href: '/explore?category=security',
+            },
+          ].map((stack) => (
+            <Link
+              key={stack.title}
+              to={stack.href}
+              className="surface-card group rounded-xl p-4 transition-colors hover:border-blue-500"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-[13px] font-semibold text-zinc-900 group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
+                  {stack.title}
+                </h3>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-zinc-400 group-hover:text-blue-500" />
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                {stack.desc}
+              </p>
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* AI Tool & Category Filters */}

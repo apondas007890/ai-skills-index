@@ -15,6 +15,7 @@ export function SubmitSkillPage() {
   const [url, setUrl] = useState('');
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [verifying, setVerifying] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [verifyError, setVerifyError] = useState<string | null>(null);
@@ -150,6 +151,7 @@ export function SubmitSkillPage() {
           name: name.trim(),
           description: description.trim(),
           verifiedInfo: verifiedInfo || '',
+          website: honeypot,
         }),
       });
 
@@ -233,6 +235,7 @@ export function SubmitSkillPage() {
                   setVerifiedInfo(null);
                 }}
                 placeholder="https://github.com/owner/repo or https://..."
+                maxLength={300}
                 className="flex-1 rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 font-mono text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-blue-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-blue-500 dark:focus:bg-zinc-950"
               />
               <button
@@ -278,7 +281,20 @@ export function SubmitSkillPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Superpowers"
+              maxLength={120}
               className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-blue-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-blue-500 dark:focus:bg-zinc-950"
+            />
+          </div>
+
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="skill-website">Website</label>
+            <input
+              id="skill-website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
             />
           </div>
 
@@ -295,6 +311,7 @@ export function SubmitSkillPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="What does this skill do, and why is it useful?"
+              maxLength={1000}
               className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-blue-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-blue-500 dark:focus:bg-zinc-950"
             />
           </div>
