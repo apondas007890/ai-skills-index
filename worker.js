@@ -28,22 +28,29 @@ function safeParseJson(raw, fallback) {
 const STOP_WORDS = new Set([
   'a', 'an', 'the', 'of', 'in', 'on', 'at', 'for', 'to', 'with', 'and', 'or', 'is', 'are',
   'my', 'your', 'our', 'this', 'that', 'from', 'by', 'as', 'into', 'how', 'can', 'i',
-  'me', 'mess', 'slow', 'unfamiliar', 'problems', 'issues', 'things', 'way', 'help',
-  'find', 'fix', 'make', 'create', 'organize', 'review', 'analyze', 'automate', 'good', 'best',
+  'me', 'want', 'work', 'mess', 'slow', 'unfamiliar', 'problems', 'issues', 'things', 'way',
+  'help', 'find', 'fix', 'make', 'create', 'build', 'improve', 'generate', 'organize',
+  'review', 'analyze', 'automate', 'good', 'best', 'large', 'tasks',
 ]);
 
 const INTENT_SYNONYMS = {
   sql: ['database', 'postgres', 'sqlite', 'query', 'analytics'],
+  databases: ['sql', 'postgres', 'sqlite', 'database', 'neon'],
   queries: ['sql', 'database', 'query', 'postgres'],
   meeting: ['notes', 'summary', 'transcript', 'obsidian'],
   notes: ['markdown', 'obsidian', 'notion', 'knowledge', 'docs'],
   security: ['audit', 'vulnerability', 'appsec', 'scanner', 'owasp'],
   react: ['frontend', 'nextjs', 'ui', 'component', 'typescript'],
   components: ['react', 'ui', 'design', 'tailwind'],
+  accessibility: ['a11y', 'wcag', 'audit', 'ui', 'design'],
+  presentations: ['pptx', 'slides', 'deck', 'marp'],
+  plan: ['planning', 'workflow', 'roadmap', 'spec'],
+  planning: ['plan', 'workflow', 'files', 'spec'],
   browser: ['playwright', 'puppeteer', 'automation', 'scrape'],
   testing: ['test', 'tdd', 'qa', 'playwright', 'e2e'],
   binaries: ['reverse', 'binary', 'native', 'disassemble', 'android'],
   api: ['rest', 'graphql', 'openapi', 'endpoint', 'docs'],
+  rest: ['api', 'openapi', 'endpoint', 'backend'],
   documentation: ['docs', 'readme', 'markdown', 'openapi'],
   css: ['tailwind', 'ui', 'design', 'layout', 'styling'],
 };

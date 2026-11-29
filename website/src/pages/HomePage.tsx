@@ -201,11 +201,11 @@ export function HomePage() {
           </div>
 
           <h1 className="mt-3 min-w-0 break-words text-3xl font-bold tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-100">
-            The skills your agent is missing.
+            Discover AI agent skills for the work you want to do.
           </h1>
 
           <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Discover {totalSkills ? totalSkills.toLocaleString() : 'curated'} verified AI skills, MCP servers, and workflows across {activeCategories || 14} categories.
+            Explore {totalSkills ? totalSkills.toLocaleString() : 'curated'} curated skills, MCP servers, and workflows across {activeCategories || 14} categories — with transparent quality and security evidence.
           </p>
 
           {/* Centered Search Bar */}
@@ -406,6 +406,16 @@ export function HomePage() {
                 <span className="shrink-0 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">{cat.count}</span>
               </Link>
             ))}
+        </div>
+        <div className="surface-subtle mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3 text-xs text-zinc-600 dark:text-zinc-400">
+          <span>
+            <strong className="text-zinc-900 dark:text-zinc-100">Transparent Evidence:</strong>{' '}
+            Every card separates <span className="font-mono">Quality · Basis</span> (Hands-on Tested vs. Repo Signals),{' '}
+            <span className="font-mono">Security</span> (Reviewed vs. Unverified), and <span className="font-mono">Stars</span> (popularity, not quality).
+          </span>
+          <Link to="/about" className="shrink-0 font-semibold text-blue-600 hover:underline dark:text-blue-400">
+            How we evaluate
+          </Link>
         </div>
       </section>
 

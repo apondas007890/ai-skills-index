@@ -112,7 +112,7 @@ export function SkillCard({
           <div className="flex shrink-0 items-center gap-1.5">
             {skill.stars !== null && (
               <span
-                title={`${skill.stars.toLocaleString()} GitHub stars`}
+                title={`${skill.stars.toLocaleString()} GitHub stars (popularity, not quality)`}
                 className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
               >
                 <Star className="h-3 w-3 text-amber-500" />
