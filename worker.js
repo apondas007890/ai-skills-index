@@ -144,8 +144,8 @@ async function querySkillsFromD1(env, reqUrl) {
 
   const ftsQuery = rawQuery.length >= 2 ? buildFtsQuery(rawQuery) : '';
   if (ftsQuery) {
-    joinFts = 'JOIN skills_fts fts ON fts.id = s.id';
-    where.push('skills_fts MATCH ?');
+    joinFts =
+      'JOIN (SELECT id, bm25(skills_fts) AS fts_rank FROM skills_fts WHERE skills_fts MATCH ?) fts ON fts.id = s.id';
     params.push(ftsQuery);
   } else if (rawQuery) {
     const like = `%${rawQuery}%`;
@@ -193,7 +193,7 @@ async function querySkillsFromD1(env, reqUrl) {
   let orderSql = 's.quality DESC, COALESCE(r.stars, 0) DESC';
   switch (sort) {
     case 'relevance':
-      orderSql = ftsQuery ? 'bm25(skills_fts), s.quality DESC' : 's.quality DESC, COALESCE(r.stars, 0) DESC';
+      orderSql = ftsQuery ? 'MIN(fts.fts_rank) ASC, s.quality DESC' : 's.quality DESC, COALESCE(r.stars, 0) DESC';
       break;
     case 'stars':
       orderSql = 'COALESCE(r.stars, -1) DESC, s.quality DESC';

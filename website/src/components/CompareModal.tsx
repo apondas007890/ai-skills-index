@@ -24,8 +24,8 @@ export function CompareModal() {
     <>
       {/* Floating Compare Tray */}
       {!modalOpen && (
-        <div className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-zinc-200 bg-white/95 px-4 py-2.5 shadow-xl backdrop-blur dark:border-zinc-700 dark:bg-zinc-900/95">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-800 dark:text-zinc-100">
+        <div className="fixed bottom-4 left-1/2 z-40 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2.5 rounded-2xl border border-zinc-200 bg-white/95 px-3.5 py-2.5 shadow-xl backdrop-blur sm:gap-3 sm:px-4 dark:border-zinc-700 dark:bg-zinc-900/95">
+          <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-zinc-800 dark:text-zinc-100">
             <GitCompareArrows className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             Compare ({items.length}/3)
           </span>
@@ -33,14 +33,14 @@ export function CompareModal() {
             {items.map((s) => (
               <span
                 key={s.id}
-                className="inline-flex items-center gap-1 rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                className="inline-flex max-w-[140px] items-center gap-1 rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
               >
-                {s.name}
+                <span className="truncate">{s.name}</span>
                 <button
                   type="button"
                   onClick={() => toggleCompare(s)}
                   aria-label={`Remove ${s.name} from comparison`}
-                  className="text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                  className="shrink-0 text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -51,14 +51,14 @@ export function CompareModal() {
             type="button"
             disabled={items.length < 2}
             onClick={() => setModalOpen(true)}
-            className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="shrink-0 whitespace-nowrap rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {items.length < 2 ? 'Select 1 more' : 'Compare Side-by-Side'}
+            {items.length < 2 ? 'Select 1 more' : 'Compare'}
           </button>
           <button
             type="button"
             onClick={clearCompare}
-            className="text-xs text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+            className="shrink-0 whitespace-nowrap text-xs text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
           >
             Clear
           </button>
