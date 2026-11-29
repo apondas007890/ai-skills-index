@@ -14,6 +14,7 @@ import type { Skill } from '../types/skill';
 import { SECURITY_META } from '../lib/constants';
 import { usePageSeo } from '../lib/seo';
 import { StatusBadge } from '../components/StatusBadge';
+import { AgentBadge } from '../components/AgentBadge';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { SkillCard, formatStars } from '../components/SkillCard';
 import { RichText } from '../components/RichText';
@@ -174,17 +175,17 @@ export function SkillDetailPage() {
               <RichText text={skill.description} />
             </p>
 
-            <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="mr-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            <div className="flex flex-wrap items-center gap-2 pt-1.5">
+              <span className="mr-0.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
                 Works with:
               </span>
               {skill.compatible_agents.map((ag) => (
                 <Link
                   key={ag}
                   to={`/explore?agent=${encodeURIComponent(ag)}`}
-                  className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-700 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                  className="transition-opacity hover:opacity-80"
                 >
-                  {ag}
+                  <AgentBadge agent={ag} />
                 </Link>
               ))}
             </div>
@@ -272,7 +273,7 @@ export function SkillDetailPage() {
                   ))}
                 </ul>
               ) : (
-                <p className="mt-2.5 text-sm text-zinc-500">None recorded.</p>
+                <p className="mt-2.5 text-sm text-zinc-500 dark:text-zinc-400">No limitations documented.</p>
               )}
             </div>
 

@@ -7,15 +7,16 @@
 @layer base {
   :root {
     --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    --bg-page: #f7f8fa;
+    --bg-page: #f6f7f9;
     --bg-surface: #ffffff;
-    --bg-subtle: #f1f3f6;
-    --border-subtle: #e2e6ed;
-    --border-strong: #c8cfd9;
-    --text-primary: #101217;
-    --text-secondary: #475061;
-    --text-muted: #6e7788;
+    --bg-subtle: #eef1f5;
+    --border-subtle: #d8dee8;
+    --border-strong: #b6c0d0;
+    --text-primary: #0f131a;
+    --text-secondary: #3b4252;
+    --text-muted: #596275;
     --accent: #2563eb;
 
     font-family: var(--font-sans);
@@ -41,6 +42,10 @@
 
   code, pre, kbd, .font-mono {
     font-family: var(--font-mono);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
   }
 
   html {
@@ -81,16 +86,25 @@
 .surface-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 
 .surface-card:hover {
   border-color: var(--border-strong);
-  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 16px -8px rgba(15, 19, 26, 0.12);
+  transform: translateY(-2px);
 }
 
 :root.dark .surface-card:hover {
-  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-card,
+  .surface-card:hover {
+    transition: none;
+    transform: none;
+  }
 }
 
 .surface-subtle {

@@ -385,7 +385,7 @@ export function HomePage() {
             All {activeCategories || categories.length} categories <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
-        <div className="grid gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {[...categories]
             .filter((c) => c.count > 0)
             .sort((a, b) => b.count - a.count)
@@ -394,15 +394,16 @@ export function HomePage() {
               <Link
                 key={cat.id}
                 to={`/category/${cat.id}`}
-                className="surface-card group flex items-center justify-between gap-2 rounded-xl px-3 py-2.5"
+                title={cat.name}
+                className="surface-card group flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5"
               >
                 <span className="flex min-w-0 items-center gap-2">
                   <CategoryIcon name={cat.icon} className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400" />
-                  <span className="truncate text-xs font-medium text-zinc-800 group-hover:text-blue-600 dark:text-zinc-200 dark:group-hover:text-blue-400">
+                  <span className="text-xs font-medium text-zinc-800 group-hover:text-blue-600 dark:text-zinc-200 dark:group-hover:text-blue-400">
                     {cat.name}
                   </span>
                 </span>
-                <span className="shrink-0 font-mono text-[11px] text-zinc-400">{cat.count}</span>
+                <span className="shrink-0 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">{cat.count}</span>
               </Link>
             ))}
         </div>

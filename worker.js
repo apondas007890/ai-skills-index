@@ -575,13 +575,38 @@ export default {
           .bind(row.primary_category, id)
           .all();
 
+        const CATEGORY_NAMES = {
+          coding: 'Coding & Development',
+          agents: 'AI & Agents',
+          mcp: 'MCP Servers & Tools',
+          security: 'Security & Auditing',
+          devops: 'DevOps & Cloud',
+          design: 'UI/UX & Design',
+          automation: 'Automation & Scraping',
+          research: 'Research & Science',
+          'image-video': 'Image & Video',
+          youtube: 'YouTube & Content',
+          'audio-music': 'Audio & Music',
+          business: 'Business & Marketing',
+          productivity: 'Productivity & Docs',
+          other: 'Other',
+        };
+        const catLabel = CATEGORY_NAMES[skill.primary_category] || skill.primary_category;
+
         const related = relatedRows.map((r) => {
           const rel = formatSkillRow(r);
           const sharedTags = rel.tags.filter((t) => skill.tags.includes(t)).slice(0, 2);
-          rel.related_reason =
-            sharedTags.length > 0
-              ? `Related via ${skill.primary_category} and ${sharedTags.map((t) => `#${t}`).join(', ')}`
-              : `Related in ${skill.primary_category}`;
+          const sharedAgents = rel.compatible_agents
+            .filter((a) => skill.compatible_agents.includes(a))
+            .slice(0, 2);
+          const parts = [`Shared domain: ${catLabel}`];
+          if (sharedTags.length > 0) {
+            parts.push(sharedTags.map((t) => `#${t}`).join(', '));
+          }
+          if (sharedAgents.length > 0) {
+            parts.push(`supports ${sharedAgents.join(', ')}`);
+          }
+          rel.related_reason = parts.join(' · ');
           return rel;
         });
 
