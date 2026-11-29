@@ -12,7 +12,6 @@ export default defineConfig({
         manualChunks: {
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
           'vendor-icons': ['lucide-react'],
-          'skills-data': ['./src/data/skills.json', './src/data/categories.json', './src/data/tags.json'],
         },
       },
     },

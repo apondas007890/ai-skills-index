@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { BookOpen, Compass, Github, Menu, Moon, PlusCircle, Search, Sun, X } from 'lucide-react';
 import { REPO_GITHUB_URL } from '../lib/constants';
-import { skills } from '../lib/data';
+import { fetchCatalogMeta } from '../lib/data';
 
 /** Crisp geometric architectural mark for SkillAtlas (matches favicon 1:1) */
 function SkillAtlasLogo({ className = 'h-7 w-7' }: { className?: string }) {
@@ -38,7 +38,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
   });
   const [quickQuery, setQuickQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [totalSkills, setTotalSkills] = useState<number | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    fetchCatalogMeta().then((m) => setTotalSkills(m.totalSkills));
+  }, []);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -136,9 +141,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
               >
                 <Compass className="h-3.5 w-3.5" />
                 Browse
-                <span className="ml-0.5 rounded-md bg-zinc-200/80 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-                  {skills.length}
-                </span>
+                {totalSkills !== null && (
+                  <span className="ml-0.5 rounded-md bg-zinc-200/80 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                    {totalSkills}
+                  </span>
+                )}
               </NavLink>
               <NavLink
                 to="/submit"
@@ -239,7 +246,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 <Compass className="h-4 w-4" />
-                Browse All ({skills.length})
+                Browse All{totalSkills !== null ? ` (${totalSkills})` : ''}
               </Link>
               <Link
                 to="/submit"

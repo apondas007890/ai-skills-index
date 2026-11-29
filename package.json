@@ -11,8 +11,8 @@
     "db:seed": "node scripts/migrate-to-d1.mjs --sql-only",
     "db:migrate": "node scripts/migrate-to-d1.mjs",
     "sync:stars": "node scripts/sync-github-stats.mjs",
-    "dev": "npm run build:index && npm --prefix website run dev",
-    "build": "npm run validate && npm run build:index && npm --prefix website run build",
+    "dev": "npm --prefix website run dev",
+    "build": "npm --prefix website run build",
     "preview": "npm --prefix website run preview"
   },
   "devDependencies": {

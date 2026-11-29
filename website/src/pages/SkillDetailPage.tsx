@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -9,7 +9,8 @@ import {
   Shield,
   Star,
 } from 'lucide-react';
-import { getCategoryById, getSkillById, skills } from '../lib/data';
+import { fetchSkillByIdFromD1, getCategoryById } from '../lib/data';
+import type { Skill } from '../types/skill';
 import { SECURITY_META } from '../lib/constants';
 import { usePageSeo } from '../lib/seo';
 import { StatusBadge } from '../components/StatusBadge';
@@ -20,16 +21,45 @@ import { RichText } from '../components/RichText';
 export function SkillDetailPage() {
   const { skillId } = useParams<{ skillId: string }>();
   const navigate = useNavigate();
-  const skill = skillId ? getSkillById(skillId) : undefined;
+  const [skill, setSkill] = useState<Skill | null>(null);
+  const [relatedSkills, setRelatedSkills] = useState<Skill[]>([]);
+  const [loading, setLoading] = useState(true);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!skillId) {
+      setLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setLoading(true);
+    fetchSkillByIdFromD1(skillId)
+      .then((res) => {
+        if (cancelled) return;
+        setSkill(res.skill);
+        setRelatedSkills(res.related);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setSkill(null);
+          setRelatedSkills([]);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [skillId]);
+
   usePageSeo({
-    title: skill ? `${skill.name} — AI Agent Skill` : 'Skill Not Found',
+    title: skill ? `${skill.name} — AI Agent Skill` : loading ? 'Loading Skill' : 'Skill Not Found',
     description: skill
       ? `${skill.description} Quality ${skill.quality}/10, ${skill.security} security, compatible with ${skill.compatible_agents.slice(0, 4).join(', ')}.`
       : 'The requested AI skill was not found on SkillAtlas.',
     path: skill ? `/skill/${skill.id}` : '/explore',
-    noindex: !skill,
+    noindex: !loading && !skill,
     jsonLd: skill
       ? {
           '@context': 'https://schema.org',
@@ -54,6 +84,14 @@ export function SkillDetailPage() {
     setTimeout(() => setCopiedKey(null), 1800);
   };
 
+  if (loading) {
+    return (
+      <div className="surface-card rounded-2xl p-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
+        Loading skill details...
+      </div>
+    );
+  }
+
   if (!skill) {
     return (
       <div className="surface-card rounded-2xl p-10 text-center">
@@ -70,16 +108,7 @@ export function SkillDetailPage() {
 
   const primaryCat = getCategoryById(skill.primary_category);
   const securityMeta = SECURITY_META[skill.security];
-  const related = skill.related_skills
-    .map((id) => getSkillById(id))
-    .filter((s): s is NonNullable<typeof s> => Boolean(s));
-
-  const fallbackRelated =
-    related.length > 0
-      ? related
-      : skills
-          .filter((s) => s.id !== skill.id && s.primary_category === skill.primary_category)
-          .slice(0, 3);
+  const fallbackRelated = relatedSkills;
 
   return (
     <div className="animate-fade-up space-y-8">

@@ -7,7 +7,7 @@ import {
   Loader2,
   ShieldCheck,
 } from 'lucide-react';
-import { skills } from '../lib/data';
+import { checkDuplicateUrlInD1 } from '../lib/data';
 import { REPO_GITHUB_URL } from '../lib/constants';
 import { usePageSeo } from '../lib/seo';
 
@@ -57,10 +57,10 @@ export function SubmitSkillPage() {
       return;
     }
 
-    const normalized = url.trim().replace(/\/+$/, '').toLowerCase();
-    const duplicate = skills.find((s) => s.source.replace(/\/+$/, '').toLowerCase() === normalized);
-    if (duplicate) {
-      setVerifyError(`Already indexed as "${duplicate.name}".`);
+    const normalized = url.trim().replace(/\/+$/, '');
+    const dup = await checkDuplicateUrlInD1(normalized);
+    if (dup.exists) {
+      setVerifyError(`Already indexed as "${dup.skillName || 'an existing skill'}".`);
       return;
     }
 

@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ChevronDown, Search } from 'lucide-react';
-import { getCategoryById, skills } from '../lib/data';
-import { filterAndSortSkills, type SortOption } from '../lib/search';
+import { fetchSkillsFromD1, getCategoryById } from '../lib/data';
+import type { SortOption } from '../lib/search';
+import type { Skill } from '../types/skill';
 import { usePageSeo } from '../lib/seo';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { SkillCard } from '../components/SkillCard';
@@ -13,20 +14,46 @@ export function CategoryPage() {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortOption>('quality');
   const [visibleCount, setVisibleCount] = useState(36);
+  const [matchingSkills, setMatchingSkills] = useState<Skill[]>([]);
+  const [totalCount, setTotalCount] = useState(0);
+  const [loading, setLoading] = useState(true);
 
-  const matchingSkills = useMemo(() => {
-    if (!category) return [];
-    return filterAndSortSkills(skills, {
+  useEffect(() => {
+    if (!category) {
+      setLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setLoading(true);
+    fetchSkillsFromD1({
       query,
       categories: [category.id],
       sort,
-    });
-  }, [category, query, sort]);
+      limit: visibleCount,
+    })
+      .then((res) => {
+        if (cancelled) return;
+        setMatchingSkills(res.skills);
+        setTotalCount(res.total);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setMatchingSkills([]);
+          setTotalCount(0);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [category, query, sort, visibleCount]);
 
   usePageSeo({
     title: category ? `${category.name} AI Skills` : 'Category Not Found',
     description: category
-      ? `${category.description} Explore ${matchingSkills.length} curated ${category.name} skills on SkillAtlas.`
+      ? `${category.description} Explore ${totalCount || ''} curated ${category.name} skills on SkillAtlas.`
       : 'The requested skill category was not found on SkillAtlas.',
     path: category ? `/category/${category.id}` : '/explore',
     noindex: !category,
@@ -37,7 +64,7 @@ export function CategoryPage() {
           name: `${category.name} — SkillAtlas`,
           description: category.description,
           url: `https://skillatlas.apondas007890.workers.dev/category/${category.id}`,
-          numberOfItems: matchingSkills.length,
+          numberOfItems: totalCount,
         }
       : undefined,
   });
@@ -94,7 +121,7 @@ export function CategoryPage() {
             </div>
           </div>
           <span className="surface-subtle shrink-0 rounded-lg px-3 py-1.5 font-mono text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-            {matchingSkills.length} skill(s)
+            {loading ? 'Loading...' : `${totalCount} skill(s)`}
           </span>
         </div>
 
@@ -130,21 +157,25 @@ export function CategoryPage() {
         </div>
       </section>
 
-      {matchingSkills.length > 0 ? (
+      {loading && matchingSkills.length === 0 ? (
+        <div className="surface-card rounded-2xl p-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
+          Loading category skills from Cloudflare D1...
+        </div>
+      ) : matchingSkills.length > 0 ? (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {matchingSkills.slice(0, visibleCount).map((skill) => (
               <SkillCard key={skill.id} skill={skill} />
             ))}
           </div>
-          {matchingSkills.length > visibleCount && (
+          {totalCount > visibleCount && (
             <div className="flex justify-center pt-4">
               <button
                 type="button"
                 onClick={() => setVisibleCount((c) => c + 36)}
                 className="surface-card rounded-xl px-6 py-2.5 text-[13px] font-semibold text-zinc-800 hover:border-blue-500 hover:text-blue-600 dark:text-zinc-200 dark:hover:text-blue-400"
               >
-                Show more ({(matchingSkills.length - visibleCount).toLocaleString()} remaining)
+                Show more ({(totalCount - visibleCount).toLocaleString()} remaining)
               </button>
             </div>
           )}

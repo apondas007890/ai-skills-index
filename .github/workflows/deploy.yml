@@ -39,15 +39,10 @@ jobs:
       - name: Install website dependencies
         run: npm ci --prefix website
 
-      - name: Sync live GitHub stars and repo activity
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run sync:stars
-
-      - name: Validate skills, security check, and build static site
+      - name: Build static site
         env:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
-        run: npm run security && npm run build
+        run: npm run build
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5

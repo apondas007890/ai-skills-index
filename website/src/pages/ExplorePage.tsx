@@ -1,12 +1,27 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ChevronDown, LayoutGrid, List, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
-import { allAgents, allSourceTypes, categories, skills, tags } from '../lib/data';
+import {
+  defaultCategories,
+  fetchCatalogMeta,
+  fetchSkillsFromD1,
+  type CatalogMeta,
+} from '../lib/data';
 import { SECURITY_META, STATUS_META } from '../lib/constants';
-import { filterAndSortSkills, type SortOption } from '../lib/search';
+import type { SortOption } from '../lib/search';
 import { usePageSeo } from '../lib/seo';
-import type { SecurityLevel, SkillStatus, SourceType } from '../types/skill';
+import type { SecurityLevel, Skill, SkillStatus, SourceType } from '../types/skill';
 import { SkillCard } from '../components/SkillCard';
+
+const ALL_SOURCE_TYPES: SourceType[] = [
+  'github',
+  'website',
+  'docs',
+  'blog',
+  'directory',
+  'social',
+  'other',
+];
 
 const STATUS_ORDER: SkillStatus[] = [
   'excellent', 'good', 'promising', 'experimental', 'neutral', 'needs-review', 'bad', 'risky', 'archived',
@@ -58,10 +73,23 @@ export function ExplorePage() {
     const n = Number(searchParams.get('n'));
     return Number.isFinite(n) && n >= 36 ? n : 36;
   });
+  const [meta, setMeta] = useState<CatalogMeta | null>(null);
+  const [results, setResults] = useState<Skill[]>([]);
+  const [totalResults, setTotalResults] = useState(0);
+  const [loading, setLoading] = useState(true);
+
+  const categories = meta?.categories || defaultCategories;
+  const allAgents = meta?.agents || [];
+  const tags = meta?.tags || [];
+  const totalSkills = meta?.totalSkills || 0;
+
+  useEffect(() => {
+    fetchCatalogMeta().then(setMeta);
+  }, []);
 
   usePageSeo({
     title: query.trim() ? `Search: ${query.trim()} — Browse AI Skills` : 'Browse AI Skills',
-    description: `Search and filter ${skills.length.toLocaleString()} curated AI agent skills by category, compatible agent, security rating, and quality score.`,
+    description: `Search and filter ${totalSkills ? totalSkills.toLocaleString() : 'curated'} AI agent skills by category, compatible agent, security rating, and quality score.`,
     path: '/explore',
     noindex: Boolean(
       query.trim() ||
@@ -112,20 +140,45 @@ export function ExplorePage() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const results = useMemo(
-    () =>
-      filterAndSortSkills(skills, {
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    const timer = setTimeout(() => {
+      fetchSkillsFromD1({
         query,
         categories: selectedCategories,
         statuses: selectedStatuses,
-        securityLevels: selectedSecurity,
+        security: selectedSecurity,
         agents: selectedAgents,
         tags: selectedTags,
-        sourceTypes: selectedSources,
         sort: query.trim() && sort === 'quality' ? 'relevance' : sort,
-      }),
-    [query, selectedCategories, selectedStatuses, selectedSecurity, selectedAgents, selectedTags, selectedSources, sort]
-  );
+        limit: visibleCount,
+      })
+        .then((res) => {
+          if (cancelled) return;
+          const filtered =
+            selectedSources.length > 0
+              ? res.skills.filter((s) => selectedSources.includes(s.source_type))
+              : res.skills;
+          setResults(filtered);
+          setTotalResults(selectedSources.length > 0 ? filtered.length : res.total);
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setResults([]);
+            setTotalResults(0);
+          }
+        })
+        .finally(() => {
+          if (!cancelled) setLoading(false);
+        });
+    }, query ? 150 : 0);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [query, selectedCategories, selectedStatuses, selectedSecurity, selectedAgents, selectedTags, selectedSources, sort, visibleCount]);
 
   const activeFilterCount =
     selectedCategories.length +
@@ -193,8 +246,6 @@ export function ExplorePage() {
         </h3>
         <div className="space-y-1">
           {STATUS_ORDER.map((status) => {
-            const count = skills.filter((s) => s.status === status).length;
-            if (count === 0 && !selectedStatuses.includes(status)) return null;
             const meta = STATUS_META[status];
             return (
               <label
@@ -210,7 +261,6 @@ export function ExplorePage() {
                   />
                   <span>{meta.label}</span>
                 </span>
-                <span className="font-mono text-[11px] text-zinc-400">{count}</span>
               </label>
             );
           })}
@@ -276,7 +326,7 @@ export function ExplorePage() {
           Source type
         </h3>
         <div className="flex flex-wrap gap-1.5">
-          {allSourceTypes.map((st) => {
+          {ALL_SOURCE_TYPES.map((st) => {
             const active = selectedSources.includes(st);
             return (
               <button
@@ -331,8 +381,8 @@ export function ExplorePage() {
             Browse Skills
           </h1>
           <p aria-live="polite" className="mt-1 text-[13px] text-zinc-500 dark:text-zinc-400">
-            Showing <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100">{results.length.toLocaleString()}</span> of{' '}
-            <span className="font-mono">{skills.length.toLocaleString()}</span> curated skills
+            Showing <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100">{totalResults.toLocaleString()}</span> of{' '}
+            <span className="font-mono">{totalSkills.toLocaleString()}</span> curated skills
           </p>
         </div>
 
@@ -475,7 +525,11 @@ export function ExplorePage() {
             </div>
           )}
 
-          {results.length > 0 ? (
+          {loading && results.length === 0 ? (
+            <div className="surface-card rounded-2xl p-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
+              Loading skills from Cloudflare D1...
+            </div>
+          ) : results.length > 0 ? (
             <>
               <div
                 className={
@@ -488,14 +542,14 @@ export function ExplorePage() {
                   <SkillCard key={skill.id} skill={skill} view={view} highlightQuery={query} />
                 ))}
               </div>
-              {results.length > visibleCount && (
+              {totalResults > visibleCount && (
                 <div className="flex justify-center pt-4">
                   <button
                     type="button"
                     onClick={() => setVisibleCount((c) => c + 36)}
                     className="surface-card rounded-xl px-6 py-2.5 text-[13px] font-semibold text-zinc-800 hover:border-blue-500 hover:text-blue-600 dark:text-zinc-200 dark:hover:text-blue-400"
                   >
-                    Show more ({(results.length - visibleCount).toLocaleString()} remaining)
+                    Show more ({(totalResults - visibleCount).toLocaleString()} remaining)
                   </button>
                 </div>
               )}

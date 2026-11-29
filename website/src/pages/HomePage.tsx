@@ -1,8 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Bot, Search, SlidersHorizontal, Star, X } from 'lucide-react';
-import { allAgents, categories, skills, tags } from '../lib/data';
-import { filterAndSortSkills } from '../lib/search';
+import {
+  defaultCategories,
+  fetchCatalogMeta,
+  fetchSkillsFromD1,
+  type CatalogMeta,
+} from '../lib/data';
+import type { Skill } from '../types/skill';
 import { usePageSeo } from '../lib/seo';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { SkillCard } from '../components/SkillCard';
@@ -78,60 +83,105 @@ export function HomePage() {
   const [quickCat, setQuickCat] = useState<string>('all');
   const [quickAgent, setQuickAgent] = useState<string>('all');
   const [visibleCount, setVisibleCount] = useState(12);
+  const [meta, setMeta] = useState<CatalogMeta | null>(null);
+  const [liveMatches, setLiveMatches] = useState<Skill[]>([]);
+  const [liveTotal, setLiveTotal] = useState(0);
+  const [shelfSkills, setShelfSkills] = useState<Skill[]>([]);
+  const [shelfTotal, setShelfTotal] = useState(0);
+  const [shelfLoading, setShelfLoading] = useState(true);
   const navigate = useNavigate();
+
+  const categories = meta?.categories || defaultCategories;
+  const allAgents = meta?.agents || [];
+  const tags = meta?.tags || [];
+  const totalSkills = meta?.totalSkills || 0;
+  const activeCategories = categories.filter((c) => c.count > 0).length;
+
+  useEffect(() => {
+    fetchCatalogMeta().then(setMeta);
+  }, []);
 
   usePageSeo({
     title: 'SkillAtlas — Curated AI Skills Index',
-    description: `Browse ${skills.length.toLocaleString()} curated AI agent skills across ${categories.length} categories for ${allAgents.length} coding agents including claude-code, gemini-cli, codex, and cursor.`,
+    description: `Browse ${totalSkills ? totalSkills.toLocaleString() : 'curated'} AI agent skills across ${categories.length} categories for ${allAgents.length || 12} coding agents including claude-code, gemini-cli, codex, and cursor.`,
     path: '/',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: 'SkillAtlas — Curated AI Skills Index',
       url: 'https://skillatlas.apondas007890.workers.dev/',
-      description: `Curated directory of ${skills.length} AI agent skills, SKILL.md modules, and MCP servers.`,
-      numberOfItems: skills.length,
+      description: `Curated directory of ${totalSkills || ''} AI agent skills, SKILL.md modules, and MCP servers.`,
+      numberOfItems: totalSkills,
     },
   });
 
-  const liveMatches = useMemo(() => {
-    if (!query.trim()) return [];
-    return filterAndSortSkills(skills, { query, sort: 'relevance' });
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (!trimmed) {
+      setLiveMatches([]);
+      setLiveTotal(0);
+      return;
+    }
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      fetchSkillsFromD1({ query: trimmed, sort: 'relevance', limit: 6 })
+        .then((res) => {
+          if (cancelled) return;
+          setLiveMatches(res.skills);
+          setLiveTotal(res.total);
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setLiveMatches([]);
+            setLiveTotal(0);
+          }
+        });
+    }, 180);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [query]);
 
-  const stats = useMemo(() => {
-    const excellentCount = skills.filter((s) => s.status === 'excellent').length;
-    const goodCount = skills.filter((s) => s.status === 'good').length;
-    const promisingCount = skills.filter(
-      (s) => s.status === 'promising' || s.status === 'experimental'
-    ).length;
-    const activeCategories = categories.filter((c) => c.count > 0).length;
-    return {
-      total: skills.length,
-      excellentCount,
-      goodCount,
-      promisingCount,
-      activeCategories,
-    };
-  }, []);
+  useEffect(() => {
+    let cancelled = false;
+    setShelfLoading(true);
+    const statuses =
+      activeTab === 'excellent'
+        ? ['excellent']
+        : activeTab === 'good'
+        ? ['good']
+        : activeTab === 'promising'
+        ? ['promising', 'experimental']
+        : undefined;
+    const sort = activeTab === 'stars' ? 'stars' : 'quality';
 
-  const shelfSkills = useMemo(() => {
-    let list = [...skills];
-    if (quickCat !== 'all') list = list.filter((s) => s.categories.includes(quickCat));
-    if (quickAgent !== 'all') list = list.filter((s) => s.compatible_agents.includes(quickAgent));
-    switch (activeTab) {
-      case 'excellent':
-        return list.filter((s) => s.status === 'excellent').sort((a, b) => b.quality - a.quality || (b.stars ?? 0) - (a.stars ?? 0));
-      case 'good':
-        return list.filter((s) => s.status === 'good').sort((a, b) => b.quality - a.quality || (b.stars ?? 0) - (a.stars ?? 0));
-      case 'promising':
-        return list.filter((s) => s.status === 'promising' || s.status === 'experimental').sort((a, b) => b.quality - a.quality || (b.stars ?? 0) - (a.stars ?? 0));
-      case 'stars':
-        return list.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0));
-      default:
-        return list.sort((a, b) => b.quality - a.quality || (b.stars ?? 0) - (a.stars ?? 0));
-    }
-  }, [activeTab, quickCat, quickAgent]);
+    fetchSkillsFromD1({
+      categories: quickCat !== 'all' ? [quickCat] : undefined,
+      agents: quickAgent !== 'all' ? [quickAgent] : undefined,
+      statuses,
+      sort,
+      limit: visibleCount,
+    })
+      .then((res) => {
+        if (cancelled) return;
+        setShelfSkills(res.skills);
+        setShelfTotal(res.total);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setShelfSkills([]);
+          setShelfTotal(0);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setShelfLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTab, quickCat, quickAgent, visibleCount]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -157,19 +207,19 @@ export function HomePage() {
             <div>
               <dt className="text-xs text-zinc-500 dark:text-zinc-400">Skills</dt>
               <dd className="font-mono text-lg font-bold tabular-nums text-zinc-900 dark:text-zinc-100">
-                {stats.total.toLocaleString()}
+                {totalSkills.toLocaleString()}
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-zinc-500 dark:text-zinc-400">Good &amp; Best</dt>
+              <dt className="text-xs text-zinc-500 dark:text-zinc-400">Agents</dt>
               <dd className="font-mono text-lg font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
-                {(stats.excellentCount + stats.goodCount).toLocaleString()}
+                {allAgents.length}
               </dd>
             </div>
             <div>
               <dt className="text-xs text-zinc-500 dark:text-zinc-400">Categories</dt>
               <dd className="font-mono text-lg font-bold tabular-nums text-blue-600 dark:text-blue-400">
-                {stats.activeCategories}
+                {activeCategories}
               </dd>
             </div>
           </dl>
@@ -217,7 +267,7 @@ export function HomePage() {
           <div className="surface-subtle mt-4 rounded-xl p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-zinc-600 dark:text-zinc-300">
-                Found <span className="font-mono font-bold text-zinc-900 dark:text-white">{liveMatches.length}</span> match(es) for{' '}
+                Found <span className="font-mono font-bold text-zinc-900 dark:text-white">{liveTotal}</span> match(es) for{' '}
                 <span className="rounded bg-amber-200/70 px-1.5 py-0.5 font-mono font-semibold text-zinc-900 dark:bg-amber-500/20 dark:text-amber-200">
                   {query}
                 </span>
@@ -312,7 +362,7 @@ export function HomePage() {
                 : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800'
             }`}
           >
-            All Categories ({skills.length})
+            All Categories ({totalSkills})
           </button>
           {categories
             .filter((c) => c.count > 0)
@@ -344,10 +394,10 @@ export function HomePage() {
           <div className="flex flex-wrap items-center gap-1.5">
             {(
               [
-                { id: 'all', label: `All (${shelfSkills.length})`, icon: null },
-                { id: 'excellent', label: `Excellent (${stats.excellentCount})`, icon: null },
-                { id: 'good', label: `Good (${stats.goodCount})`, icon: null },
-                { id: 'promising', label: `Promising (${stats.promisingCount})`, icon: null },
+                { id: 'all', label: `All (${shelfTotal})`, icon: null },
+                { id: 'excellent', label: 'Excellent', icon: null },
+                { id: 'good', label: 'Good', icon: null },
+                { id: 'promising', label: 'Promising', icon: null },
                 { id: 'stars', label: 'Most Starred', icon: <Star className="h-3.5 w-3.5 text-amber-500" /> },
               ] as { id: ShelfTab; label: string; icon: React.ReactNode }[]
             ).map((tab) => (
@@ -385,27 +435,31 @@ export function HomePage() {
           )}
         </div>
 
-        {shelfSkills.length > 0 ? (
+        {shelfLoading && shelfSkills.length === 0 ? (
+          <div className="surface-card rounded-2xl p-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
+            Loading skills from Cloudflare D1...
+          </div>
+        ) : shelfSkills.length > 0 ? (
           <>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {shelfSkills.slice(0, visibleCount).map((skill) => (
                 <SkillCard key={skill.id} skill={skill} />
               ))}
             </div>
-            {shelfSkills.length > visibleCount && (
+            {shelfTotal > visibleCount && (
               <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
                 <button
                   type="button"
                   onClick={() => setVisibleCount((c) => c + 12)}
                   className="surface-card rounded-xl px-5 py-2.5 text-[13px] font-semibold text-zinc-800 hover:border-blue-500 hover:text-blue-600 dark:text-zinc-200 dark:hover:text-blue-400"
                 >
-                  Show 12 more ({(shelfSkills.length - visibleCount).toLocaleString()} remaining)
+                  Show 12 more ({(shelfTotal - visibleCount).toLocaleString()} remaining)
                 </button>
                 <Link
                   to="/explore"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-blue-600 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-blue-500 dark:hover:text-white"
                 >
-                  Browse all {skills.length.toLocaleString()} <ArrowRight className="h-3.5 w-3.5" />
+                  Browse all {totalSkills.toLocaleString()} <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             )}
