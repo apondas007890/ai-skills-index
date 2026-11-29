@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Bookmark, ChevronRight, GitCompareArrows, Star } from 'lucide-react';
 import type { Skill } from '../types/skill';
-import { STATUS_META } from '../lib/constants';
+import { SECURITY_META, STATUS_META } from '../lib/constants';
 import { getCategoryById } from '../lib/data';
 import { useCompare } from '../lib/compare';
 import { useFavorites } from '../lib/favorites';
@@ -26,6 +26,7 @@ export function SkillCard({
 }) {
   const primaryCat = getCategoryById(skill.primary_category);
   const statusMeta = STATUS_META[skill.status] || STATUS_META['needs-review'];
+  const securityMeta = SECURITY_META[skill.security] || SECURITY_META.unverified;
   const { isComparing, toggleCompare } = useCompare();
   const { isFavorite, toggleFavorite } = useFavorites();
   const comparing = isComparing(skill.id);
@@ -147,6 +148,12 @@ export function SkillCard({
           >
             {skill.quality}/10 · {skill.tested ? 'Hands-on Tested' : 'Repo Signals'}
           </span>
+          <span
+            title="Security review status (inspection level, not a guarantee)"
+            className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium ${securityMeta.badgeClass}`}
+          >
+            {securityMeta.label}
+          </span>
           {primaryCat && (
             <Link
               to={`/category/${primaryCat.id}`}
@@ -161,6 +168,13 @@ export function SkillCard({
         <p className="mt-2.5 line-clamp-3 text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400">
           <RichText text={skill.description} highlightQuery={highlightQuery} />
         </p>
+
+        {skill.best_for.length > 0 && (
+          <p className="mt-2 truncate text-[11px] text-zinc-500 dark:text-zinc-400">
+            <span className="font-semibold text-zinc-700 dark:text-zinc-300">Best for:</span>{' '}
+            {skill.best_for[0]}
+          </p>
+        )}
 
         {(skill.match_reason || skill.related_reason) && (
           <p className="mt-2 truncate rounded-md bg-blue-50/80 px-2 py-1 text-[11px] font-medium text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">

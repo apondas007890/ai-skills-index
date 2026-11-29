@@ -14,20 +14,12 @@ function SkillAtlasLogo({ className = 'h-7 w-7' }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      <rect width="32" height="32" rx="7" fill="#2563EB" />
+      <rect width="32" height="32" rx="8" fill="#1E40AF" />
       <path
-        d="M16 6.5L23.5 16L16 25.5L8.5 16L16 6.5Z"
-        stroke="#FFFFFF"
-        strokeWidth="2"
-        strokeLinejoin="round"
+        d="M16 5L18.8 13.2L27 16L18.8 18.8L16 27L13.2 18.8L5 16L13.2 13.2L16 5Z"
+        fill="#FFFFFF"
       />
-      <path
-        d="M16 6.5V25.5M8.5 16H23.5"
-        stroke="#93C5FD"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <circle cx="16" cy="16" r="2.4" fill="#FFFFFF" />
+      <circle cx="16" cy="16" r="2.6" fill="#2563EB" />
     </svg>
   );
 }

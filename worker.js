@@ -25,10 +25,42 @@ function safeParseJson(raw, fallback) {
   }
 }
 
+const STOP_WORDS = new Set([
+  'a', 'an', 'the', 'of', 'in', 'on', 'at', 'for', 'to', 'with', 'and', 'or', 'is', 'are',
+  'my', 'your', 'our', 'this', 'that', 'from', 'by', 'as', 'into', 'how', 'can', 'i',
+  'me', 'mess', 'slow', 'unfamiliar', 'problems', 'issues', 'things', 'way', 'help',
+  'find', 'fix', 'make', 'create', 'organize', 'review', 'analyze', 'automate', 'good', 'best',
+]);
+
+const INTENT_SYNONYMS = {
+  sql: ['database', 'postgres', 'sqlite', 'query', 'analytics'],
+  queries: ['sql', 'database', 'query', 'postgres'],
+  meeting: ['notes', 'summary', 'transcript', 'obsidian'],
+  notes: ['markdown', 'obsidian', 'notion', 'knowledge', 'docs'],
+  security: ['audit', 'vulnerability', 'appsec', 'scanner', 'owasp'],
+  react: ['frontend', 'nextjs', 'ui', 'component', 'typescript'],
+  components: ['react', 'ui', 'design', 'tailwind'],
+  browser: ['playwright', 'puppeteer', 'automation', 'scrape'],
+  testing: ['test', 'tdd', 'qa', 'playwright', 'e2e'],
+  binaries: ['reverse', 'binary', 'native', 'disassemble', 'android'],
+  api: ['rest', 'graphql', 'openapi', 'endpoint', 'docs'],
+  documentation: ['docs', 'readme', 'markdown', 'openapi'],
+  css: ['tailwind', 'ui', 'design', 'layout', 'styling'],
+};
+
+function tokenizeQuery(raw) {
+  const all = String(raw || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9\s_-]/g, ' ')
+    .split(/\s+/)
+    .filter((t) => t.length >= 2);
+  const meaningful = all.filter((t) => !STOP_WORDS.has(t));
+  return meaningful.length > 0 ? meaningful : all;
+}
+
 function computeMatchReason(skill, rawQuery) {
-  const q = (rawQuery || '').trim().toLowerCase();
-  if (!q) return undefined;
-  const tokens = q.split(/\s+/).filter((t) => t.length >= 2);
+  const tokens = tokenizeQuery(rawQuery);
   if (tokens.length === 0) return undefined;
 
   const nameLower = skill.name.toLowerCase();
@@ -54,6 +86,22 @@ function computeMatchReason(skill, rawQuery) {
       return `Matched in capabilities`;
     }
   }
+
+  // Only claim intent match when an explicit synonym rule matched
+  for (const token of tokens) {
+    const syns = INTENT_SYNONYMS[token] || [];
+    for (const syn of syns) {
+      if (
+        nameLower.includes(syn) ||
+        descLower.includes(syn) ||
+        whatLower.includes(syn) ||
+        skill.tags.some((t) => t.toLowerCase().includes(syn))
+      ) {
+        return `Matched intent: "${token}" → "${syn}"`;
+      }
+    }
+  }
+
   return `Matched via stemmed search for "${rawQuery.trim()}"`;
 }
 
@@ -100,14 +148,15 @@ function formatSkillRow(row, rawQuery = '') {
 }
 
 function buildFtsQuery(raw) {
-  const tokens = raw
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9\s_-]/g, ' ')
-    .split(/\s+/)
-    .filter((t) => t.length >= 2);
+  const tokens = tokenizeQuery(raw);
   if (tokens.length === 0) return '';
-  return tokens.map((t) => `"${t}"*`).join(' ');
+  const clauses = tokens.map((t) => {
+    const syns = INTENT_SYNONYMS[t] || [];
+    const group = [t, ...syns.slice(0, 3)].map((term) => `"${term}"*`);
+    return group.length > 1 ? `(${group.join(' OR ')})` : group[0];
+  });
+  // Join multi-word clauses with OR so natural-language queries match relevant skills and BM25 ranks best matches first
+  return clauses.join(' OR ');
 }
 
 function splitParam(val) {

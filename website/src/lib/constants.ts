@@ -101,9 +101,9 @@ export const SECURITY_META: Record<
   { label: string; badgeClass: string }
 > = {
   verified: {
-    label: 'Verified Safe',
+    label: 'Reviewed',
     badgeClass:
-      'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70',
+      'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/70',
   },
   unverified: {
     label: 'Unverified',
