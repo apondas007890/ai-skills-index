@@ -132,7 +132,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <NavLink
                 to="/explore"
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                  `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
                     isActive
                       ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
                       : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100'
@@ -140,7 +140,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 }
               >
                 <Compass className="h-3.5 w-3.5" />
-                Browse
+                Explore
                 {totalSkills !== null && (
                   <span className="ml-0.5 rounded-md bg-zinc-200/80 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                     {totalSkills}
@@ -148,9 +148,45 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 )}
               </NavLink>
               <NavLink
+                to="/categories"
+                className={({ isActive }) =>
+                  `rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
+                    isActive
+                      ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
+                      : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100'
+                  }`
+                }
+              >
+                Categories
+              </NavLink>
+              <NavLink
+                to="/collections"
+                className={({ isActive }) =>
+                  `rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
+                    isActive
+                      ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
+                      : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100'
+                  }`
+                }
+              >
+                Collections
+              </NavLink>
+              <NavLink
+                to="/about"
+                className={({ isActive }) =>
+                  `rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
+                    isActive
+                      ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
+                      : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100'
+                  }`
+                }
+              >
+                About
+              </NavLink>
+              <NavLink
                 to="/submit"
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                  `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
                     isActive
                       ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
                       : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100'
@@ -246,7 +282,28 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 <Compass className="h-4 w-4" />
-                Browse All{totalSkills !== null ? ` (${totalSkills})` : ''}
+                Explore Skills{totalSkills !== null ? ` (${totalSkills})` : ''}
+              </Link>
+              <Link
+                to="/categories"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              >
+                Categories
+              </Link>
+              <Link
+                to="/collections"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              >
+                Collections
+              </Link>
+              <Link
+                to="/about"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              >
+                About
               </Link>
               <Link
                 to="/submit"

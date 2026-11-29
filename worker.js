@@ -208,6 +208,9 @@ async function querySkillsFromD1(env, reqUrl) {
     case 'name':
       orderSql = 's.name COLLATE NOCASE ASC';
       break;
+    case 'name_desc':
+      orderSql = 's.name COLLATE NOCASE DESC';
+      break;
     default:
       orderSql = 's.quality DESC, COALESCE(r.stars, 0) DESC';
       break;

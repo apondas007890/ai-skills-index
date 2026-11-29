@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ChevronDown, LayoutGrid, List, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
+import { Bookmark, ChevronDown, LayoutGrid, List, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import {
   defaultCategories,
   fetchCatalogMeta,
   fetchSkillsFromD1,
   type CatalogMeta,
 } from '../lib/data';
+import { useFavorites } from '../lib/favorites';
 import { SECURITY_META, STATUS_META } from '../lib/constants';
 import type { SortOption } from '../lib/search';
 import { usePageSeo } from '../lib/seo';
@@ -77,6 +78,8 @@ export function ExplorePage() {
   const [results, setResults] = useState<Skill[]>([]);
   const [totalResults, setTotalResults] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [savedOnly, setSavedOnly] = useState(false);
+  const { favoriteIds } = useFavorites();
 
   const categories = meta?.categories || defaultCategories;
   const allAgents = meta?.agents || [];
@@ -157,12 +160,15 @@ export function ExplorePage() {
       })
         .then((res) => {
           if (cancelled) return;
-          const filtered =
+          let filtered =
             selectedSources.length > 0
               ? res.skills.filter((s) => selectedSources.includes(s.source_type))
               : res.skills;
+          if (savedOnly) {
+            filtered = filtered.filter((s) => favoriteIds.includes(s.id));
+          }
           setResults(filtered);
-          setTotalResults(selectedSources.length > 0 ? filtered.length : res.total);
+          setTotalResults(selectedSources.length > 0 || savedOnly ? filtered.length : res.total);
         })
         .catch(() => {
           if (!cancelled) {
@@ -179,7 +185,7 @@ export function ExplorePage() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [query, selectedCategories, selectedStatuses, selectedSecurity, selectedAgents, selectedTags, selectedSources, sort, visibleCount]);
+  }, [query, selectedCategories, selectedStatuses, selectedSecurity, selectedAgents, selectedTags, selectedSources, savedOnly, favoriteIds, sort, visibleCount]);
 
   const activeFilterCount =
     selectedCategories.length +
@@ -402,6 +408,20 @@ export function ExplorePage() {
             )}
           </button>
 
+          <button
+            type="button"
+            onClick={() => setSavedOnly((v) => !v)}
+            aria-pressed={savedOnly}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
+              savedOnly
+                ? 'border-amber-500 bg-amber-50 text-amber-700 dark:border-amber-600 dark:bg-amber-950/50 dark:text-amber-300'
+                : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800'
+            }`}
+          >
+            <Bookmark className="h-3.5 w-3.5" />
+            Saved ({favoriteIds.length})
+          </button>
+
           <div className="relative">
             <select
               value={sort}
@@ -415,6 +435,7 @@ export function ExplorePage() {
               <option value="reviewed">Sort: Last Reviewed</option>
               <option value="added">Sort: Recently Added</option>
               <option value="name">Sort: Name A–Z</option>
+              <option value="name_desc">Sort: Name Z–A</option>
             </select>
             <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
           </div>

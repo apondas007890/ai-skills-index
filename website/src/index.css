@@ -70,6 +70,12 @@
     background-color: var(--bg-surface);
     color: var(--text-primary);
   }
+
+  select.appearance-none {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
 }
 
 .surface-card {

@@ -6,6 +6,7 @@ export type SortOption =
   | 'added'
   | 'reviewed'
   | 'name'
+  | 'name_desc'
   | 'relevance';
 
 export interface SearchFilters {

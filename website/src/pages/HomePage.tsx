@@ -12,7 +12,7 @@ import { usePageSeo } from '../lib/seo';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { SkillCard } from '../components/SkillCard';
 
-type ShelfTab = 'all' | 'excellent' | 'good' | 'promising' | 'stars';
+type ShelfTab = 'all' | 'added' | 'excellent' | 'good' | 'promising' | 'stars';
 
 const AGENT_ACCENT: Record<string, { active: string; idle: string; dot: string }> = {
   'claude-code': {
@@ -154,7 +154,8 @@ export function HomePage() {
         : activeTab === 'promising'
         ? ['promising', 'experimental']
         : undefined;
-    const sort = activeTab === 'stars' ? 'stars' : 'quality';
+    const sort =
+      activeTab === 'stars' ? 'stars' : activeTab === 'added' ? 'added' : 'quality';
 
     fetchSkillsFromD1({
       categories: quickCat !== 'all' ? [quickCat] : undefined,
@@ -196,10 +197,10 @@ export function HomePage() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-1.5">
             <h1 className="min-w-0 break-words text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-100">
-              AI Skills Directory
+              Find the right AI skills for the way you build.
             </h1>
             <p className="text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Verified <code className="rounded border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-xs text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">SKILL.md</code> repositories, MCP servers, and coding workflows indexed by quality, star count, and tool compatibility.
+              Explore a curated collection of AI skills, tools, and workflows for modern software development.
             </p>
           </div>
 
@@ -244,13 +245,23 @@ export function HomePage() {
           </button>
         </form>
 
-        {/* Quick Tag Pills */}
-        {tags.length > 0 && !query.trim() && (
+        {/* Quick Search Suggestions & Popular Tags */}
+        {!query.trim() && (
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
             <span className="mr-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-              Popular tags:
+              Try:
             </span>
-            {tags.slice(0, 8).map((t) => (
+            {['css', 'mcp', 'security', 'sql', 'playwright'].map((suggestion) => (
+              <button
+                key={suggestion}
+                type="button"
+                onClick={() => setQuery(suggestion)}
+                className="rounded-md border border-zinc-200 bg-white px-2 py-0.5 font-mono text-[11px] text-zinc-600 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-blue-500 dark:hover:text-blue-400"
+              >
+                {suggestion}
+              </button>
+            ))}
+            {tags.slice(0, 5).map((t) => (
               <Link
                 key={t.tag}
                 to={`/explore?tag=${encodeURIComponent(t.tag)}`}
@@ -300,9 +311,12 @@ export function HomePage() {
           <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
             Starter Stacks
           </h2>
-          <span className="text-xs text-zinc-500 dark:text-zinc-400">
-            Task-based bundles
-          </span>
+          <Link
+            to="/collections"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
+          >
+            All collections <ArrowRight className="h-3 w-3" />
+          </Link>
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
           {[
@@ -442,6 +456,7 @@ export function HomePage() {
             {(
               [
                 { id: 'all', label: `All (${shelfTotal})`, icon: null },
+                { id: 'added', label: 'Recently Added', icon: null },
                 { id: 'excellent', label: 'Excellent', icon: null },
                 { id: 'good', label: 'Good', icon: null },
                 { id: 'promising', label: 'Promising', icon: null },
