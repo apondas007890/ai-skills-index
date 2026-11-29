@@ -59,3 +59,13 @@ CREATE TABLE IF NOT EXISTS submission_rate_limits (
 );
 
 CREATE INDEX IF NOT EXISTS idx_rate_limits_ip_time ON submission_rate_limits(ip, created_at);
+
+CREATE TABLE IF NOT EXISTS skill_submissions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  url TEXT NOT NULL,
+  name TEXT NOT NULL,
+  description TEXT NOT NULL,
+  user_info TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'pending',
+  created_at TEXT NOT NULL
+);

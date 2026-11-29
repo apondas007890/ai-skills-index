@@ -191,91 +191,74 @@ export function HomePage() {
   };
 
   return (
-    <div className="min-w-0 space-y-6">
-      {/* Open Editorial Header — no nested stat cards inside a hero card */}
-      <section className="animate-fade-up border-b border-zinc-200 pb-6 dark:border-zinc-800">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-1.5">
-            <h1 className="min-w-0 break-words text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-100">
-              Find the right AI skills for the way you build.
-            </h1>
-            <p className="text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Explore a curated collection of AI skills, tools, and workflows for modern software development.
-            </p>
+    <div className="min-w-0 space-y-8">
+      {/* Hallmark-inspired Editorial Hero with subtle architectural grid + fanned showcase */}
+      <section className="animate-fade-up bg-grid-editorial relative overflow-hidden rounded-2xl border border-zinc-200 bg-white px-5 py-10 sm:px-8 sm:py-12 dark:border-zinc-800 dark:bg-zinc-950">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <span className="text-orange-500">/</span>
+            <span>skillatlas</span>
           </div>
 
-          <dl className="flex flex-wrap items-center gap-6 text-sm">
-            <div>
-              <dt className="text-xs text-zinc-500 dark:text-zinc-400">Skills</dt>
-              <dd className="font-mono text-lg font-bold tabular-nums text-zinc-900 dark:text-zinc-100">
-                {totalSkills.toLocaleString()}
-              </dd>
+          <h1 className="mt-3 min-w-0 break-words text-3xl font-bold tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-100">
+            The skills your agent is missing.
+          </h1>
+
+          <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+            Discover {totalSkills ? totalSkills.toLocaleString() : 'curated'} verified AI skills, MCP servers, and workflows across {activeCategories || 14} categories.
+          </p>
+
+          {/* Centered Search Bar */}
+          <form onSubmit={handleSubmit} className="relative mx-auto mt-6 max-w-2xl">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search skills by task, tool, or capability (e.g. 'css', 'sql', 'mcp')..."
+              aria-label="Search SkillAtlas"
+              className="w-full rounded-xl border border-zinc-200 bg-white py-3.5 pl-11 pr-24 text-[14px] text-zinc-900 shadow-sm placeholder:text-zinc-400 transition-colors focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-blue-500 dark:focus:bg-zinc-950"
+            />
+            <button
+              type="submit"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-600 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-blue-500 dark:hover:text-white"
+            >
+              Search
+            </button>
+          </form>
+
+          {/* Search Suggestions & Popular Tags */}
+          {!query.trim() && (
+            <div className="mt-3.5 flex flex-wrap items-center justify-center gap-1.5">
+              <span className="mr-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                Try:
+              </span>
+              {['css', 'mcp', 'security', 'sql', 'playwright'].map((suggestion) => (
+                <button
+                  key={suggestion}
+                  type="button"
+                  onClick={() => setQuery(suggestion)}
+                  className="rounded-md border border-zinc-200 bg-white px-2.5 py-0.5 font-mono text-[11px] text-zinc-700 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-blue-500 dark:hover:text-blue-400"
+                >
+                  {suggestion}
+                </button>
+              ))}
+              {tags.slice(0, 4).map((t) => (
+                <Link
+                  key={t.tag}
+                  to={`/explore?tag=${encodeURIComponent(t.tag)}`}
+                  className="rounded-md border border-zinc-200 bg-white px-2.5 py-0.5 font-mono text-[11px] text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-200"
+                >
+                  #{t.tag}
+                </Link>
+              ))}
             </div>
-            <div>
-              <dt className="text-xs text-zinc-500 dark:text-zinc-400">Agents</dt>
-              <dd className="font-mono text-lg font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
-                {allAgents.length}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs text-zinc-500 dark:text-zinc-400">Categories</dt>
-              <dd className="font-mono text-lg font-bold tabular-nums text-blue-600 dark:text-blue-400">
-                {activeCategories}
-              </dd>
-            </div>
-          </dl>
+          )}
         </div>
-
-        {/* Primary Search Bar (single search bar on this page) */}
-        <form onSubmit={handleSubmit} className="relative mt-5">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search skills by name, URL, capability, tag, or AI tool (e.g. 'security', 'gemini-cli', 'mcp')..."
-            aria-label="Search SkillAtlas"
-            className="w-full rounded-xl border border-zinc-200 bg-white py-3 pl-10 pr-24 text-[14px] text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-blue-500 dark:focus:bg-zinc-950"
-          />
-          <button
-            type="submit"
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg bg-zinc-900 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-600 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-blue-500 dark:hover:text-white"
-          >
-            Search
-          </button>
-        </form>
-
-        {/* Quick Search Suggestions & Popular Tags */}
-        {!query.trim() && (
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-              Try:
-            </span>
-            {['css', 'mcp', 'security', 'sql', 'playwright'].map((suggestion) => (
-              <button
-                key={suggestion}
-                type="button"
-                onClick={() => setQuery(suggestion)}
-                className="rounded-md border border-zinc-200 bg-white px-2 py-0.5 font-mono text-[11px] text-zinc-600 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-blue-500 dark:hover:text-blue-400"
-              >
-                {suggestion}
-              </button>
-            ))}
-            {tags.slice(0, 5).map((t) => (
-              <Link
-                key={t.tag}
-                to={`/explore?tag=${encodeURIComponent(t.tag)}`}
-                className="rounded-md border border-zinc-200 bg-white px-2 py-0.5 font-mono text-[11px] text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-200"
-              >
-                #{t.tag} <span className="opacity-60">({t.count})</span>
-              </Link>
-            ))}
-          </div>
-        )}
 
         {/* Live Search Preview */}
         {query.trim().length >= 2 && (
-          <div className="surface-subtle mt-4 rounded-xl p-4">
+          <div className="surface-subtle mt-6 rounded-xl p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-zinc-600 dark:text-zinc-300">
                 Found <span className="font-mono font-bold text-zinc-900 dark:text-white">{liveTotal}</span> match(es) for{' '}
@@ -287,7 +270,7 @@ export function HomePage() {
                 to={`/explore?q=${encodeURIComponent(query.trim())}`}
                 className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:underline dark:text-blue-400"
               >
-                Open in Browse <ArrowRight className="h-3.5 w-3.5" />
+                Open in Explore <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
             {liveMatches.length > 0 ? (
@@ -301,6 +284,43 @@ export function HomePage() {
                 No skills matched "{query}". Try a different keyword.
               </p>
             )}
+          </div>
+        )}
+
+        {/* Fanned 3-Card Live Showcase (Hallmark-style product triptych) */}
+        {!query.trim() && shelfSkills.length >= 3 && (
+          <div className="mx-auto mt-8 grid max-w-5xl gap-4 md:grid-cols-3 md:items-center">
+            {shelfSkills.slice(0, 3).map((skill, idx) => {
+              const tiltClass =
+                idx === 0
+                  ? 'md:-rotate-1 md:translate-y-2'
+                  : idx === 1
+                  ? 'md:z-10 md:-translate-y-1 md:shadow-xl'
+                  : 'md:rotate-1 md:translate-y-2';
+              return (
+                <Link
+                  key={skill.id}
+                  to={`/skill/${skill.id}`}
+                  className={`surface-card group block rounded-xl p-4 text-left transition-transform duration-200 hover:z-20 hover:rotate-0 hover:-translate-y-1 ${tiltClass}`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate text-sm font-semibold text-zinc-900 group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
+                      {skill.name}
+                    </span>
+                    <span className="shrink-0 rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                      {skill.quality}/10
+                    </span>
+                  </div>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {skill.description}
+                  </p>
+                  <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+                    <span className="truncate">{skill.compatible_agents.slice(0, 2).join(', ')}</span>
+                    <span className="text-blue-600 dark:text-blue-400">Inspect</span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         )}
       </section>
@@ -391,7 +411,7 @@ export function HomePage() {
       {/* AI Tool & Category Filters */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+          <div className="flex max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             <span className="mr-1 inline-flex shrink-0 items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
               <Bot className="h-3.5 w-3.5" /> Agent:
             </span>
@@ -443,7 +463,7 @@ export function HomePage() {
         </div>
 
         {/* Category pills */}
-        <div className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+        <div className="flex flex-nowrap gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           <button
             type="button"
             onClick={() => {

@@ -610,53 +610,65 @@ export default {
           }
         }
 
-        if (!env.GITHUB_TOKEN) {
+        let submissionId = null;
+        if (env.DB) {
+          const inserted = await env.DB.prepare(
+            'INSERT INTO skill_submissions (url, name, description, user_info, status, created_at) VALUES (?, ?, ?, ?, ?, ?)'
+          )
+            .bind(skillUrl, name, description, verifiedInfo, 'pending', new Date().toISOString())
+            .run();
+          submissionId = inserted?.meta?.last_row_id ?? null;
+        }
+
+        let issueUrl = null;
+        if (env.GITHUB_TOKEN) {
+          const issueBody = [
+            '### Skill Submission',
+            `- **URL:** ${skillUrl}`,
+            `- **Name:** ${name}`,
+            verifiedInfo ? `- **User-provided information:** ${verifiedInfo}` : '',
+            '',
+            '### Short Description',
+            description,
+          ]
+            .filter(Boolean)
+            .join('\n');
+
+          try {
+            const ghRes = await fetch('https://api.github.com/repos/apondas007890/ai-skills-index/issues', {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+                Accept: 'application/vnd.github+json',
+                'User-Agent': 'SkillAtlas-Worker/1.0',
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                title: `[Skill Submission] ${name}`,
+                body: issueBody,
+                labels: ['skill-submission'],
+              }),
+            });
+            if (ghRes.ok) {
+              const created = await ghRes.json();
+              issueUrl = created.html_url || null;
+            }
+          } catch {
+            // D1 storage already succeeded; ignore optional GitHub sync error
+          }
+        }
+
+        if (!submissionId && !issueUrl) {
           return Response.json(
-            { ok: false, fallback: true, error: 'GITHUB_TOKEN secret is not configured on Worker.' },
+            { ok: false, fallback: true, error: 'Submission storage is not configured on this host.' },
             { status: 503 }
           );
         }
 
-        const issueBody = [
-          '### Skill Submission',
-          `- **URL:** ${skillUrl}`,
-          `- **Name:** ${name}`,
-          verifiedInfo ? `- **User-provided information:** ${verifiedInfo}` : '',
-          '',
-          '### Short Description',
-          description,
-        ]
-          .filter(Boolean)
-          .join('\n');
-
-        const ghRes = await fetch('https://api.github.com/repos/apondas007890/ai-skills-index/issues', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${env.GITHUB_TOKEN}`,
-            Accept: 'application/vnd.github+json',
-            'User-Agent': 'SkillAtlas-Worker/1.0',
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            title: `[Skill Submission] ${name}`,
-            body: issueBody,
-            labels: ['skill-submission'],
-          }),
-        });
-
-        if (!ghRes.ok) {
-          const errText = await ghRes.text();
-          return Response.json(
-            { ok: false, error: `GitHub API error (${ghRes.status}): ${errText.slice(0, 160)}` },
-            { status: 502 }
-          );
-        }
-
-        const created = await ghRes.json();
         return Response.json({
           ok: true,
-          issueNumber: created.number,
-          issueUrl: created.html_url,
+          submissionId,
+          issueUrl,
         });
       } catch {
         return Response.json({ ok: false, error: 'Invalid request payload.' }, { status: 400 });

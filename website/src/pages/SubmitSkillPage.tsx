@@ -22,6 +22,8 @@ export function SubmitSkillPage() {
   const [verifiedInfo, setVerifiedInfo] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedIssueUrl, setSubmittedIssueUrl] = useState<string | null>(null);
+  const [submittedId, setSubmittedId] = useState<number | null>(null);
+  const [submittedSuccess, setSubmittedSuccess] = useState(false);
   const [needsFallback, setNeedsFallback] = useState(false);
 
   usePageSeo({
@@ -140,6 +142,8 @@ export function SubmitSkillPage() {
     setSubmitting(true);
     setSubmitError(null);
     setSubmittedIssueUrl(null);
+    setSubmittedId(null);
+    setSubmittedSuccess(false);
     setNeedsFallback(false);
 
     try {
@@ -164,7 +168,9 @@ export function SubmitSkillPage() {
 
       const data = await res.json();
       if (res.ok && data.ok) {
-        setSubmittedIssueUrl(data.issueUrl || `${REPO_GITHUB_URL}/issues`);
+        setSubmittedSuccess(true);
+        setSubmittedId(typeof data.submissionId === 'number' ? data.submissionId : null);
+        setSubmittedIssueUrl(data.issueUrl || null);
         setUrl('');
         setName('');
         setDescription('');
@@ -199,20 +205,22 @@ export function SubmitSkillPage() {
           Paste any skill URL (GitHub repo, docs, or web tool), name, and a short description. Submissions are queued for security verification before appearing in the catalog.
         </p>
 
-        {submittedIssueUrl && (
+        {submittedSuccess && (
           <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
             <span className="inline-flex items-center gap-2 font-semibold">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
-              Submitted! Your skill is saved and queued for review.
+              Submitted! Saved to the SkillAtlas review queue{submittedId ? ` (#${submittedId})` : ''}.
             </span>
-            <a
-              href={submittedIssueUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold underline"
-            >
-              View submission <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            {submittedIssueUrl && (
+              <a
+                href={submittedIssueUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold underline"
+              >
+                View issue <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            )}
           </div>
         )}
 
