@@ -51,8 +51,14 @@ export function SkillCard({
                 {formatStars(skill.stars)}
               </span>
             )}
-            <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-              {skill.quality}/10
+            <span
+              className={
+                skill.tested
+                  ? 'rounded-md border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-emerald-700 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300'
+                  : 'rounded-md border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
+              }
+            >
+              {skill.quality}/10 · {skill.tested ? 'Hands-on Tested' : 'Repo Signals'}
             </span>
           </div>
 
@@ -111,12 +117,6 @@ export function SkillCard({
                 {formatStars(skill.stars)}
               </span>
             )}
-            <span
-              title="Evaluation quality score"
-              className="rounded-md border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
-            >
-              {skill.quality}/10
-            </span>
             <a
               href={skill.source}
               target="_blank"
@@ -134,13 +134,18 @@ export function SkillCard({
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <StatusBadge status={skill.status} size="xs" />
           <span
+            title={
+              skill.tested
+                ? 'Score backed by hands-on testing'
+                : 'Score backed by repository signals (stars, maintenance, docs)'
+            }
             className={
               skill.tested
-                ? 'inline-flex items-center rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300'
-                : 'inline-flex items-center rounded-md border border-zinc-200 bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800/70 dark:text-zinc-400'
+                ? 'inline-flex items-center rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums text-emerald-700 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300'
+                : 'inline-flex items-center rounded-md border border-zinc-200 bg-zinc-100 px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800/70 dark:text-zinc-400'
             }
           >
-            {skill.tested ? 'Hands-on Tested' : 'Repo Signals Only'}
+            {skill.quality}/10 · {skill.tested ? 'Hands-on Tested' : 'Repo Signals'}
           </span>
           {primaryCat && (
             <Link
