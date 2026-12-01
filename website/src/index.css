@@ -9,15 +9,21 @@
     --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    --bg-page: #f6f7f9;
+    --bg-page: #f8f7f4;
     --bg-surface: #ffffff;
-    --bg-subtle: #eef1f5;
-    --border-subtle: #d8dee8;
-    --border-strong: #b6c0d0;
-    --text-primary: #0f131a;
-    --text-secondary: #3b4252;
-    --text-muted: #596275;
+    --bg-subtle: #f1efe9;
+    --border-subtle: #e2dfd7;
+    --border-strong: #c7c2b6;
+    --text-primary: #111318;
+    --text-secondary: #3f4451;
+    --text-muted: #5d6473;
     --accent: #2563eb;
+    --accent-signal: #d97706;
+    --accent-glow: rgba(37, 99, 235, 0.14);
+    --hero-dot: rgba(17, 19, 24, 0.08);
+    --hero-radial: rgba(37, 99, 235, 0.09);
+    --card-shadow: rgba(17, 19, 24, 0.1);
+    --card-glow: rgba(37, 99, 235, 0.18);
 
     font-family: var(--font-sans);
     font-feature-settings: 'cv11', 'ss01';
@@ -27,15 +33,21 @@
   }
 
   :root.dark {
-    --bg-page: #0a0b0e;
-    --bg-surface: #12141a;
-    --bg-subtle: #181b23;
-    --border-subtle: #232734;
-    --border-strong: #343b4d;
-    --text-primary: #f1f3f7;
-    --text-secondary: #a5aec0;
-    --text-muted: #70798b;
+    --bg-page: #090b10;
+    --bg-surface: #11141c;
+    --bg-subtle: #171b26;
+    --border-subtle: #232938;
+    --border-strong: #364057;
+    --text-primary: #f3f5f9;
+    --text-secondary: #a8b1c4;
+    --text-muted: #768094;
     --accent: #3b82f6;
+    --accent-signal: #f59e0b;
+    --accent-glow: rgba(59, 130, 246, 0.22);
+    --hero-dot: rgba(243, 245, 249, 0.07);
+    --hero-radial: rgba(59, 130, 246, 0.16);
+    --card-shadow: rgba(0, 0, 0, 0.6);
+    --card-glow: rgba(59, 130, 246, 0.28);
 
     color-scheme: dark;
   }
@@ -86,17 +98,13 @@
 .surface-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .surface-card:hover {
   border-color: var(--border-strong);
-  box-shadow: 0 6px 16px -8px rgba(15, 19, 26, 0.12);
-  transform: translateY(-2px);
-}
-
-:root.dark .surface-card:hover {
-  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 28px -12px var(--card-shadow), 0 0 0 1px var(--card-glow);
+  transform: translateY(-4px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -112,11 +120,36 @@
   border: 1px solid var(--border-subtle);
 }
 
-.bg-grid-editorial {
+.bg-hero-atlas {
+  background-color: var(--bg-surface);
   background-image:
-    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
-  background-size: 36px 36px;
+    radial-gradient(ellipse 75% 60% at 50% 0%, var(--hero-radial), transparent 70%),
+    radial-gradient(circle, var(--hero-dot) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+
+@keyframes heroGlowDrift {
+  0%, 100% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate(-48%, -52%) scale(1.06);
+  }
+}
+
+.hero-ambient-glow {
+  background: radial-gradient(circle, var(--hero-radial) 0%, transparent 70%);
+  animation: heroGlowDrift 10s ease-in-out infinite;
+}
+
+.search-spotlight {
+  box-shadow: 0 10px 30px -12px var(--card-shadow), 0 0 0 1px var(--accent-glow);
+}
+
+.search-spotlight:focus-within {
+  box-shadow: 0 14px 36px -12px var(--card-shadow), 0 0 0 3px var(--accent-glow);
 }
 
 .no-scrollbar {
@@ -129,15 +162,33 @@
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeUp 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-delay-1 {
+  animation-delay: 60ms;
+}
+
+.animate-delay-2 {
+  animation-delay: 120ms;
+}
+
+.animate-delay-3 {
+  animation-delay: 180ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-up { animation: none; }
+  .animate-fade-up,
+  .animate-delay-1,
+  .animate-delay-2,
+  .animate-delay-3,
+  .hero-ambient-glow {
+    animation: none;
+  }
   html { scroll-behavior: auto; }
 }

@@ -264,7 +264,7 @@ export function ExplorePage() {
   };
 
   const FilterPanel = (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <div>
         <h3 className="mb-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
           Resource type
@@ -573,10 +573,12 @@ export function ExplorePage() {
         </div>
       </div>
 
-      <div className="grid min-w-0 gap-6 lg:grid-cols-[240px_1fr]">
-        <aside className="hidden min-w-0 lg:block">{FilterPanel}</aside>
+      <div className="grid min-w-0 gap-8 lg:grid-cols-[280px_1fr] lg:gap-10">
+        <aside className="hidden min-w-0 self-start rounded-2xl border border-zinc-200/80 bg-white/85 p-7 backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/75 lg:block">
+          {FilterPanel}
+        </aside>
 
-        <div className="min-w-0 space-y-4">
+        <div className="min-w-0 space-y-6">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
             <input
@@ -650,12 +652,12 @@ export function ExplorePage() {
               <div
                 className={
                   view === 'grid'
-                    ? 'grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-3'
-                    : 'flex min-w-0 flex-col gap-3'
+                    ? 'grid min-w-0 gap-6 sm:grid-cols-2 xl:grid-cols-3'
+                    : 'flex min-w-0 flex-col gap-4'
                 }
               >
-                {results.slice(0, visibleCount).map((skill) => (
-                  <SkillCard key={skill.id} skill={skill} view={view} highlightQuery={query} />
+                {results.slice(0, visibleCount).map((skill, idx) => (
+                  <SkillCard key={skill.id} skill={skill} view={view} highlightQuery={query} index={idx} />
                 ))}
               </div>
               {totalResults > visibleCount && (
