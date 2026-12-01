@@ -58,7 +58,9 @@ const batch19Path = path.join(ROOT_DIR, 'data', 'remediation', 'batch-19.json');
 const batch19 = fs.existsSync(batch19Path) ? JSON.parse(fs.readFileSync(batch19Path, 'utf8')) : [];
 const batch20Path = path.join(ROOT_DIR, 'data', 'remediation', 'batch-20.json');
 const batch20 = fs.existsSync(batch20Path) ? JSON.parse(fs.readFileSync(batch20Path, 'utf8')) : [];
-const allRecords = [...sample20, ...pilot50, ...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6, ...batch7, ...batch8, ...batch9, ...batch10, ...batch11, ...batch12, ...batch13, ...batch14, ...batch15, ...batch16, ...batch17, ...batch18, ...batch19, ...batch20];
+const batch21Path = path.join(ROOT_DIR, 'data', 'remediation', 'batch-21.json');
+const batch21 = fs.existsSync(batch21Path) ? JSON.parse(fs.readFileSync(batch21Path, 'utf8')) : [];
+const allRecords = [...sample20, ...pilot50, ...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6, ...batch7, ...batch8, ...batch9, ...batch10, ...batch11, ...batch12, ...batch13, ...batch14, ...batch15, ...batch16, ...batch17, ...batch18, ...batch19, ...batch20, ...batch21];
 
 assert.equal(sample20.length, 20, 'Sample must have 20 records');
 assert.equal(pilot50.length, 50, 'Pilot must have 50 records');
@@ -122,6 +124,9 @@ if (fs.existsSync(batch19Path)) {
 if (fs.existsSync(batch20Path)) {
   assert.equal(batch20.length, 50, 'Batch 20 must have 50 records');
 }
+if (fs.existsSync(batch21Path)) {
+  assert.equal(batch21.length, 50, 'Batch 21 must have 50 records');
+}
 
 for (const r of allRecords) {
   assert.ok(r.clean_description && r.clean_description.length >= 25, `${r.id}: short description too short`);
@@ -164,4 +169,4 @@ for (const r of allRecords) {
   }
 }
 
-console.log(`Validated all ${allRecords.length} remediated records (20 sample + 50 pilot${batch1.length ? ` + ${batch1.length} batch-1` : ''}${batch2.length ? ` + ${batch2.length} batch-2` : ''}${batch3.length ? ` + ${batch3.length} batch-3` : ''}${batch4.length ? ` + ${batch4.length} batch-4` : ''}${batch5.length ? ` + ${batch5.length} batch-5` : ''}${batch6.length ? ` + ${batch6.length} batch-6` : ''}${batch7.length ? ` + ${batch7.length} batch-7` : ''}${batch8.length ? ` + ${batch8.length} batch-8` : ''}${batch9.length ? ` + ${batch9.length} batch-9` : ''}${batch10.length ? ` + ${batch10.length} batch-10` : ''}${batch11.length ? ` + ${batch11.length} batch-11` : ''}${batch12.length ? ` + ${batch12.length} batch-12` : ''}${batch13.length ? ` + ${batch13.length} batch-13` : ''}${batch14.length ? ` + ${batch14.length} batch-14` : ''}${batch15.length ? ` + ${batch15.length} batch-15` : ''}${batch16.length ? ` + ${batch16.length} batch-16` : ''}${batch17.length ? ` + ${batch17.length} batch-17` : ''}${batch18.length ? ` + ${batch18.length} batch-18` : ''}${batch19.length ? ` + ${batch19.length} batch-19` : ''}${batch20.length ? ` + ${batch20.length} batch-20` : ''}) successfully.`);
+console.log(`Validated all ${allRecords.length} remediated records (20 sample + 50 pilot${batch1.length ? ` + ${batch1.length} batch-1` : ''}${batch2.length ? ` + ${batch2.length} batch-2` : ''}${batch3.length ? ` + ${batch3.length} batch-3` : ''}${batch4.length ? ` + ${batch4.length} batch-4` : ''}${batch5.length ? ` + ${batch5.length} batch-5` : ''}${batch6.length ? ` + ${batch6.length} batch-6` : ''}${batch7.length ? ` + ${batch7.length} batch-7` : ''}${batch8.length ? ` + ${batch8.length} batch-8` : ''}${batch9.length ? ` + ${batch9.length} batch-9` : ''}${batch10.length ? ` + ${batch10.length} batch-10` : ''}${batch11.length ? ` + ${batch11.length} batch-11` : ''}${batch12.length ? ` + ${batch12.length} batch-12` : ''}${batch13.length ? ` + ${batch13.length} batch-13` : ''}${batch14.length ? ` + ${batch14.length} batch-14` : ''}${batch15.length ? ` + ${batch15.length} batch-15` : ''}${batch16.length ? ` + ${batch16.length} batch-16` : ''}${batch17.length ? ` + ${batch17.length} batch-17` : ''}${batch18.length ? ` + ${batch18.length} batch-18` : ''}${batch19.length ? ` + ${batch19.length} batch-19` : ''}${batch20.length ? ` + ${batch20.length} batch-20` : ''}${batch21.length ? ` + ${batch21.length} batch-21` : ''}) successfully.`);
