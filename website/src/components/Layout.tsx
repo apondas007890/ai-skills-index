@@ -104,21 +104,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </a>
       <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/95 backdrop-blur-sm dark:border-zinc-800 dark:bg-[#0a0b0e]/95">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-6">
+          <div className="flex min-w-0 items-center gap-4 lg:gap-6">
             <Link
               to="/"
-              className="flex items-center gap-2.5 font-semibold tracking-tight text-zinc-900 dark:text-zinc-100"
+              className="flex min-h-[44px] shrink-0 items-center gap-2.5 font-semibold tracking-tight text-zinc-900 dark:text-zinc-100"
             >
               <SkillAtlasLogo className="h-7 w-7 shrink-0" />
               <span className="text-[15px] font-bold">SkillAtlas</span>
             </Link>
 
-            <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+            <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
               <NavLink
                 to="/"
                 end
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                  `inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
                     isActive || location.pathname === '/home'
                       ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
                       : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100'
@@ -131,7 +131,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <NavLink
                 to="/explore"
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
+                  `inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors ${
                     isActive
                       ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
                       : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100'
@@ -149,7 +149,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <NavLink
                 to="/categories"
                 className={({ isActive }) =>
-                  `rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
+                  `inline-flex min-h-[44px] items-center rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors ${
                     isActive
                       ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
                       : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100'
@@ -161,7 +161,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <NavLink
                 to="/collections"
                 className={({ isActive }) =>
-                  `rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
+                  `inline-flex min-h-[44px] items-center rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors ${
                     isActive
                       ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
                       : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100'
@@ -173,7 +173,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <NavLink
                 to="/about"
                 className={({ isActive }) =>
-                  `rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
+                  `inline-flex min-h-[44px] items-center rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors ${
                     isActive
                       ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
                       : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100'
@@ -185,7 +185,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <NavLink
                 to="/submit"
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
+                  `inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors ${
                     isActive
                       ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
                       : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100'
@@ -199,7 +199,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           {!hasPageSearch && (
-            <form onSubmit={handleSearch} className="hidden max-w-sm flex-1 md:flex" role="search">
+            <form onSubmit={handleSearch} className="hidden max-w-xs flex-1 xl:flex" role="search">
               <div className="relative w-full">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
                 <input
@@ -223,7 +223,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               href={REPO_GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-[12px] font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 sm:inline-flex"
+              className="hidden min-h-[44px] items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-[12px] font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 sm:inline-flex"
             >
               <Github className="h-3.5 w-3.5" />
               GitHub
@@ -234,7 +234,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               onClick={() => setDark((d) => !d)}
               aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
               title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
             >
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -243,7 +243,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 md:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 lg:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -251,7 +251,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
 
         {mobileMenuOpen && (
-          <div className="border-t border-zinc-200 bg-white px-4 pb-4 pt-3 md:hidden dark:border-zinc-800 dark:bg-[#0a0b0e]">
+          <div className="border-t border-zinc-200 bg-white px-4 pb-4 pt-3 lg:hidden dark:border-zinc-800 dark:bg-[#0a0b0e]">
             {!hasPageSearch && (
               <form onSubmit={handleSearch} role="search" className="mb-3">
                 <div className="relative">
@@ -270,7 +270,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <Link
                 to="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 <BookOpen className="h-4 w-4" />
                 Catalog
@@ -278,7 +278,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <Link
                 to="/explore"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 <Compass className="h-4 w-4" />
                 Explore Skills{totalSkills !== null ? ` (${totalSkills})` : ''}
@@ -286,28 +286,28 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <Link
                 to="/categories"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 Categories
               </Link>
               <Link
                 to="/collections"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 Collections
               </Link>
               <Link
                 to="/about"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 About
               </Link>
               <Link
                 to="/submit"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 <PlusCircle className="h-4 w-4" />
                 Submit Skill
@@ -316,7 +316,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 href={REPO_GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 <Github className="h-4 w-4" />
                 GitHub

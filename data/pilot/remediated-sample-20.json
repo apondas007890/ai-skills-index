@@ -1,0 +1,1010 @@
+[
+  {
+    "index": 1,
+    "batch": "sample_20",
+    "id": "morluto-rea",
+    "name": "Rea",
+    "primary_category": "security",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Reverse engineering",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+    "what_it_does": "Understand how it works, down to the binary level. Website · Guides · Showcases Quick start · Showcases · [Ho",
+    "best_for": [
+      "Works with: claude-code",
+      "Key topics: agent-skills, ai, android, claude-code, cli"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (479,751 stars, MIT license) and https://raw.githubusercontent.com/morluto/rea/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/morluto/rea/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 2,
+    "batch": "sample_20",
+    "id": "superpowers",
+    "name": "Superpowers",
+    "primary_category": "coding",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Software engineering workflows",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Testing"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "An agentic software engineering framework that enforces TDD, systematic-debugging, brainstorming, and writing-plans through composable SKILL.md modules so coding agents work like disciplined engineers.",
+    "what_it_does": "Bootstraps agents with a using-superpowers routing discipline that requires checking and following structured SKILL.md workflows before writing code or answering implementation questions.",
+    "best_for": [
+      "Enforcing test-driven development and root-cause debugging",
+      "Breaking complex features into explicit writing-plans and executing-plans steps",
+      "Authoring new skills with writing-skills TDD checks"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (327,436 stars, MIT license) and https://raw.githubusercontent.com/obra/superpowers/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "cursor",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "gemini-cli",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "github-copilot",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "opencode",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "antigravity",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/obra/superpowers/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 3,
+    "batch": "sample_20",
+    "id": "anthropic-skills",
+    "name": "Anthropic Official Skills",
+    "primary_category": "agents",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Agent workflow skills",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Testing"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Official reference repository defining the open SKILL.md pattern, including skill-creator, frontend-design, and reusable templates for building and routing AI agent capabilities.",
+    "what_it_does": "Establishes the standard SKILL.md directory convention where frontmatter description acts as a routing trigger (\"Use when...\") and Markdown instructions guide agent execution.",
+    "best_for": [
+      "Learning the canonical SKILL.md structure and routing-rule best practices",
+      "Creating and iterating on custom agent skills via skill-creator",
+      "Bootstrapping new skills from skills/template/SKILL.md"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (201,014 stars, Apache-2.0 license) and https://raw.githubusercontent.com/anthropics/skills/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/anthropics/skills/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 4,
+    "batch": "sample_20",
+    "id": "ponytail",
+    "name": "Ponytail",
+    "primary_category": "security",
+    "primary_resource_type": "Agent Platform",
+    "resource_types": [
+      "Agent Platform"
+    ],
+    "primary_capability": "Security auditing & vetting",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Testing"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Source repository"
+    ],
+    "usage_model": "Other",
+    "clean_description": "Forces AI coding agents to climb a strict \"Decision Ladder\" before writing new code, preventing over-engineering and unnecessary dependencies. Encourages reusing existing codebase helpers, standard library features, and native platform capabilities first.",
+    "what_it_does": "Provides a portable SKILL.md / AGENTS.md instruction set with adjustable intensity modes (lite, full, ultra) and companion audit/review commands (/ponytail-review, /ponytail-audit) to keep generated diffs minimal while preserving error handling, security, and accessibility.",
+    "best_for": [
+      "Preventing AI agents from over-engineering simple features",
+      "Auditing bloated pull requests or diffs",
+      "Enforcing codebase reuse and minimal-code discipline",
+      "Multi-agent setups across Claude Code, Cursor, Codex, and Gemini CLI"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (199,333 stars, MIT license) and https://raw.githubusercontent.com/dietrichgebert/ponytail/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/dietrichgebert/ponytail/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 5,
+    "batch": "sample_20",
+    "id": "voltagent-awesome-design-md",
+    "name": "Awesome Design Md",
+    "primary_category": "design",
+    "primary_resource_type": "Directory",
+    "resource_types": [
+      "Directory"
+    ],
+    "primary_capability": "Resource & skill discovery",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "Local development environment"
+    ],
+    "access_methods": [
+      "Source repository"
+    ],
+    "usage_model": "Reference directory",
+    "clean_description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+    "what_it_does": "Provides UI/UX design rules, component patterns, typography, accessibility, or visual polish. Focused on awesome-list, design-md, design-system, design-tokens and designed to work with claude-code, codex, cursor, gemini-cli.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: awesome-list, design-md, design-system, design-tokens, figma"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (129,227 stars, MIT license) and https://raw.githubusercontent.com/VoltAgent/awesome-design-md/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 6,
+    "batch": "sample_20",
+    "id": "leonxlnx-taste-skill",
+    "name": "Taste Skill",
+    "primary_category": "design",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "UI/UX design & review",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+    "what_it_does": "Provides UI/UX design rules, component patterns, typography, accessibility, or visual polish. Focused on agent-skills, ai-agents, anti-slop, claude-code and designed to work with claude-code, codex, cursor.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor",
+      "Key topics: agent-skills, ai-agents, anti-slop, claude-code, codex"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (121,974 stars, MIT license) and https://raw.githubusercontent.com/Leonxlnx/taste-skill/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/Leonxlnx/taste-skill/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 7,
+    "batch": "sample_20",
+    "id": "addyosmani-agent-skills",
+    "name": "Agent Skills",
+    "primary_category": "coding",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Software engineering workflows",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Security",
+      "Testing"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Production-grade engineering skills for AI coding agents.",
+    "what_it_does": "Agent Skills Production-grade engineering skills for AI coding agents. Skills encode the workflows, quality gates, and best practices that senior engineers use when building software. These ones are packaged so AI agents follow them consistently across every phase of development.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, antigravity",
+      "Key topics: agent-skills, antigravity, claude-code, codex, cursor"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (120,608 stars, MIT license) and https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 8,
+    "batch": "sample_20",
+    "id": "pbakaus-impeccable",
+    "name": "Impeccable",
+    "primary_category": "design",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "UI/UX design & review",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Security",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Gives AI coding agents a structured frontend design workflow to critique interfaces, audit accessibility and responsiveness, steer visual polish (bolder, quieter, polish), and catch generic AI UI patterns before shipping.",
+    "what_it_does": "Equips coding agents with targeted UI/UX commands (critique, audit, polish, bolder, quieter, harden), project design-context setup (PRODUCT.md and DESIGN.md), and deterministic anti-slop checks that flag cramped spacing, skipped headings, and layout flaws without needing an external LLM API key.",
+    "best_for": [
+      "Refining existing UI components, landing pages, and dashboards with coding agents",
+      "Running structured usability critiques and accessibility/responsive audits before release",
+      "Capturing a consistent DESIGN.md style guide for your project",
+      "Not meant for backend services, database pipelines, or non-UI engineering tasks"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (117,527 stars, Apache-2.0 license) and https://raw.githubusercontent.com/pbakaus/impeccable/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "cursor",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "gemini-cli",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "github-copilot",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "opencode",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "kiro",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "antigravity",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/pbakaus/impeccable/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 9,
+    "batch": "sample_20",
+    "id": "paperclipai-paperclip",
+    "name": "Paperclip",
+    "primary_category": "agents",
+    "primary_resource_type": "Agent Platform",
+    "resource_types": [
+      "Agent Platform"
+    ],
+    "primary_capability": "Agent orchestration & management",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Security",
+      "Research",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Source repository"
+    ],
+    "usage_model": "Other",
+    "clean_description": "The open-source app everyone uses to manage agents at work",
+    "what_it_does": "Quickstart &middot; Docs &middot; GitHub &middot; Discord &middot; Twitter &middot; Website Sign up for the Paperclip Cloud waitlist → Paperclip is the app people use to manage AI agents for work. Open-source orchestration for teams of AI agents. If OpenClaw is an _employee_, Paperclip is the _company_.",
+    "best_for": [
+      "Works with: claude-code, codex",
+      "Key topics: acpx, agent-orchestration, agent-skills, agentic-ai, ai-agents"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (117,383 stars, MIT license) and https://raw.githubusercontent.com/paperclipai/paperclip/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/paperclipai/paperclip/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 10,
+    "batch": "sample_20",
+    "id": "nexu-io-open-design",
+    "name": "Open Design",
+    "primary_category": "design",
+    "primary_resource_type": "Agent Platform",
+    "resource_types": [
+      "Agent Platform"
+    ],
+    "primary_capability": "UI/UX design & review",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Source repository"
+    ],
+    "usage_model": "Other",
+    "clean_description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace.",
+    "what_it_does": "Provides UI/UX design rules, component patterns, typography, accessibility, or visual polish. Focused on agent-skills, ai-design, byok, claude-code-for-design and designed to work with claude-code, codex, cursor.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor",
+      "Key topics: agent-skills, ai-design, byok, claude-code-for-design, claude-design"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (109,672 stars, Apache-2.0 license) and https://raw.githubusercontent.com/nexu-io/open-design/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "opencode",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/nexu-io/open-design/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 11,
+    "batch": "sample_20",
+    "id": "tt-a1i-archify",
+    "name": "Archify",
+    "primary_category": "image-video",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Visual & media generation",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+    "what_it_does": "Provides programmatic video editing, motion graphics, storyboarding, or visual media generation. Focused on agent-skills, ai-agents, architecture-diagram, claude-code and designed to work with claude-code, codex, cursor, opencode.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, opencode",
+      "Key topics: agent-skills, ai-agents, architecture-diagram, claude-code, claude-skills"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (100,560 stars, Apache-2.0 license) and https://raw.githubusercontent.com/tt-a1i/archify/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/tt-a1i/archify/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 12,
+    "batch": "sample_20",
+    "id": "hyperframes",
+    "name": "HeyGen HyperFrames",
+    "primary_category": "image-video",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Visual & media generation",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "HeyGen's open-source AI video editor for people and agents that turns HTML/code compositions into frame-accurate MP4 videos using headless Chrome and FFmpeg.",
+    "what_it_does": "Lets coding agents write or edit declarative HTML/CSS/JS video scenes and render them deterministically frame-by-frame, with visual inspection in HyperFrames Studio.",
+    "best_for": [
+      "Programmatic YouTube explainers, product demos, and motion graphics",
+      "Frame-accurate AI video editing controlled by code rather than opaque video models",
+      "Integrating video rendering directly into Claude Code or Cursor workflows"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (90,817 stars, Apache-2.0 license) and https://raw.githubusercontent.com/heygen-com/hyperframes/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/heygen-com/hyperframes/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 13,
+    "batch": "sample_20",
+    "id": "career-ops-hq-career-ops",
+    "name": "Career Ops",
+    "primary_category": "productivity",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Writing & personal productivity",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Open-source AI job search agent and job finder: scan job boards, score each job 1-5 against your CV before you apply, tailor an ATS-friendly resume and cover letter, get interview prep and an application tracker. It helps you fill in each application; you press Submit. Runs locally in Codex, OpenCode and other AI CLIs, or as a Claude Code plugin.",
+    "what_it_does": "Provides planning, writing, note-taking, or personal knowledge management workflows. Focused on agent-skills, ai-agent, ai-job-search, ats and designed to work with claude-code, codex, gemini-cli, opencode.",
+    "best_for": [
+      "Works with: claude-code, codex, gemini-cli, opencode",
+      "Key topics: agent-skills, ai-agent, ai-job-search, ats, career"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (85,067 stars, MIT license) and https://raw.githubusercontent.com/career-ops-hq/career-ops/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/career-ops-hq/career-ops/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 14,
+    "batch": "sample_20",
+    "id": "composiohq-awesome-claude-skills",
+    "name": "Awesome Claude Skills",
+    "primary_category": "agents",
+    "primary_resource_type": "Directory",
+    "resource_types": [
+      "Directory"
+    ],
+    "primary_capability": "Resource & skill discovery",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Security"
+    ],
+    "environments": [
+      "Local development environment"
+    ],
+    "access_methods": [
+      "Source repository"
+    ],
+    "usage_model": "Reference directory",
+    "clean_description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
+    "what_it_does": "Give your skills real-world actions Skills tell your agent how to work. An MCP Gateway gives it secure access to the tools it needs. Composio MCP Gateway provides a single MCP endpoint for 1,000+ integrations with built-in authentication, team-based access controls, audit logs, and production-ready reliability.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, gemini-cli, antigravity",
+      "Key topics: agent-skills, ai-agents, antigravity, automation, claude"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (80,396 stars, Unknown license) and https://raw.githubusercontent.com/ComposioHQ/awesome-claude-skills/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/ComposioHQ/awesome-claude-skills/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 15,
+    "batch": "sample_20",
+    "id": "cloudflare-security-audit-skill",
+    "name": "Security Audit Skill",
+    "primary_category": "security",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Security auditing & vetting",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Security"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+    "what_it_does": "security-audit A coding-agent skill that turns your agent into a security auditor. It orchestrates isolated agents through reconnaissance, coverage-led hunting, candidate validation, structured output, independent record verification, and target-neutral reporting. This is the skill that seeded Cloudflare's vulnerability discovery harness, described in Build your own vulnerability harness.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: coding, agent-skills"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (78,856 stars, MIT license) and https://raw.githubusercontent.com/cloudflare/security-audit-skill/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/cloudflare/security-audit-skill/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 16,
+    "batch": "sample_20",
+    "id": "mvanhorn-last30days-skill",
+    "name": "Last30days Skill",
+    "primary_category": "youtube",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Topic & content research",
+    "work_areas": [
+      "Backend",
+      "Testing",
+      "Research",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+    "what_it_does": "Provides creator workflows for scripting, hooks, thumbnails, titles, and channel growth. Focused on agent-skills, artificial-intelligence, automation, bot and designed to work with claude-code, codex, cursor, gemini-cli.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: agent-skills, artificial-intelligence, automation, bot, command-line"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (75,740 stars, MIT license) and https://raw.githubusercontent.com/mvanhorn/last30days-skill/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "cursor",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "gemini-cli",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "github-copilot",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/mvanhorn/last30days-skill/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 17,
+    "batch": "sample_20",
+    "id": "blader-humanizer",
+    "name": "Humanizer",
+    "primary_category": "productivity",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Writing & personal productivity",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Testing",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler.",
+    "what_it_does": "Provides planning, writing, note-taking, or personal knowledge management workflows. Focused on agent-skills, ai-humanizer, ai-writing, chatgpt and designed to work with claude-code, codex, cursor.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor",
+      "Key topics: agent-skills, ai-humanizer, ai-writing, chatgpt, claude"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (73,987 stars, MIT license) and https://raw.githubusercontent.com/blader/humanizer/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/blader/humanizer/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 18,
+    "batch": "sample_20",
+    "id": "coreyhaines31-marketingskills",
+    "name": "Marketingskills",
+    "primary_category": "business",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "SEO auditing",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
+    "what_it_does": "Provides SEO, marketing, product management, analytics, or business workflow templates. Focused on agent-skills, ai-agents, ai-seo, claude and designed to work with claude-code, codex, cursor.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor",
+      "Key topics: agent-skills, ai-agents, ai-seo, claude, claude-code"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (62,849 stars, MIT license) and https://raw.githubusercontent.com/coreyhaines31/marketingskills/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "cursor",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "windsurf",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 19,
+    "batch": "sample_20",
+    "id": "hallmark",
+    "name": "Hallmark",
+    "primary_category": "design",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "UI/UX design & review",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Security",
+      "Research",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "A purpose-built UI/UX design skill by Nutlope that replaces generic AI \"template slop\" with curated visual themes, intentional typography, and automated browser linting (sloplint).",
+    "what_it_does": "Provides structured modes including /hallmark redesign, /hallmark audit, and Study alongside dozens of visual themes and Puppeteer-based multi-viewport checks to catch layout flaws and AI UI clichés.",
+    "best_for": [
+      "Redesigning existing web apps with cohesive typography and deliberate color systems",
+      "Running /hallmark audit to catch generic AI UI anti-patterns",
+      "Extracting design DNA from reference URLs or screenshots"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (61,617 stars, MIT license) and https://raw.githubusercontent.com/nutlope/hallmark/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "cursor",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "opencode",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/nutlope/hallmark/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  },
+  {
+    "index": 20,
+    "batch": "sample_20",
+    "id": "emilkowalski-skills",
+    "name": "Skills",
+    "primary_category": "image-video",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Visual & media generation",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Testing"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Design-engineering skills by Emil Kowalski focused on UI motion, micro-interactions, and front-end polish for designers and engineers.",
+    "what_it_does": "Provides programmatic video editing, motion graphics, storyboarding, or visual media generation. Focused on agent-skills, animation, claude-code, codex and designed to work with claude-code, codex, cursor.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor",
+      "Key topics: agent-skills, animation, claude-code, codex, cursor"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (60,115 stars, MIT license) and https://raw.githubusercontent.com/emilkowalski/skills/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/README.md",
+    "source_language": "en",
+    "needs_human_review": false,
+    "review_reason": null
+  }
+]

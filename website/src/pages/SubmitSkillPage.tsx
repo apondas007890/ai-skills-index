@@ -19,6 +19,7 @@ export function SubmitSkillPage() {
   const [verifying, setVerifying] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [verifyError, setVerifyError] = useState<string | null>(null);
+  const [duplicateSkillId, setDuplicateSkillId] = useState<string | null>(null);
   const [verifiedInfo, setVerifiedInfo] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedIssueUrl, setSubmittedIssueUrl] = useState<string | null>(null);
@@ -52,6 +53,7 @@ export function SubmitSkillPage() {
 
   const handleVerify = async () => {
     setVerifyError(null);
+    setDuplicateSkillId(null);
     setVerifiedInfo(null);
 
     const parsed = parseValidUrl(url);
@@ -63,6 +65,7 @@ export function SubmitSkillPage() {
     const normalized = url.trim().replace(/\/+$/, '');
     const dup = await checkDuplicateUrlInD1(normalized);
     if (dup.exists) {
+      setDuplicateSkillId(dup.skillId || null);
       setVerifyError(`Already indexed as "${dup.skillName || 'an existing skill'}".`);
       return;
     }
@@ -117,8 +120,8 @@ export function SubmitSkillPage() {
 
   const isFormValid =
     Boolean(parseValidUrl(url)) &&
-    name.trim().length >= 1 &&
-    description.trim().length >= 1;
+    name.trim().length >= 2 &&
+    description.trim().length >= 15;
 
   const issueTitle = `[Skill Submission] ${name.trim() || 'New Skill'}`;
   const issueBody = [
@@ -262,9 +265,17 @@ export function SubmitSkillPage() {
             </div>
 
             {verifyError && (
-              <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
+              <p className="mt-2 flex flex-wrap items-center gap-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
                 <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                {verifyError}
+                <span>{verifyError}</span>
+                {duplicateSkillId && (
+                  <Link
+                    to={`/skill/${duplicateSkillId}`}
+                    className="font-semibold underline hover:text-rose-700 dark:hover:text-rose-300"
+                  >
+                    View existing entry
+                  </Link>
+                )}
               </p>
             )}
 

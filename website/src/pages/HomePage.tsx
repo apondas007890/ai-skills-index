@@ -192,36 +192,36 @@ export function HomePage() {
 
   return (
     <div className="min-w-0 space-y-8">
-      {/* Hallmark-inspired Editorial Hero with subtle architectural grid + fanned showcase */}
-      <section className="animate-fade-up bg-grid-editorial relative overflow-hidden rounded-2xl border border-zinc-200 bg-white px-5 py-10 sm:px-8 sm:py-12 dark:border-zinc-800 dark:bg-zinc-950">
+      {/* Hallmark-inspired Editorial Hero */}
+      <section className="animate-fade-up bg-grid-editorial relative overflow-hidden rounded-2xl border border-zinc-200 bg-white px-5 py-6 sm:px-8 sm:py-8 dark:border-zinc-800 dark:bg-zinc-950">
         <div className="mx-auto max-w-3xl text-center">
           <div className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-zinc-600 dark:text-zinc-400">
             <span className="text-orange-500">/</span>
             <span>skillatlas</span>
           </div>
 
-          <h1 className="mt-3 min-w-0 break-words text-3xl font-bold tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-100">
-            Discover AI agent skills for the work you want to do.
+          <h1 className="mt-2.5 min-w-0 break-words text-2xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-100">
+            Discover and evaluate AI agent skills, MCP servers, and developer tools.
           </h1>
 
-          <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Explore {totalSkills ? totalSkills.toLocaleString() : 'curated'} curated skills, MCP servers, and workflows across {activeCategories || 14} categories — with transparent quality and security evidence.
+          <p className="mx-auto mt-2.5 max-w-2xl text-[14px] leading-relaxed text-zinc-600 sm:text-[15px] dark:text-zinc-400">
+            SkillAtlas is an AI resource index where you can search, compare, and inspect {totalSkills ? `${totalSkills.toLocaleString()} ` : ''}tools with transparent quality and security evidence.
           </p>
 
-          {/* Centered Search Bar */}
-          <form onSubmit={handleSubmit} className="relative mx-auto mt-6 max-w-2xl">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+          {/* Prominent Centered Search Bar */}
+          <form onSubmit={handleSubmit} className="relative mx-auto mt-5 max-w-2xl">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search skills by task, tool, or capability (e.g. 'css', 'sql', 'mcp')..."
+              placeholder="Search by task, capability, or tool (e.g. 'test react', 'sql', 'mcp')..."
               aria-label="Search SkillAtlas"
-              className="w-full rounded-xl border border-zinc-200 bg-white py-3.5 pl-11 pr-24 text-[14px] text-zinc-900 shadow-sm placeholder:text-zinc-400 transition-colors focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-blue-500 dark:focus:bg-zinc-950"
+              className="min-h-[52px] w-full rounded-xl border border-zinc-300 bg-white py-3.5 pl-12 pr-28 text-[15px] text-zinc-900 shadow-md placeholder:text-zinc-400 transition-colors focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-blue-500 dark:focus:bg-zinc-950"
             />
             <button
               type="submit"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-600 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-blue-500 dark:hover:text-white"
+              className="absolute right-1.5 top-1/2 inline-flex min-h-[44px] -translate-y-1/2 items-center rounded-lg bg-zinc-900 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-600 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-blue-500 dark:hover:text-white"
             >
               Search
             </button>
@@ -229,7 +229,7 @@ export function HomePage() {
 
           {/* Search Suggestions & Popular Tags */}
           {!query.trim() && (
-            <div className="mt-3.5 flex flex-wrap items-center justify-center gap-1.5">
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
               <span className="mr-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
                 Try:
               </span>
@@ -238,7 +238,7 @@ export function HomePage() {
                   key={suggestion}
                   type="button"
                   onClick={() => setQuery(suggestion)}
-                  className="rounded-md border border-zinc-200 bg-white px-2.5 py-0.5 font-mono text-[11px] text-zinc-700 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-blue-500 dark:hover:text-blue-400"
+                  className="inline-flex min-h-[44px] items-center rounded-md border border-zinc-200 bg-white px-3 py-1.5 font-mono text-[11px] text-zinc-700 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-blue-500 dark:hover:text-blue-400"
                 >
                   {suggestion}
                 </button>
@@ -247,13 +247,21 @@ export function HomePage() {
                 <Link
                   key={t.tag}
                   to={`/explore?tag=${encodeURIComponent(t.tag)}`}
-                  className="rounded-md border border-zinc-200 bg-white px-2.5 py-0.5 font-mono text-[11px] text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-200"
+                  className="inline-flex min-h-[44px] items-center rounded-md border border-zinc-200 bg-white px-3 py-1.5 font-mono text-[11px] text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-200"
                 >
                   #{t.tag}
                 </Link>
               ))}
             </div>
           )}
+
+          {/* Evidence-Based Trust Messaging */}
+          <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+            Every entry separates <strong className="font-medium text-zinc-800 dark:text-zinc-200">Hands-on Tested</strong> vs.{' '}
+            <strong className="font-medium text-zinc-800 dark:text-zinc-200">Repo Signals Only</strong>,{' '}
+            <strong className="font-medium text-zinc-800 dark:text-zinc-200">Reviewed</strong> vs.{' '}
+            <strong className="font-medium text-zinc-800 dark:text-zinc-200">Unverified</strong>, and GitHub stars (popularity, not quality).
+          </p>
         </div>
 
         {/* Live Search Preview */}
@@ -268,7 +276,7 @@ export function HomePage() {
               </span>
               <Link
                 to={`/explore?q=${encodeURIComponent(query.trim())}`}
-                className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:underline dark:text-blue-400"
+                className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-blue-600 hover:underline dark:text-blue-400"
               >
                 Open in Explore <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -286,46 +294,45 @@ export function HomePage() {
             )}
           </div>
         )}
-
-        {/* Fanned 3-Card Live Showcase (Hallmark-style product triptych) */}
-        {!query.trim() && shelfSkills.length >= 3 && (
-          <div className="mx-auto mt-8 grid max-w-5xl gap-4 md:grid-cols-3 md:items-center">
-            {shelfSkills.slice(0, 3).map((skill, idx) => {
-              const tiltClass =
-                idx === 0
-                  ? 'md:-rotate-1 md:translate-y-2'
-                  : idx === 1
-                  ? 'md:z-10 md:-translate-y-1 md:shadow-xl'
-                  : 'md:rotate-1 md:translate-y-2';
-              return (
-                <Link
-                  key={skill.id}
-                  to={`/skill/${skill.id}`}
-                  className={`surface-card group block rounded-xl p-4 text-left transition-transform duration-200 hover:z-20 hover:rotate-0 hover:-translate-y-1 ${tiltClass}`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-sm font-semibold text-zinc-900 group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
-                      {skill.name}
-                    </span>
-                    <span className="shrink-0 rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-                      {skill.quality}/10
-                    </span>
-                  </div>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    {skill.description}
-                  </p>
-                  <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-                    <span className="truncate">{skill.compatible_agents.slice(0, 2).join(', ')}</span>
-                    <span className="text-blue-600 dark:text-blue-400">Inspect</span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        )}
       </section>
 
-      {/* Curated Starter Stacks + Live Category Spotlight */}
+      {/* Above-the-Fold Category Discovery (All Active Categories, empty categories never linked) */}
+      <section className="space-y-2.5">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            Browse by Category {meta ? `(${activeCategories})` : ''}
+          </h2>
+          <Link
+            to="/categories"
+            className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
+          >
+            Category guide <ArrowRight className="h-3 w-3" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          {[...categories]
+            .filter((c) => c.count > 0)
+            .sort((a, b) => b.count - a.count)
+            .map((cat) => (
+              <Link
+                key={cat.id}
+                to={`/category/${cat.id}`}
+                title={cat.name}
+                className="surface-card group flex min-h-[44px] items-center justify-between gap-2 rounded-xl px-3 py-2"
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <CategoryIcon name={cat.icon} className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400" />
+                  <span className="truncate text-xs font-medium text-zinc-800 group-hover:text-blue-600 dark:text-zinc-200 dark:group-hover:text-blue-400">
+                    {cat.name}
+                  </span>
+                </span>
+                <span className="shrink-0 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">{cat.count}</span>
+              </Link>
+            ))}
+        </div>
+      </section>
+
+      {/* Curated Starter Stacks */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
@@ -333,7 +340,7 @@ export function HomePage() {
           </h2>
           <Link
             to="/collections"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
+            className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
           >
             All collections <ArrowRight className="h-3 w-3" />
           </Link>
@@ -373,50 +380,6 @@ export function HomePage() {
             </Link>
           ))}
         </div>
-
-        <div className="flex items-center justify-between pt-2">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-            Top Categories
-          </h2>
-          <Link
-            to="/categories"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
-          >
-            All {activeCategories || categories.length} categories <ArrowRight className="h-3 w-3" />
-          </Link>
-        </div>
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          {[...categories]
-            .filter((c) => c.count > 0)
-            .sort((a, b) => b.count - a.count)
-            .slice(0, 6)
-            .map((cat) => (
-              <Link
-                key={cat.id}
-                to={`/category/${cat.id}`}
-                title={cat.name}
-                className="surface-card group flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5"
-              >
-                <span className="flex min-w-0 items-center gap-2">
-                  <CategoryIcon name={cat.icon} className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400" />
-                  <span className="text-xs font-medium text-zinc-800 group-hover:text-blue-600 dark:text-zinc-200 dark:group-hover:text-blue-400">
-                    {cat.name}
-                  </span>
-                </span>
-                <span className="shrink-0 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">{cat.count}</span>
-              </Link>
-            ))}
-        </div>
-        <div className="surface-subtle mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3 text-xs text-zinc-600 dark:text-zinc-400">
-          <span>
-            <strong className="text-zinc-900 dark:text-zinc-100">Transparent Evidence:</strong>{' '}
-            Every card separates <span className="font-mono">Quality · Basis</span> (Hands-on Tested vs. Repo Signals),{' '}
-            <span className="font-mono">Security</span> (Reviewed vs. Unverified), and <span className="font-mono">Stars</span> (popularity, not quality).
-          </span>
-          <Link to="/about" className="shrink-0 font-semibold text-blue-600 hover:underline dark:text-blue-400">
-            How we evaluate
-          </Link>
-        </div>
       </section>
 
       {/* AI Tool & Category Filters */}
@@ -432,7 +395,7 @@ export function HomePage() {
                 setQuickAgent('all');
                 setVisibleCount(12);
               }}
-              className={`shrink-0 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] shrink-0 items-center rounded-lg border px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                 quickAgent === 'all'
                   ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
                   : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
@@ -455,7 +418,7 @@ export function HomePage() {
                     setQuickAgent(isSelected ? 'all' : agent);
                     setVisibleCount(12);
                   }}
-                  className={`inline-flex shrink-0 items-center rounded-lg border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
+                  className={`inline-flex min-h-[44px] shrink-0 items-center rounded-lg border px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
                     isSelected ? accent.active : accent.idle
                   }`}
                 >
@@ -467,7 +430,7 @@ export function HomePage() {
 
           <Link
             to="/explore"
-            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-1 text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" /> All filters
           </Link>
@@ -481,13 +444,13 @@ export function HomePage() {
               setQuickCat('all');
               setVisibleCount(12);
             }}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
               quickCat === 'all'
                 ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
                 : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800'
             }`}
           >
-            All Categories ({totalSkills})
+            All Categories ({meta ? totalSkills : '…'})
           </button>
           {categories
             .filter((c) => c.count > 0)
@@ -499,7 +462,7 @@ export function HomePage() {
                   setQuickCat(cat.id === quickCat ? 'all' : cat.id);
                   setVisibleCount(12);
                 }}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   quickCat === cat.id
                     ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
                     : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800'

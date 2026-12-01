@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Bookmark, LayoutGrid, List, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import {
   defaultCategories,
@@ -22,6 +22,35 @@ const ALL_SOURCE_TYPES: SourceType[] = [
   'directory',
   'social',
   'other',
+];
+
+const RESOURCE_TYPE_OPTIONS = [
+  'Agent Skill',
+  'MCP Server',
+  'CLI Tool',
+  'Library',
+  'Framework',
+  'Workflow',
+  'Web Application',
+  'API',
+  'IDE Extension',
+  'Agent Platform',
+  'Directory',
+];
+
+const WORK_AREA_OPTIONS = [
+  'Frontend',
+  'Backend',
+  'Full-stack',
+  'Database',
+  'Data Engineering',
+  'Security',
+  'Testing',
+  'UI/UX Design',
+  'DevOps',
+  'Research',
+  'Documentation',
+  'General Productivity',
 ];
 
 const STATUS_ORDER: SkillStatus[] = [
@@ -67,6 +96,14 @@ export function ExplorePage() {
     return t ? t.split(',').filter(Boolean) : [];
   });
   const [selectedSources, setSelectedSources] = useState<SourceType[]>([]);
+  const [selectedResourceTypes, setSelectedResourceTypes] = useState<string[]>(() => {
+    const rt = searchParams.get('resource_type');
+    return rt ? rt.split(',').filter(Boolean) : [];
+  });
+  const [selectedWorkAreas, setSelectedWorkAreas] = useState<string[]>(() => {
+    const wa = searchParams.get('work_area');
+    return wa ? wa.split(',').filter(Boolean) : [];
+  });
   const [sort, setSort] = useState<SortOption>(() => (searchParams.get('sort') as SortOption) || 'quality');
   const [view, setView] = useState<'grid' | 'list'>('grid');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
@@ -113,10 +150,12 @@ export function ExplorePage() {
     if (selectedSecurity.length) next.set('security', selectedSecurity.join(','));
     if (selectedAgents.length) next.set('agent', selectedAgents.join(','));
     if (selectedTags.length) next.set('tag', selectedTags.join(','));
+    if (selectedResourceTypes.length) next.set('resource_type', selectedResourceTypes.join(','));
+    if (selectedWorkAreas.length) next.set('work_area', selectedWorkAreas.join(','));
     if (sort !== 'quality') next.set('sort', sort);
     if (visibleCount > 36) next.set('n', String(visibleCount));
     setSearchParams(next, { replace: true });
-  }, [query, selectedCategories, selectedStatuses, selectedSecurity, selectedAgents, selectedTags, sort, visibleCount, setSearchParams]);
+  }, [query, selectedCategories, selectedStatuses, selectedSecurity, selectedAgents, selectedTags, selectedResourceTypes, selectedWorkAreas, sort, visibleCount, setSearchParams]);
 
   useEffect(() => {
     if (!mobileFiltersOpen) return;
@@ -155,6 +194,8 @@ export function ExplorePage() {
         security: selectedSecurity,
         agents: selectedAgents,
         tags: selectedTags,
+        resourceTypes: selectedResourceTypes,
+        workAreas: selectedWorkAreas,
         sort: effectiveQuery && sort === 'quality' ? 'relevance' : sort,
         limit: visibleCount,
       })
@@ -185,7 +226,7 @@ export function ExplorePage() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [query, selectedCategories, selectedStatuses, selectedSecurity, selectedAgents, selectedTags, selectedSources, savedOnly, favoriteIds, sort, visibleCount]);
+  }, [query, selectedCategories, selectedStatuses, selectedSecurity, selectedAgents, selectedTags, selectedResourceTypes, selectedWorkAreas, selectedSources, savedOnly, favoriteIds, sort, visibleCount]);
 
   const activeFilterCount =
     selectedCategories.length +
@@ -193,6 +234,8 @@ export function ExplorePage() {
     selectedSecurity.length +
     selectedAgents.length +
     selectedTags.length +
+    selectedResourceTypes.length +
+    selectedWorkAreas.length +
     selectedSources.length +
     (query.trim() ? 1 : 0);
 
@@ -203,6 +246,8 @@ export function ExplorePage() {
     setSelectedSecurity([]);
     setSelectedAgents([]);
     setSelectedTags([]);
+    setSelectedResourceTypes([]);
+    setSelectedWorkAreas([]);
     setSelectedSources([]);
     setSort('quality');
     setVisibleCount(36);
@@ -220,6 +265,58 @@ export function ExplorePage() {
 
   const FilterPanel = (
     <div className="space-y-6">
+      <div>
+        <h3 className="mb-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+          Resource type
+        </h3>
+        <div className="flex flex-wrap gap-1.5">
+          {RESOURCE_TYPE_OPTIONS.map((rt) => {
+            const active = selectedResourceTypes.includes(rt);
+            return (
+              <button
+                key={rt}
+                type="button"
+                onClick={() => toggleItem(selectedResourceTypes, setSelectedResourceTypes, rt)}
+                aria-pressed={active}
+                className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
+                  active
+                    ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
+                    : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
+                }`}
+              >
+                {rt}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div>
+        <h3 className="mb-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+          Work area
+        </h3>
+        <div className="flex flex-wrap gap-1.5">
+          {WORK_AREA_OPTIONS.map((wa) => {
+            const active = selectedWorkAreas.includes(wa);
+            return (
+              <button
+                key={wa}
+                type="button"
+                onClick={() => toggleItem(selectedWorkAreas, setSelectedWorkAreas, wa)}
+                aria-pressed={active}
+                className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
+                  active
+                    ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
+                    : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
+                }`}
+              >
+                {wa}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <div>
         <h3 className="mb-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
           Categories
@@ -423,7 +520,7 @@ export function ExplorePage() {
           </button>
 
           <select
-            value={sort}
+            value={query.trim().length >= 2 && sort === 'quality' ? 'relevance' : sort}
             onChange={(e) => setSort(e.target.value as SortOption)}
             aria-label="Sort skills"
             className="rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 focus:border-blue-600 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
@@ -576,29 +673,46 @@ export function ExplorePage() {
           ) : (
             <div className="surface-card rounded-2xl p-10 text-center">
               <p className="text-[15px] font-semibold text-zinc-900 dark:text-zinc-100">
-                No matching skills found
+                {query.trim()
+                  ? `No matching resources found for "${query.trim()}"`
+                  : 'No matching resources found'}
               </p>
-              <p className="mt-1 text-[13px] text-zinc-500 dark:text-zinc-400">
-                Try broadening your search or clearing active filters.
+              <p className="mx-auto mt-1.5 max-w-md text-[13px] text-zinc-500 dark:text-zinc-400">
+                Try a broader term (such as <span className="font-mono">react</span>, <span className="font-mono">sql</span>, or <span className="font-mono">playwright</span>), clear active filters, or browse all categories.
               </p>
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white dark:bg-zinc-100 dark:text-zinc-900"
-              >
-                <RotateCcw className="h-3.5 w-3.5" /> Reset all filters
-              </button>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-600 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-blue-500 dark:hover:text-white"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" /> Reset all filters
+                </button>
+                <Link
+                  to="/categories"
+                  className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                >
+                  Browse all categories
+                </Link>
+              </div>
             </div>
           )}
         </div>
       </div>
 
       {mobileFiltersOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div
+          className="fixed inset-0 z-50 flex lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="mobile-filters-title"
+        >
           <div className="fixed inset-0 bg-black/60" onClick={() => setMobileFiltersOpen(false)} />
           <div className="relative ml-auto flex h-full w-full max-w-xs flex-col overflow-y-auto border-l border-zinc-200 bg-white p-5 shadow-2xl dark:border-zinc-800 dark:bg-[#12141a]">
             <div className="mb-4 flex items-center justify-between border-b border-zinc-200 pb-3 dark:border-zinc-800">
-              <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Filters</span>
+              <h2 id="mobile-filters-title" className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                Filters
+              </h2>
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}

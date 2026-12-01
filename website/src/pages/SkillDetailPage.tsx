@@ -7,7 +7,6 @@ import {
   Check,
   Copy,
   Shield,
-  Star,
 } from 'lucide-react';
 import { fetchSkillByIdFromD1, getCategoryById } from '../lib/data';
 import type { Skill } from '../types/skill';
@@ -16,8 +15,26 @@ import { usePageSeo } from '../lib/seo';
 import { StatusBadge } from '../components/StatusBadge';
 import { AgentBadge } from '../components/AgentBadge';
 import { CategoryIcon } from '../components/CategoryIcon';
-import { SkillCard, formatStars } from '../components/SkillCard';
+import { SkillCard } from '../components/SkillCard';
 import { RichText } from '../components/RichText';
+
+const EVIDENCE_LABEL: Record<string, string> = {
+  tested: 'Tested',
+  officially_supported: 'Officially supported',
+  declared_by_author: 'Declared by author',
+  format_compatible: 'Format-compatible',
+  unknown: 'Unknown',
+  not_applicable: 'Not applicable',
+};
+
+const RELATION_LABEL: Record<string, string> = {
+  runs_inside: 'Runs inside',
+  connects_via_mcp: 'Connects via MCP',
+  format_compatible: 'Format-compatible',
+  inspects_files_for: 'Inspects files for',
+  unknown: 'Relation unverified',
+  not_applicable: 'Not applicable',
+};
 
 export function SkillDetailPage() {
   const { skillId } = useParams<{ skillId: string }>();
@@ -55,10 +72,14 @@ export function SkillDetailPage() {
   }, [skillId]);
 
   usePageSeo({
-    title: skill ? `${skill.name} — AI Agent Skill` : loading ? 'Loading Skill' : 'Skill Not Found',
+    title: skill
+      ? `${skill.name} — ${skill.primary_resource_type || 'AI Resource'}`
+      : loading
+        ? 'Loading Resource'
+        : 'Resource Not Found',
     description: skill
-      ? `${skill.description} Quality ${skill.quality}/10, ${skill.security} security, compatible with ${skill.compatible_agents.slice(0, 4).join(', ')}.`
-      : 'The requested AI skill was not found on SkillAtlas.',
+      ? `${skill.description} Quality ${skill.quality}/10, ${skill.security} security.`
+      : 'The requested AI resource was not found on SkillAtlas.',
     path: skill ? `/skill/${skill.id}` : '/explore',
     noindex: !loading && !skill,
     jsonLd: skill
@@ -110,6 +131,27 @@ export function SkillDetailPage() {
   const primaryCat = getCategoryById(skill.primary_category);
   const securityMeta = SECURITY_META[skill.security];
   const fallbackRelated = relatedSkills;
+  const secondaryTypes = (skill.resource_types || []).filter(
+    (t) => t !== skill.primary_resource_type
+  );
+  const hasWorkAreasOrEnvs =
+    (skill.work_areas && skill.work_areas.length > 0) ||
+    (skill.environments && skill.environments.length > 0);
+  const rawCompat =
+    skill.agent_compatibility && skill.agent_compatibility.length > 0
+      ? skill.agent_compatibility
+      : skill.compatible_agents.map((ag) => ({
+          agent: ag,
+          evidence: 'unknown',
+          relation: 'unknown',
+        }));
+  const visibleCompat = rawCompat.filter(
+    (item) => item.evidence !== 'not_applicable' && item.relation !== 'not_applicable'
+  );
+  const hasCompat = visibleCompat.length > 0;
+  const hasLimitationsOrModel =
+    skill.limitations.length > 0 ||
+    (Boolean(skill.model_compatibility) && skill.model_compatibility !== 'Unknown');
 
   return (
     <div className="animate-fade-up space-y-8">
@@ -143,6 +185,7 @@ export function SkillDetailPage() {
         </button>
       </div>
 
+      {/* 1. Name & Short Description + 2. Resource Type & Primary Capability */}
       <section className="surface-card rounded-2xl p-6 sm:p-7">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="space-y-3">
@@ -150,48 +193,46 @@ export function SkillDetailPage() {
               <h1 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-100">
                 {skill.name}
               </h1>
-              <StatusBadge status={skill.status} />
+              {skill.primary_resource_type && (
+                <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 dark:border-blue-800/70 dark:bg-blue-950/60 dark:text-blue-300">
+                  {skill.primary_resource_type}
+                </span>
+              )}
+              {secondaryTypes.map((rt) => (
+                <span
+                  key={rt}
+                  className="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                >
+                  {rt}
+                </span>
+              ))}
+              {skill.primary_capability && (
+                <span className="inline-flex items-center rounded-full border border-zinc-200 bg-white px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
+                  Capability: {skill.primary_capability}
+                </span>
+              )}
               <span
                 className={
                   skill.tested
-                    ? 'inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300'
-                    : 'inline-flex items-center rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800/70 dark:text-zinc-400'
+                    ? 'inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    : 'inline-flex items-center rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300'
                 }
               >
                 {skill.tested ? 'Hands-on Tested' : 'Repo Signals Only'}
               </span>
-              {skill.stars !== null && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
-                  <Star className="h-3.5 w-3.5 text-amber-500" />
-                  {formatStars(skill.stars)}
-                </span>
-              )}
-              <span className="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
-                {skill.quality}/10
+              <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${securityMeta.badgeClass}`}>
+                <Shield className="h-3 w-3" />
+                {securityMeta.label}
               </span>
             </div>
 
             <p className="max-w-3xl text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-300">
               <RichText text={skill.description} />
             </p>
-
-            <div className="flex flex-wrap items-center gap-2 pt-1.5">
-              <span className="mr-0.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                Works with:
-              </span>
-              {skill.compatible_agents.map((ag) => (
-                <Link
-                  key={ag}
-                  to={`/explore?agent=${encodeURIComponent(ag)}`}
-                  className="transition-opacity hover:opacity-80"
-                >
-                  <AgentBadge agent={ag} />
-                </Link>
-              ))}
-            </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          {/* 10. Primary Source Link & Share Actions */}
+          <div className="flex shrink-0 flex-wrap gap-2">
             <a
               href={skill.source}
               target="_blank"
@@ -225,46 +266,136 @@ export function SkillDetailPage() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <div className="space-y-5">
-          <div className="surface-card rounded-2xl p-6">
-            <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-              What it does
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-              <RichText text={skill.what_it_does} />
-            </p>
+          {/* 3. What it does, 4. Best for, 5. How it works & evaluation verdict */}
+          {(skill.what_it_does || skill.best_for.length > 0 || skill.verdict) && (
+            <div className="surface-card rounded-2xl p-6">
+              {skill.what_it_does && (
+                <>
+                  <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    What it does &amp; how it works
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+                    <RichText text={skill.what_it_does} />
+                  </p>
+                </>
+              )}
 
-            <h2 className="mt-6 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-              Best for
-            </h2>
-            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-zinc-700 dark:text-zinc-300">
-              {skill.best_for.map((item) => (
-                <li key={item}>
-                  <RichText text={item} />
-                </li>
-              ))}
-            </ul>
+              {skill.best_for.length > 0 && (
+                <>
+                  <h2 className={`${skill.what_it_does ? 'mt-6' : ''} text-sm font-semibold text-zinc-900 dark:text-zinc-100`}>
+                    Best for
+                  </h2>
+                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-zinc-700 dark:text-zinc-300">
+                    {skill.best_for.map((item) => (
+                      <li key={item}>
+                        <RichText text={item} />
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
 
-            <h2 className="mt-6 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-              Evaluation verdict
-            </h2>
-            <div className="mt-2 border-l-2 border-blue-600 pl-4 dark:border-blue-500">
-              <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                <RichText text={skill.verdict} />
-              </p>
-              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                {skill.tested
-                  ? 'Score reflects hands-on testing, instruction clarity, and repository health.'
-                  : 'Score reflects repository signals (stars, recent maintenance, license, and documentation) rather than hands-on execution.'}
-              </p>
+              {skill.verdict && (
+                <>
+                  <h2 className="mt-6 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    Evaluation verdict
+                  </h2>
+                  <div className="mt-2 border-l-2 border-blue-600 pl-4 dark:border-blue-500">
+                    <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                      <RichText text={skill.verdict} />
+                    </p>
+                    <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                      {skill.tested
+                        ? 'Score reflects hands-on testing, instruction clarity, and repository health.'
+                        : 'Score reflects repository signals (stars, maintenance, license, and documentation) rather than hands-on execution.'}
+                    </p>
+                  </div>
+                </>
+              )}
             </div>
-          </div>
+          )}
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="surface-card rounded-2xl p-5">
+          {/* 6. Work areas and environments */}
+          {hasWorkAreasOrEnvs && (
+            <div className="surface-card rounded-2xl p-6">
+              <div className="grid gap-5 sm:grid-cols-2">
+                {skill.work_areas && skill.work_areas.length > 0 && (
+                  <div>
+                    <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                      Work areas
+                    </h2>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {skill.work_areas.map((area) => (
+                        <span
+                          key={area}
+                          className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                        >
+                          {area}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {skill.environments && skill.environments.length > 0 && (
+                  <div>
+                    <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                      Environments
+                    </h2>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {skill.environments.map((env) => (
+                        <span
+                          key={env}
+                          className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                        >
+                          {env}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* 7. Agent compatibility and evidence */}
+          {hasCompat && (
+            <div className="surface-card rounded-2xl p-6">
               <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                Limitations
+                Agent compatibility &amp; evidence
               </h2>
-              {skill.limitations.length > 0 ? (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {visibleCompat.map((item) => (
+                  <Link
+                    key={item.agent}
+                    to={`/explore?agent=${encodeURIComponent(item.agent)}`}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50/70 px-2.5 py-1.5 text-xs transition-colors hover:border-blue-400 dark:border-zinc-800 dark:bg-zinc-900"
+                  >
+                    <AgentBadge agent={item.agent} />
+                    <span className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                      {RELATION_LABEL[item.relation] || item.relation} ·{' '}
+                      <strong className="font-medium text-zinc-800 dark:text-zinc-200">
+                        {EVIDENCE_LABEL[item.evidence] || item.evidence}
+                      </strong>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 8. Requirements and limitations */}
+          {hasLimitationsOrModel && (
+            <div className="surface-card rounded-2xl p-6">
+              <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                Requirements &amp; limitations
+              </h2>
+              {skill.model_compatibility && skill.model_compatibility !== 'Unknown' && (
+                <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
+                  <span className="font-semibold text-zinc-800 dark:text-zinc-200">Model support:</span>{' '}
+                  {skill.model_compatibility}
+                </p>
+              )}
+              {skill.limitations.length > 0 && (
                 <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-zinc-600 dark:text-zinc-400">
                   {skill.limitations.map((lim) => (
                     <li key={lim}>
@@ -272,40 +403,43 @@ export function SkillDetailPage() {
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <p className="mt-2.5 text-sm text-zinc-500 dark:text-zinc-400">No limitations documented.</p>
               )}
-            </div>
-
-            <div className="surface-card rounded-2xl p-5">
-              <h2 className="flex items-center gap-1.5 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />
-                Risk &amp; security
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                <RichText text={skill.risk || 'Review instructions before installing.'} />
-              </p>
-            </div>
-          </div>
-
-          {skill.notes && (
-            <div className="surface-card rounded-2xl p-6">
-              <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                Personal notes
-              </h2>
-              <p className="mt-2 text-sm text-zinc-700 dark:text-zinc-300">
-                <RichText text={skill.notes} />
-              </p>
             </div>
           )}
         </div>
 
+        {/* 9. Quality & Review Evidence + 10. Source & Access Sidebar */}
         <aside className="space-y-4">
           <div className="surface-card rounded-2xl p-5">
             <h2 className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-              Metadata
+              Quality &amp; review evidence
             </h2>
             <dl className="mt-4 space-y-3 text-sm">
+              <div className="flex items-center justify-between gap-2">
+                <dt className="text-zinc-500 dark:text-zinc-400">Quality Score</dt>
+                <dd className="font-mono font-semibold text-zinc-900 dark:text-zinc-100">
+                  {skill.quality}/10
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <dt className="text-zinc-500 dark:text-zinc-400">Status</dt>
+                <dd><StatusBadge status={skill.status} size="xs" /></dd>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <dt className="text-zinc-500 dark:text-zinc-400">Testing</dt>
+                <dd className="font-mono text-xs text-zinc-800 dark:text-zinc-200">
+                  {skill.tested ? 'Hands-on Tested' : 'Repo Signals Only'}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <dt className="text-zinc-500 dark:text-zinc-400">Security</dt>
+                <dd>
+                  <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${securityMeta.badgeClass}`}>
+                    <Shield className="h-3 w-3" />
+                    {securityMeta.label}
+                  </span>
+                </dd>
+              </div>
               <div className="flex items-center justify-between gap-2">
                 <dt className="text-zinc-500 dark:text-zinc-400">Author</dt>
                 <dd className="font-mono font-medium text-zinc-900 dark:text-zinc-100">{skill.author}</dd>
@@ -318,6 +452,20 @@ export function SkillDetailPage() {
                   </dd>
                 </div>
               )}
+              {skill.license && skill.license !== 'unknown' && (
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-zinc-500 dark:text-zinc-400">License</dt>
+                  <dd className="font-mono text-xs text-zinc-800 dark:text-zinc-200">{skill.license}</dd>
+                </div>
+              )}
+              {skill.usage_model && (
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-zinc-500 dark:text-zinc-400">How to Use</dt>
+                  <dd className="text-right text-xs font-medium text-zinc-800 dark:text-zinc-200">
+                    {skill.usage_model}
+                  </dd>
+                </div>
+              )}
               {skill.last_pushed && (
                 <div className="flex items-center justify-between gap-2">
                   <dt className="text-zinc-500 dark:text-zinc-400">Repo Activity</dt>
@@ -325,92 +473,78 @@ export function SkillDetailPage() {
                 </div>
               )}
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-zinc-500 dark:text-zinc-400">Security</dt>
-                <dd>
-                  <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${securityMeta.badgeClass}`}>
-                    <Shield className="h-3 w-3" />
-                    {securityMeta.label}
-                  </span>
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <dt className="text-zinc-500 dark:text-zinc-400">Testing</dt>
-                <dd className="font-mono text-xs text-zinc-800 dark:text-zinc-200">
-                  {skill.tested ? 'Hands-on verified' : 'Metadata & docs only'}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <dt className="text-zinc-500 dark:text-zinc-400">License</dt>
-                <dd className="font-mono text-xs text-zinc-800 dark:text-zinc-200">{skill.license}</dd>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <dt className="text-zinc-500 dark:text-zinc-400">Source Type</dt>
-                <dd className="font-mono text-xs text-zinc-800 dark:text-zinc-200">{skill.source_type}</dd>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <dt className="text-zinc-500 dark:text-zinc-400">Added</dt>
-                <dd className="font-mono text-xs text-zinc-800 dark:text-zinc-200">{skill.added}</dd>
-              </div>
-              <div className="flex items-center justify-between gap-2">
                 <dt className="text-zinc-500 dark:text-zinc-400">Last Reviewed</dt>
                 <dd className="font-mono text-xs text-zinc-800 dark:text-zinc-200">{skill.last_reviewed}</dd>
               </div>
             </dl>
 
-            <div className="mt-5 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-              <h3 className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                Categories
-              </h3>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {skill.categories.map((catId) => {
-                  const cat = getCategoryById(catId);
-                  return (
-                    <Link
-                      key={catId}
-                      to={`/category/${catId}`}
-                      className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+            <div className="mt-4 rounded-xl border border-amber-200/70 bg-amber-50/50 p-3 text-xs leading-relaxed text-zinc-700 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-zinc-300">
+              <span className="inline-flex items-center gap-1 font-semibold text-amber-700 dark:text-amber-400">
+                <AlertTriangle className="h-3.5 w-3.5" />
+                Review notice:
+              </span>{' '}
+              <RichText text={skill.risk || 'Inspect upstream source code, permissions, and documentation before adopting.'} />
+            </div>
+
+            {skill.access_methods && skill.access_methods.length > 0 && (
+              <div className="mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+                <h3 className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  Access methods
+                </h3>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {skill.access_methods.map((am) => (
+                    <span
+                      key={am}
+                      className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-xs text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                     >
-                      {cat && <CategoryIcon name={cat.icon} className="h-3 w-3" />}
-                      {cat ? cat.name : catId}
+                      {am}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {skill.categories.length > 0 && (
+              <div className="mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+                <h3 className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  Categories
+                </h3>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {skill.categories.map((catId) => {
+                    const cat = getCategoryById(catId);
+                    return (
+                      <Link
+                        key={catId}
+                        to={`/category/${catId}`}
+                        className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                      >
+                        {cat && <CategoryIcon name={cat.icon} className="h-3 w-3" />}
+                        {cat ? cat.name : catId}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {skill.tags.length > 0 && (
+              <div className="mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+                <h3 className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  Tags
+                </h3>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {skill.tags.map((tag) => (
+                    <Link
+                      key={tag}
+                      to={`/explore?tag=${encodeURIComponent(tag)}`}
+                      className="rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-xs text-zinc-600 transition-colors hover:bg-zinc-200 hover:text-zinc-900 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-zinc-100"
+                    >
+                      #{tag}
                     </Link>
-                  );
-                })}
+                  ))}
+                </div>
               </div>
-            </div>
-
-            <div className="mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-              <h3 className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                Compatible agents
-              </h3>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {skill.compatible_agents.map((ag) => (
-                  <Link
-                    key={ag}
-                    to={`/explore?agent=${encodeURIComponent(ag)}`}
-                    className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-xs text-zinc-700 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-                  >
-                    {ag}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-              <h3 className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                Tags
-              </h3>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {skill.tags.map((tag) => (
-                  <Link
-                    key={tag}
-                    to={`/explore?tag=${encodeURIComponent(tag)}`}
-                    className="rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-xs text-zinc-600 transition-colors hover:bg-zinc-200 hover:text-zinc-900 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-zinc-100"
-                  >
-                    #{tag}
-                  </Link>
-                ))}
-              </div>
-            </div>
+            )}
           </div>
         </aside>
       </div>

@@ -27,7 +27,7 @@ export function AboutPage() {
           What belongs in SkillAtlas
         </h2>
         <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-          SkillAtlas indexes installable and actionable AI coding capabilities — <code className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs dark:bg-zinc-800">SKILL.md</code> modules, slash-command packs, MCP servers, and agent workflows. Courses, lesson repositories, books, and link lists are intentionally excluded.
+          SkillAtlas indexes AI coding capabilities and developer resources — <code className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs dark:bg-zinc-800">SKILL.md</code> modules, MCP servers, CLI tools, libraries, frameworks, APIs, and agent workflows — with clear classification, evidence levels, and limitations. It is a discovery and evaluation platform, not an installation platform.
         </p>
       </section>
 
@@ -52,7 +52,7 @@ export function AboutPage() {
             </h2>
           </div>
           <p className="text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Skills are tagged as <strong className="text-zinc-900 dark:text-zinc-100">Verified Safe</strong>, <strong className="text-zinc-900 dark:text-zinc-100">Unverified</strong>, <strong className="text-zinc-900 dark:text-zinc-100">Caution</strong>, or <strong className="text-zinc-900 dark:text-zinc-100">Risky</strong>. Always inspect instructions and permissions before running third-party skills in production.
+            Resources are tagged as <strong className="text-zinc-900 dark:text-zinc-100">Reviewed</strong>, <strong className="text-zinc-900 dark:text-zinc-100">Unverified</strong>, <strong className="text-zinc-900 dark:text-zinc-100">Caution</strong>, or <strong className="text-zinc-900 dark:text-zinc-100">Risky</strong>. Always inspect upstream source code, instructions, and permissions before adopting third-party resources.
           </p>
         </section>
       </div>
