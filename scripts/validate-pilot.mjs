@@ -24,7 +24,9 @@ const batch2Path = path.join(ROOT_DIR, 'data', 'remediation', 'batch-2.json');
 const batch2 = fs.existsSync(batch2Path) ? JSON.parse(fs.readFileSync(batch2Path, 'utf8')) : [];
 const batch3Path = path.join(ROOT_DIR, 'data', 'remediation', 'batch-3.json');
 const batch3 = fs.existsSync(batch3Path) ? JSON.parse(fs.readFileSync(batch3Path, 'utf8')) : [];
-const allRecords = [...sample20, ...pilot50, ...batch1, ...batch2, ...batch3];
+const batch4Path = path.join(ROOT_DIR, 'data', 'remediation', 'batch-4.json');
+const batch4 = fs.existsSync(batch4Path) ? JSON.parse(fs.readFileSync(batch4Path, 'utf8')) : [];
+const allRecords = [...sample20, ...pilot50, ...batch1, ...batch2, ...batch3, ...batch4];
 
 assert.equal(sample20.length, 20, 'Sample must have 20 records');
 assert.equal(pilot50.length, 50, 'Pilot must have 50 records');
@@ -36,6 +38,9 @@ if (fs.existsSync(batch2Path)) {
 }
 if (fs.existsSync(batch3Path)) {
   assert.equal(batch3.length, 50, 'Batch 3 must have 50 records');
+}
+if (fs.existsSync(batch4Path)) {
+  assert.equal(batch4.length, 50, 'Batch 4 must have 50 records');
 }
 
 for (const r of allRecords) {
@@ -79,4 +84,4 @@ for (const r of allRecords) {
   }
 }
 
-console.log(`Validated all ${allRecords.length} remediated records (20 sample + 50 pilot${batch1.length ? ` + ${batch1.length} batch-1` : ''}${batch2.length ? ` + ${batch2.length} batch-2` : ''}${batch3.length ? ` + ${batch3.length} batch-3` : ''}) successfully.`);
+console.log(`Validated all ${allRecords.length} remediated records (20 sample + 50 pilot${batch1.length ? ` + ${batch1.length} batch-1` : ''}${batch2.length ? ` + ${batch2.length} batch-2` : ''}${batch3.length ? ` + ${batch3.length} batch-3` : ''}${batch4.length ? ` + ${batch4.length} batch-4` : ''}) successfully.`);

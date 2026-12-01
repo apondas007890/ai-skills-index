@@ -1,3 +1,4 @@
-".wrangler/" 
-"node_modules/" 
-"website/dist/" 
+node_modules/
+website/node_modules/
+.wrangler/
+website/dist/
