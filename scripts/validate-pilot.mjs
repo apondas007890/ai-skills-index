@@ -52,7 +52,9 @@ const batch16Path = path.join(ROOT_DIR, 'data', 'remediation', 'batch-16.json');
 const batch16 = fs.existsSync(batch16Path) ? JSON.parse(fs.readFileSync(batch16Path, 'utf8')) : [];
 const batch17Path = path.join(ROOT_DIR, 'data', 'remediation', 'batch-17.json');
 const batch17 = fs.existsSync(batch17Path) ? JSON.parse(fs.readFileSync(batch17Path, 'utf8')) : [];
-const allRecords = [...sample20, ...pilot50, ...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6, ...batch7, ...batch8, ...batch9, ...batch10, ...batch11, ...batch12, ...batch13, ...batch14, ...batch15, ...batch16, ...batch17];
+const batch18Path = path.join(ROOT_DIR, 'data', 'remediation', 'batch-18.json');
+const batch18 = fs.existsSync(batch18Path) ? JSON.parse(fs.readFileSync(batch18Path, 'utf8')) : [];
+const allRecords = [...sample20, ...pilot50, ...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6, ...batch7, ...batch8, ...batch9, ...batch10, ...batch11, ...batch12, ...batch13, ...batch14, ...batch15, ...batch16, ...batch17, ...batch18];
 
 assert.equal(sample20.length, 20, 'Sample must have 20 records');
 assert.equal(pilot50.length, 50, 'Pilot must have 50 records');
@@ -107,6 +109,9 @@ if (fs.existsSync(batch16Path)) {
 if (fs.existsSync(batch17Path)) {
   assert.equal(batch17.length, 50, 'Batch 17 must have 50 records');
 }
+if (fs.existsSync(batch18Path)) {
+  assert.equal(batch18.length, 50, 'Batch 18 must have 50 records');
+}
 
 for (const r of allRecords) {
   assert.ok(r.clean_description && r.clean_description.length >= 25, `${r.id}: short description too short`);
@@ -149,4 +154,4 @@ for (const r of allRecords) {
   }
 }
 
-console.log(`Validated all ${allRecords.length} remediated records (20 sample + 50 pilot${batch1.length ? ` + ${batch1.length} batch-1` : ''}${batch2.length ? ` + ${batch2.length} batch-2` : ''}${batch3.length ? ` + ${batch3.length} batch-3` : ''}${batch4.length ? ` + ${batch4.length} batch-4` : ''}${batch5.length ? ` + ${batch5.length} batch-5` : ''}${batch6.length ? ` + ${batch6.length} batch-6` : ''}${batch7.length ? ` + ${batch7.length} batch-7` : ''}${batch8.length ? ` + ${batch8.length} batch-8` : ''}${batch9.length ? ` + ${batch9.length} batch-9` : ''}${batch10.length ? ` + ${batch10.length} batch-10` : ''}${batch11.length ? ` + ${batch11.length} batch-11` : ''}${batch12.length ? ` + ${batch12.length} batch-12` : ''}${batch13.length ? ` + ${batch13.length} batch-13` : ''}${batch14.length ? ` + ${batch14.length} batch-14` : ''}${batch15.length ? ` + ${batch15.length} batch-15` : ''}${batch16.length ? ` + ${batch16.length} batch-16` : ''}${batch17.length ? ` + ${batch17.length} batch-17` : ''}) successfully.`);
+console.log(`Validated all ${allRecords.length} remediated records (20 sample + 50 pilot${batch1.length ? ` + ${batch1.length} batch-1` : ''}${batch2.length ? ` + ${batch2.length} batch-2` : ''}${batch3.length ? ` + ${batch3.length} batch-3` : ''}${batch4.length ? ` + ${batch4.length} batch-4` : ''}${batch5.length ? ` + ${batch5.length} batch-5` : ''}${batch6.length ? ` + ${batch6.length} batch-6` : ''}${batch7.length ? ` + ${batch7.length} batch-7` : ''}${batch8.length ? ` + ${batch8.length} batch-8` : ''}${batch9.length ? ` + ${batch9.length} batch-9` : ''}${batch10.length ? ` + ${batch10.length} batch-10` : ''}${batch11.length ? ` + ${batch11.length} batch-11` : ''}${batch12.length ? ` + ${batch12.length} batch-12` : ''}${batch13.length ? ` + ${batch13.length} batch-13` : ''}${batch14.length ? ` + ${batch14.length} batch-14` : ''}${batch15.length ? ` + ${batch15.length} batch-15` : ''}${batch16.length ? ` + ${batch16.length} batch-16` : ''}${batch17.length ? ` + ${batch17.length} batch-17` : ''}${batch18.length ? ` + ${batch18.length} batch-18` : ''}) successfully.`);
