@@ -1,0 +1,1193 @@
+[
+  {
+    "index": 1,
+    "batch": "batch_2",
+    "id": "brycewang-stanford-auto-empirical-research-skills",
+    "name": "Auto Empirical Research Skills",
+    "primary_category": "research",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Scientific & data research",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Security",
+      "Research",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Route empirical-research requests through the Auto-Empirical Research Skills catalog when this whole repository is installed as one skill in Codex, CodeBuddy, Claude Code, or another IDE. Use to choose and load the right vendored AERS skill for causal inference, econometrics, replication, data acquisition, manuscript writing, peer review and referee responses, citation checking, de-AIGC editing, or full empirical-paper workflows, or an end-to-end run from raw data all the way to a finished Word (.docx) manuscript, without reading the entire repository at once.",
+    "what_it_does": "Provides structured web research, academic/data analysis, or synthesis capabilities. Focused on academic-research, agent-skills, ai-agent, awesome-list and designed to work with claude-code, codex, cursor, gemini-cli.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: academic-research, agent-skills, ai-agent, awesome-list, communication"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (5,168 stars, Unknown license) and https://raw.githubusercontent.com/brycewang-stanford/Auto-Empirical-Research-Skills/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/brycewang-stanford/Auto-Empirical-Research-Skills/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 2,
+    "batch": "batch_2",
+    "id": "liustack-modlens",
+    "name": "Modlens",
+    "primary_category": "image-video",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Visual & media generation",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Security",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "The first vision plugin for DeepSeek Harness, and the vision bridge for every text-only coding agent. Paste an image, get structured JSON evidence (OCR, layout, semantics).",
+    "what_it_does": "Provides programmatic video editing, motion graphics, storyboarding, or visual media generation. Focused on agent-skills, claude-code, claude-skills, codex and designed to work with claude-code, codex.",
+    "best_for": [
+      "Works with: claude-code, codex",
+      "Key topics: agent-skills, claude-code, claude-skills, codex, cordis"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (5,093 stars, MIT license) and https://raw.githubusercontent.com/liustack/modlens/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/liustack/modlens/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 3,
+    "batch": "batch_2",
+    "id": "zenstory-ai-drama-skills",
+    "name": "Drama Skills",
+    "primary_category": "image-video",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Visual & media generation",
+    "work_areas": [
+      "Testing",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "AI short dramas and comics production Agent skills package: novel script modification, visual settings, storyboards, drawings/video prompts and editing into films, adapted to Claude Code / Codex, etc. ｜ Agent skills for AI short dramas & motion comics",
+    "what_it_does": "Provides programmatic video editing, motion graphics, storyboarding, or visual media generation. Focused on agent-skills, ai-short-drama, ai-video, aigc and designed to work with claude-code, codex.",
+    "best_for": [
+      "Works with: claude-code, codex",
+      "Key topics: agent-skills, ai-short-drama, ai-video, aigc, claude-code"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (5,080 stars, MIT license) and https://raw.githubusercontent.com/zenstory-ai/drama-skills/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "antigravity",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/zenstory-ai/drama-skills/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 8,
+    "batch": "batch_2",
+    "id": "xixu-me-apds",
+    "name": "Apds",
+    "primary_category": "agents",
+    "primary_resource_type": "Directory",
+    "resource_types": [
+      "Directory"
+    ],
+    "primary_capability": "Resource & skill discovery",
+    "work_areas": [
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "Local development environment"
+    ],
+    "access_methods": [
+      "Source repository"
+    ],
+    "usage_model": "Reference directory",
+    "clean_description": "Curated list of Agent Skills centered on people, relationships, commemorative scenes, and methodological perspectives",
+    "what_it_does": "Upstream documentation at https://raw.githubusercontent.com/xixu-me/apds/HEAD/README.md is primarily non-English; see the source repository for full technical specifications.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: agent-skills, awesome, awesome-list, persona-distill"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (4,763 stars, CC0-1.0 license) and https://raw.githubusercontent.com/xixu-me/apds/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/xixu-me/apds/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 12,
+    "batch": "batch_2",
+    "id": "plannotator-effective-html",
+    "name": "Effective Html",
+    "primary_category": "agents",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Agent workflow skills",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Testing",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Agent skills for useful HTML artifacts, wireframes, interactive prototypes, plans, and diagrams.",
+    "what_it_does": "Fat artifacts + fat context Modern models can do a lot. Give them plenty of useful references and use artifacts to show what you mean. HTML can visualize almost anything, often more clearly than a wall of text.",
+    "best_for": [
+      "Works with: claude-code, codex",
+      "Key topics: agent-skills, claude-code, codex, html-artifacts, html-prototype"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (4,327 stars, MIT license) and https://raw.githubusercontent.com/plannotator/effective-html/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/plannotator/effective-html/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 13,
+    "batch": "batch_2",
+    "id": "jangviktor-web-nihaixia",
+    "name": "Nihaixia",
+    "primary_category": "agents",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Agent workflow skills",
+    "work_areas": [
+      "Frontend",
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Traditional Chinese Medicine Agent from Ni Haixia’s Perspective Skill, developed based on Ni Haixia's teaching materials, distills Ni Shi's Treatise on Febrile Diseases, Synopsis of the Golden Chamber, Huang Di Nei Jing, Shennong's Materia Medica, Acupuncture Chapter, etc., human chronicles/medical records/jingfang thinking, six meridians syndrome differentiation, eight cardinal principles syndrome differentiation, Tian Ji Dao, Tian Ji, Zi Wei Dou Shu, Yi Jing, Yin and Yang, Bagua, Five Elements, Feng Shui, Earth Ji, etc., summarizes 8 diagnostic formulas + quick diagnosis flow chart + quick pulse and tongue check + seven-step thinking mode, distilling 129 treatises on typhoid fever · 23 articles from the Golden Chamber · 72 articles from the Huangdi Neijing · 374 kinds of materia medica from Shen Nong’s Materia Medica (Part 137/Middle 110/Part 127) · 1,257 structured cases + 243 narrative medical cases · 2,452 pages of handouts.",
+    "what_it_does": "Upstream documentation at https://raw.githubusercontent.com/jangviktor-web/nihaixia/HEAD/README.md is primarily non-English; see the source repository for full technical specifications.",
+    "best_for": [
+      "Works with: claude-code, codex",
+      "Key topics: acupuncture, agent-skill, agent-skills, chinese-medicine, claude-code-skills"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (4,298 stars, Unknown license) and https://raw.githubusercontent.com/jangviktor-web/nihaixia/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "runs_inside",
+        "evidence": "format_compatible"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/jangviktor-web/nihaixia/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 15,
+    "batch": "batch_2",
+    "id": "muxuuu-serenity-skill",
+    "name": "Serenity Skill",
+    "primary_category": "research",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Scientific & data research",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Testing",
+      "Research",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Research technology and advanced-manufacturing investments using Serenity-inspired supply-chain bottleneck analysis. Use for theme scans, company thesis challenges, candidate comparisons, or learning this method. Prioritize A-shares unless another market is requested. Return research priorities, dated evidence, profit implications, and conditions that would change the judgment.",
+    "what_it_does": "Provides structured web research, academic/data analysis, or synthesis capabilities. Focused on agent-skills, ai-agents, claude-code, codex and designed to work with claude-code, codex.",
+    "best_for": [
+      "Works with: claude-code, codex",
+      "Key topics: agent-skills, ai-agents, claude-code, codex, investment-research"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (4,177 stars, MIT license) and https://raw.githubusercontent.com/muxuuu/serenity-skill/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "runs_inside",
+        "evidence": "format_compatible"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/muxuuu/serenity-skill/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 16,
+    "batch": "batch_2",
+    "id": "lennney-stop-that-shit",
+    "name": "Stop That Shit",
+    "primary_category": "agents",
+    "primary_resource_type": "Agent Platform",
+    "resource_types": [
+      "Agent Platform"
+    ],
+    "primary_capability": "Agent orchestration & management",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Source repository"
+    ],
+    "usage_model": "Other",
+    "clean_description": "Stop That Shit | Multi-platform Hook + Skill Guard for Codex/GPT scenarios: Intercept unnecessary hashing, checksumming and task scope expansion of AI coding agents. A multi-platform Hook + Skill Guard for AI coding agents in Codex/GPT workflows: stop unrequested hashes, checksums, and task-scope creep.",
+    "what_it_does": "Upstream documentation at https://raw.githubusercontent.com/lennney/stop-that-shit/HEAD/README.md is primarily non-English; see the source repository for full technical specifications.",
+    "best_for": [
+      "Works with: claude-code, codex, opencode",
+      "Key topics: agent-skills, ai-agents, ai-coding, claude-code, codex"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (4,107 stars, MIT license) and https://raw.githubusercontent.com/lennney/stop-that-shit/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "opencode",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/lennney/stop-that-shit/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 19,
+    "batch": "batch_2",
+    "id": "oil-oil-oil-ui",
+    "name": "Oil Ui",
+    "primary_category": "design",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "UI/UX design & review",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Security",
+      "Testing",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "UI design skill for Claude Code, Codex and other AI agents: explore distinct directions, compare them side by side, refine against real screenshots. AI Agent UI Skill。",
+    "what_it_does": "Provides UI/UX design rules, component patterns, typography, accessibility, or visual polish. Focused on agent-skills, ai-design, claude-code, claude-code-skill and designed to work with claude-code, codex, cursor.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor",
+      "Key topics: agent-skills, ai-design, claude-code, claude-code-skill, claude-skills"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (4,016 stars, MIT license) and https://raw.githubusercontent.com/oil-oil/oil-ui/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "cursor",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "github-copilot",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "windsurf",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "cline",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "opencode",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "antigravity",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "roo-code",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/oil-oil/oil-ui/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 22,
+    "batch": "batch_2",
+    "id": "nanako0129-sepia",
+    "name": "Sepia",
+    "primary_category": "research",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Scientific & data research",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Testing",
+      "Research",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "De-AI writing skill for any Agent Skills-compatible agent (77+ via the Skills CLI), with native plugins for Claude Code, Codex, Grok Build, and Antigravity. Narrative-architecture repair for fiction, venue-matched rules for professional prose. Based on StoryScope (arXiv:2604.03136).",
+    "what_it_does": "Provides structured web research, academic/data analysis, or synthesis capabilities. Focused on agent-skills, ai-writing, antigravity, claude-code and designed to work with claude-code, codex, antigravity.",
+    "best_for": [
+      "Works with: claude-code, codex, antigravity",
+      "Key topics: agent-skills, ai-writing, antigravity, claude-code, codex"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (3,960 stars, MIT license) and https://raw.githubusercontent.com/Nanako0129/sepia/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "antigravity",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/Nanako0129/sepia/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 24,
+    "batch": "batch_2",
+    "id": "alephaitech-workbuddyguide",
+    "name": "WorkBuddyGuide",
+    "primary_category": "agents",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Agent workflow skills",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "A practical, open-source guide to mastering WorkBuddy through real-world workflows. Open source WorkBuddy practical blue book: tutorials, real workflows, Skills, MCP, automation and multi-agent practice.",
+    "what_it_does": "Upstream documentation at https://raw.githubusercontent.com/AlephAITech/WorkBuddyGuide/HEAD/README.md is primarily non-English; see the source repository for full technical specifications.",
+    "best_for": [
+      "Works with: codex",
+      "Key topics: agent-skills, automation, codex, guide, llm"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (3,889 stars, MIT license) and https://raw.githubusercontent.com/AlephAITech/WorkBuddyGuide/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/AlephAITech/WorkBuddyGuide/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 25,
+    "batch": "batch_2",
+    "id": "foryourhealth111-pixel-vibe-skills",
+    "name": "Vibe Skills",
+    "primary_category": "coding",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Software engineering workflows",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Testing",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Vibe Code Orchestrator (VCO) is a governed runtime entry that freezes requirements, bounds execution, and enforces verification and phase cleanup.",
+    "what_it_does": "name: vibe description: Vibe Code Orchestrator (VCO) is a governed runtime entry that freezes requirements, bounds execution, and enforces verification and phase cleanup. Vibe Governed Runtime Entry This file is the host-facing SOP for entering canonical vibe. Keep it small: runtime details belong in protocols/runtime.md, execution discipline belongs in protocols/do.md, and host wrapper recipes belong in installer-generated wrapper docs.",
+    "best_for": [
+      "Works with: claude-code, codex",
+      "Key topics: agent-framework, agent-skills, agentic-coding, ai-agents, ai-scientist"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (3,853 stars, Apache-2.0 license) and https://raw.githubusercontent.com/foryourhealth111-pixel/Vibe-Skills/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "runs_inside",
+        "evidence": "format_compatible"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/foryourhealth111-pixel/Vibe-Skills/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 26,
+    "batch": "batch_2",
+    "id": "geekjourneyx-md2wechat-skill",
+    "name": "Md2wechat Skill",
+    "primary_category": "productivity",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Writing & personal productivity",
+    "work_areas": [
+      "Frontend",
+      "Backend",
+      "Testing",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "WeChat public account creation and publishing CLI for AI Agent: Markdown typesetting, AI illustration, preview and draft creation; supports saving unpublished drafts of Zhihu, CSDN, and Toutiao by browser Agent.",
+    "what_it_does": "Provides planning, writing, note-taking, or personal knowledge management workflows. Focused on agent-cli, ai-agent, ai-writing, claude-code and designed to work with claude-code.",
+    "best_for": [
+      "Works with: claude-code",
+      "Key topics: agent-cli, ai-agent, ai-writing, claude-code, claude-skills"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (3,829 stars, Unknown license) and https://raw.githubusercontent.com/geekjourneyx/md2wechat-skill/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/geekjourneyx/md2wechat-skill/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 30,
+    "batch": "batch_2",
+    "id": "gotalab-cc-sdd",
+    "name": "Cc Sdd",
+    "primary_category": "coding",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Software engineering workflows",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Testing",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Turn approved specs into long-running autonomous implementation. A minimal, adaptable SDD harness with Agent Skills for Claude Code, Codex, Cursor, Copilot, Windsurf, OpenCode, Gemini CLI, and Antigravity.",
+    "what_it_does": "cc-sdd: Long-running spec-driven implementation for AI coding agents Package README: . Works across 8 AI coding agents, with the same 17-skill set on each. Similar spec-driven, agentic SDLC style as Kiro IDE.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, gemini-cli, kiro, opencode, windsurf, github-copilot, antigravity",
+      "Key topics: agent-skills, claude-code, codex, cursor, gemini-cli"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (3,781 stars, MIT license) and https://raw.githubusercontent.com/gotalab/cc-sdd/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "cursor",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "gemini-cli",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "github-copilot",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "opencode",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "kiro",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "antigravity",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/gotalab/cc-sdd/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 33,
+    "batch": "batch_2",
+    "id": "nano-muse-nanomuse",
+    "name": "NanoMuse",
+    "primary_category": "automation",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Browser & workflow automation",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Testing",
+      "Research",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "nanoMuse: an open-source personal agent for every device you own. One agent with a name and a look of its own that does things, keeps working while the app is closed, remembers you, and asks before anything you cannot undo. On Android, iPhone and iPad, Windows / macOS / Linux and in the browser; your phone's screen and your computer as its hands.",
+    "what_it_does": "Upstream documentation at https://raw.githubusercontent.com/nano-muse/nanoMuse/HEAD/README.md is primarily non-English; see the source repository for full technical specifications.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: agent-skills, ai-agent, android, computer-use, cross-device"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (3,727 stars, GPL-3.0 license) and https://raw.githubusercontent.com/nano-muse/nanoMuse/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/nano-muse/nanoMuse/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 34,
+    "batch": "batch_2",
+    "id": "vincentwei1021-anything2explainer",
+    "name": "Anything2explainer",
+    "primary_category": "image-video",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Visual & media generation",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Research",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Topic in, narrated explainer video out. A Claude Code / Codex skill that turns any topic into a black-canvas motion-graphics explainer video with TTS voiceover, subtitles and a chapter progress bar. Chinese or English; every frame drawn in code with Remotion.",
+    "what_it_does": "Provides programmatic video editing, motion graphics, storyboarding, or visual media generation. Focused on agent-skills, ai-agents, ai-video, claude-code and designed to work with claude-code, codex.",
+    "best_for": [
+      "Works with: claude-code, codex",
+      "Key topics: agent-skills, ai-agents, ai-video, claude-code, claude-code-skill"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (3,672 stars, Unknown license) and https://raw.githubusercontent.com/Vincentwei1021/anything2explainer/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/Vincentwei1021/anything2explainer/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 36,
+    "batch": "batch_2",
+    "id": "reacher-z-awesome-rea",
+    "name": "Awesome REA",
+    "primary_category": "research",
+    "primary_resource_type": "Directory",
+    "resource_types": [
+      "Directory"
+    ],
+    "primary_capability": "Resource & skill discovery",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Research",
+      "Documentation"
+    ],
+    "environments": [
+      "Local development environment"
+    ],
+    "access_methods": [
+      "Source repository"
+    ],
+    "usage_model": "Reference directory",
+    "clean_description": "Curated tools, case studies and papers for reverse engineering websites, games, apps, binaries, firmware and protocols. Source-reviewed, English and Chinese.",
+    "what_it_does": "Provides structured web research, academic/data analysis, or synthesis capabilities. Focused on agent-skills, ai-agents, android-reverse-engineering, awesome and designed to work with claude-code, codex, cursor, gemini-cli.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: agent-skills, ai-agents, android-reverse-engineering, awesome, awesome-list"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (3,596 stars, MIT license) and https://raw.githubusercontent.com/reacher-z/Awesome-REA/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/reacher-z/Awesome-REA/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 37,
+    "batch": "batch_2",
+    "id": "nanaism-yomiyasu",
+    "name": "Yomiyasu",
+    "primary_category": "productivity",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Writing & personal productivity",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Agent Skill for Refining AI-Generated Japanese into Natural Japanese / Agent Skill for Refining AI-Generated Japanese into Natural Japanese",
+    "what_it_does": "Provides planning, writing, note-taking, or personal knowledge management workflows. Focused on agent-skills, ai-writing, antigravity, claude-code and designed to work with claude-code, codex, cursor, gemini-cli, antigravity.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, gemini-cli, antigravity",
+      "Key topics: agent-skills, ai-writing, antigravity, claude-code, codex"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (3,541 stars, MIT license) and https://raw.githubusercontent.com/nanaism/yomiyasu/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "cursor",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/nanaism/yomiyasu/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 38,
+    "batch": "batch_2",
+    "id": "ningzimu-image-to-editable-ppt-skill",
+    "name": "Image To Editable Ppt Skill",
+    "primary_category": "image-video",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Visual & media generation",
+    "work_areas": [
+      "Frontend",
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Codex skill for converting slide images, PDFs, and image-based PPTX files into editable PowerPoint decks.",
+    "what_it_does": "Provides programmatic video editing, motion graphics, storyboarding, or visual media generation. Focused on codex, codex-skill, editable-ppt, image-to-ppt and designed to work with codex.",
+    "best_for": [
+      "Works with: codex",
+      "Key topics: codex, codex-skill, editable-ppt, image-to-ppt, imagegen"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (3,532 stars, MIT license) and https://raw.githubusercontent.com/ningzimu/image-to-editable-ppt-skill/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "codex",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/ningzimu/image-to-editable-ppt-skill/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 41,
+    "batch": "batch_2",
+    "id": "0xsline-openchatcut",
+    "name": "OpenChatCut",
+    "primary_category": "image-video",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Visual & media generation",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Open-source, local-first conversational AI video editor with a professional multi-track timeline, Agent Skills, MCP integration, and Remotion rendering.",
+    "what_it_does": "Provides programmatic video editing, motion graphics, storyboarding, or visual media generation. Focused on agent-skills, agentic-ai, ai-agent, ai-video-editor and designed to work with claude-code, codex.",
+    "best_for": [
+      "Works with: claude-code, codex",
+      "Key topics: agent-skills, agentic-ai, ai-agent, ai-video-editor, capcut"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (3,351 stars, AGPL-3.0 license) and https://raw.githubusercontent.com/0xsline/OpenChatCut/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/0xsline/OpenChatCut/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 43,
+    "batch": "batch_2",
+    "id": "narratorai-studio-narrator-ai-cli-skill",
+    "name": "Narrator Ai Cli Skill",
+    "primary_category": "image-video",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Visual & media generation",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "AI Narrator Master—Agent skill; encapsulates narrator-ai-cli for calls by Claude/Codex and other tools",
+    "what_it_does": "Provides programmatic video editing, motion graphics, storyboarding, or visual media generation. Focused on agent-skills, ai-agent, ai-video, claude-code and designed to work with claude-code, codex, cursor, windsurf.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, windsurf",
+      "Key topics: agent-skills, ai-agent, ai-video, claude-code, claude-code-skill"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (3,324 stars, MIT license) and https://raw.githubusercontent.com/NarratorAI-Studio/narrator-ai-cli-skill/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "cursor",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "windsurf",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/NarratorAI-Studio/narrator-ai-cli-skill/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 46,
+    "batch": "batch_2",
+    "id": "software-mansion-argent",
+    "name": "Argent",
+    "primary_category": "mcp",
+    "primary_resource_type": "MCP Server",
+    "resource_types": [
+      "MCP Server"
+    ],
+    "primary_capability": "Developer workflow support",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Testing",
+      "Documentation"
+    ],
+    "environments": [
+      "MCP-compatible client"
+    ],
+    "access_methods": [
+      "MCP server source",
+      "Source repository"
+    ],
+    "usage_model": "Connect through MCP",
+    "clean_description": "MCP server for AI agents to control, debug and profile iOS simulators, Android emulators, MacOS apps and TVs. Made by Software Mansion.",
+    "what_it_does": "Agents such as Claude Code, Codex, and Cursor can control iOS simulators and devices, Android emulators and devices, HarmonyOS devices, and TVs (Apple TV, Android TV, and Fire TV). They can also control Electron and Chromium apps and native Mac apps. Ask your agent to tap a button, profile a screen, or reproduce a bug.",
+    "best_for": [
+      "Works with: claude-code, codex",
+      "Key topics: agent-skills, agentic, ai-agents, android, android-emulator"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (3,255 stars, Apache-2.0 license) and https://raw.githubusercontent.com/software-mansion/argent/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "connects_via_mcp",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "connects_via_mcp",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "cursor",
+        "relation": "connects_via_mcp",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/software-mansion/argent/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 48,
+    "batch": "batch_2",
+    "id": "aaron-he-zhu-aaron-marketing-skills",
+    "name": "Aaron Marketing Skills",
+    "primary_category": "image-video",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Visual & media generation",
+    "work_areas": [
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "120 marketing skills as an AI marketing staff — plugin, portable skills, or an 8-bot team across 7 disciplines (narrative, SEO/GEO, social, email, paid, influencer, launch) on one contract, with 8 auditor gates: TALE · CORE-EEAT · CITE · ECHO · SEND · ROAS · STAR · RAMP.",
+    "what_it_does": "Provides programmatic video editing, motion graphics, storyboarding, or visual media generation. Focused on aaron-marketing, agent-skills, ai-staff, brand-messaging and designed to work with claude-code, codex, cursor, gemini-cli.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: aaron-marketing, agent-skills, ai-staff, brand-messaging, brand-narrative"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (3,204 stars, Apache-2.0 license) and https://raw.githubusercontent.com/aaron-he-zhu/aaron-marketing-skills/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/aaron-he-zhu/aaron-marketing-skills/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  }
+]

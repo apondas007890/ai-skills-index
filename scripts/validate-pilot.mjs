@@ -20,12 +20,17 @@ const pilot50 = JSON.parse(
 );
 const batch1Path = path.join(ROOT_DIR, 'data', 'remediation', 'batch-1.json');
 const batch1 = fs.existsSync(batch1Path) ? JSON.parse(fs.readFileSync(batch1Path, 'utf8')) : [];
-const allRecords = [...sample20, ...pilot50, ...batch1];
+const batch2Path = path.join(ROOT_DIR, 'data', 'remediation', 'batch-2.json');
+const batch2 = fs.existsSync(batch2Path) ? JSON.parse(fs.readFileSync(batch2Path, 'utf8')) : [];
+const allRecords = [...sample20, ...pilot50, ...batch1, ...batch2];
 
 assert.equal(sample20.length, 20, 'Sample must have 20 records');
 assert.equal(pilot50.length, 50, 'Pilot must have 50 records');
 if (fs.existsSync(batch1Path)) {
   assert.equal(batch1.length, 50, 'Batch 1 must have 50 records');
+}
+if (fs.existsSync(batch2Path)) {
+  assert.equal(batch2.length, 50, 'Batch 2 must have 50 records');
 }
 
 for (const r of allRecords) {
@@ -69,4 +74,4 @@ for (const r of allRecords) {
   }
 }
 
-console.log(`Validated all ${allRecords.length} remediated records (20 sample + 50 pilot${batch1.length ? ` + ${batch1.length} batch-1` : ''}) successfully.`);
+console.log(`Validated all ${allRecords.length} remediated records (20 sample + 50 pilot${batch1.length ? ` + ${batch1.length} batch-1` : ''}${batch2.length ? ` + ${batch2.length} batch-2` : ''}) successfully.`);
