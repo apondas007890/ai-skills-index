@@ -1,62 +1,70 @@
 # Contributing to SkillAtlas
 
-Thank you for helping keep **SkillAtlas** accurate, safe, and genuinely useful for choosing AI agent skills.
-
-## Quickest Way to Contribute (No Setup Required)
-
-1. Open the live [**Submit Skill**](https://skillatlas.apondas007890.workers.dev/submit) page.
-2. Paste the repository or tool URL, click **Verify URL**, enter a name and a clear 1–3 sentence description of what it does and when to use it.
-3. Click **Submit Skill** to open a pre-filled GitHub Issue.
+Thank you for helping keep **SkillAtlas** accurate, evidence-based, and genuinely useful for discovering AI agent skills and developer tools.
 
 ---
 
-## Adding a Skill via Pull Request
+## Quickest Way to Contribute
 
-1. Copy [`templates/skill-template.md`](templates/skill-template.md) to `skills/<primary_category>/<skill-id>.md`.
-2. Fill in the YAML frontmatter and Markdown sections using factual, inspected evidence (never invent metrics or claim `tested: true` unless you personally ran it).
-3. Run the validation, security, and build checks before opening a PR:
+1. Open the live [**Submit Resource**](https://skillatlas.apondas007890.workers.dev/submit) page.
+2. Paste the repository or tool URL and click **Verify URL** to check for duplicates and fetch public GitHub metadata.
+3. Enter a clear name and a factual 1–3 sentence description explaining what the resource does and what problem it solves.
+4. Submit to the D1 moderation queue.
+
+---
+
+## Development Setup
+
+SkillAtlas uses a **D1-first** architecture. Catalog entries are stored in Cloudflare D1 (`skillatlas-db`), **not** as static `skills/*.md` files in Git.
+
+```bash
+# 1. Install dependencies
+npm install
+npm --prefix website install
+
+# 2. Build frontend (TypeScript + Vite)
+npm run build
+
+# 3. Start local Worker + D1 dev server
+npx wrangler dev
+```
+
+---
+
+## Project Conventions & Classification Rules
+
+### Multi-Type Resource Classification
+Do not force multi-component projects into a single misleading label. Keep these concepts separate:
+- **`primary_resource_type` / `resource_types`:** `Agent Skill`, `MCP Server`, `CLI Tool`, `Web Application`, `API`, `Library`, `Framework`, `IDE Extension`, `Workflow`, `Template`, `Agent Platform`, `Directory`, `Other`.
+- **`usage_model`:** `Installable in an AI agent`, `Connect through MCP`, `Install as a CLI tool`, `Use as a library`, `Access through a website`, `Use through an API`, `Reference directory`, `Other`.
+- **Agent Compatibility (`skill_agents`):** Record both `evidence_level` (`tested`, `officially_supported`, `declared_by_author`, `format_compatible`, `unknown`, `not_applicable`) and `relation_type` (`runs_inside`, `connects_via_mcp`, `format_compatible`, `inspects_files_for`, `unknown`, `not_applicable`).
+
+### Evidence, Honesty & Security Rules
+- **Never fabricate evidence:** Never set `tested_status = 1` (`Hands-on Tested`) or `security_status = 'verified'` (`Reviewed`) without direct inspection.
+- **Never claim `"Verified Safe"`:** Always use `"Reviewed"` for inspected entries and `"Unverified"` by default.
+- **No installation commands in the UI:** SkillAtlas is a discovery and evaluation platform, not an installer.
+- **Preserve provenance:** Every resource must include a valid `http://` or `https://` source URL.
+- **Never expose secrets:** Never commit `.wrangler/` local state, API tokens, or credentials.
+
+---
+
+## Testing & PR Checklist
+
+Before opening a pull request:
+
+1. Run the frontend typecheck & build:
    ```bash
-   npm run validate
-   npm run security
    npm run build
    ```
-
----
-
-## Security & Quality Rules
-
-- **Verify before indexing:** Confirm the repository exists, is not archived, and has a valid `http://` or `https://` source URL.
-- **Audit third-party skills:** Before marking a skill `security: verified`, inspect its `SKILL.md`, scripts, and permissions using [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) or a manual review. Default new entries to `security: unverified`.
-- **Dependency hygiene:** Always run `npm run security` (`npm audit --audit-level=moderate`) after adding or updating any package.
-
----
-
-## Schema Reference
-
-### Valid Primary Categories (14)
-
-`coding` · `agents` · `mcp` · `security` · `devops` · `design` · `automation` · `research` · `image-video` · `youtube` · `audio-music` · `business` · `productivity` · `other`
-
-### Valid Agents (`compatible_agents`)
-
-`claude-code` · `gemini-cli` · `codex` · `cursor` · `github-copilot` · `windsurf` · `cline` · `opencode` · `kiro` · `antigravity` · `roo-code` · `aider`
-
-### Classifications (`status`)
-
-| Status | Meaning |
-| --- | --- |
-| `excellent` | Exceptionally useful, well-documented, high-signal |
-| `good` | Practical, reliable, worth keeping |
-| `promising` | Interesting potential, still maturing |
-| `experimental` | Early-stage or experimental |
-| `neutral` | Situational usefulness |
-| `needs-review` | Insufficient evidence or unclear documentation |
-| `bad` | Low-quality, broken, or redundant |
-| `risky` | Security concerns or dangerous permissions |
-| `archived` | Outdated or unmaintained |
-
----
-
-## Commit Convention
-
-Use conventional commits: `feat: ...`, `fix: ...`, `docs: ...`, `chore: ...`, `refactor: ...`.
+2. Run classification, trust/search, and remediation validation checks:
+   ```bash
+   node scripts/test-classification.mjs
+   node scripts/test-search.mjs
+   node scripts/validate-pilot.mjs
+   ```
+3. If modifying `db/schema.sql`, `db/migrations/*.sql`, or `worker.js` queries, run:
+   ```bash
+   node scripts/test-local-d1.mjs
+   ```
+4. Follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`).
+5. Never deploy a `worker.js` change that queries new D1 columns before applying the corresponding D1 migration to `--remote`.

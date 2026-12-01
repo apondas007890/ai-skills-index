@@ -31,21 +31,6 @@
       }
     </script>
 
-    <!-- GitHub Pages SPA redirect handler -->
-    <script>
-      (function() {
-        var redirect = sessionStorage.getItem('spa-redirect');
-        if (redirect) {
-          sessionStorage.removeItem('spa-redirect');
-          var base = '/ai-skills-index';
-          var path = redirect.replace(base, '');
-          if (path && path !== '/') {
-            window.history.replaceState(null, null, base + path);
-          }
-        }
-      })();
-    </script>
-
     <!-- Crisp geometric Atlas Compass-Diamond SVG favicon (matches navbar logo 1:1) -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 

@@ -28,22 +28,34 @@ function safeParseJson(raw, fallback) {
 const STOP_WORDS = new Set([
   'a', 'an', 'the', 'of', 'in', 'on', 'at', 'for', 'to', 'with', 'and', 'or', 'is', 'are',
   'my', 'your', 'our', 'this', 'that', 'from', 'by', 'as', 'into', 'how', 'can', 'i',
-  'me', 'mess', 'slow', 'unfamiliar', 'problems', 'issues', 'things', 'way', 'help',
-  'find', 'fix', 'make', 'create', 'organize', 'review', 'analyze', 'automate', 'good', 'best',
+  'me', 'want', 'work', 'mess', 'slow', 'unfamiliar', 'problems', 'issues', 'things', 'way',
+  'help', 'find', 'fix', 'make', 'create', 'build', 'improve', 'generate', 'organize',
+  'analyze', 'automate', 'good', 'best', 'large', 'tasks', 'application', 'applications',
+  'app', 'project', 'code', 'need', 'using', 'looking', 'something', 'tool', 'tools',
+  'skill', 'skills', 'resource', 'resources', 'ai', 'agent', 'agents',
 ]);
 
 const INTENT_SYNONYMS = {
   sql: ['database', 'postgres', 'sqlite', 'query', 'analytics'],
+  postgresql: ['postgres', 'sql', 'database'],
+  databases: ['sql', 'postgres', 'sqlite', 'database', 'neon'],
   queries: ['sql', 'database', 'query', 'postgres'],
   meeting: ['notes', 'summary', 'transcript', 'obsidian'],
   notes: ['markdown', 'obsidian', 'notion', 'knowledge', 'docs'],
   security: ['audit', 'vulnerability', 'appsec', 'scanner', 'owasp'],
+  review: ['code-review', 'audit', 'critique', 'lint'],
   react: ['frontend', 'nextjs', 'ui', 'component', 'typescript'],
   components: ['react', 'ui', 'design', 'tailwind'],
+  accessibility: ['a11y', 'wcag', 'audit', 'ui', 'design'],
+  presentations: ['pptx', 'slides', 'deck', 'marp'],
+  plan: ['planning', 'workflow', 'roadmap', 'spec'],
+  planning: ['plan', 'workflow', 'files', 'spec'],
   browser: ['playwright', 'puppeteer', 'automation', 'scrape'],
+  test: ['testing', 'tdd', 'qa', 'playwright', 'e2e', 'jest', 'vitest'],
   testing: ['test', 'tdd', 'qa', 'playwright', 'e2e'],
   binaries: ['reverse', 'binary', 'native', 'disassemble', 'android'],
   api: ['rest', 'graphql', 'openapi', 'endpoint', 'docs'],
+  rest: ['api', 'openapi', 'endpoint', 'backend'],
   documentation: ['docs', 'readme', 'markdown', 'openapi'],
   css: ['tailwind', 'ui', 'design', 'layout', 'styling'],
 };
@@ -70,6 +82,16 @@ function computeMatchReason(skill, rawQuery) {
   for (const token of tokens) {
     if (nameLower.includes(token)) {
       return `Matched in name: "${skill.name}"`;
+    }
+    if ((skill.primary_resource_type || '').toLowerCase().includes(token)) {
+      return `Matched resource type: ${skill.primary_resource_type}`;
+    }
+    if ((skill.primary_capability || '').toLowerCase().includes(token)) {
+      return `Matched capability: ${skill.primary_capability}`;
+    }
+    const matchedArea = (skill.work_areas || []).find((w) => w.toLowerCase().includes(token));
+    if (matchedArea) {
+      return `Matched work area: ${matchedArea}`;
     }
     const matchedTag = skill.tags.find((t) => t.toLowerCase().includes(token));
     if (matchedTag) {
@@ -105,7 +127,30 @@ function computeMatchReason(skill, rawQuery) {
   return `Matched via stemmed search for "${rawQuery.trim()}"`;
 }
 
+function parseAgentCompatibility(rawPairs, fallbackAgents) {
+  if (rawPairs) {
+    const items = [];
+    for (const entry of String(rawPairs).split('||')) {
+      const [agent, evidence, relation] = entry.split('::');
+      if (agent) {
+        items.push({
+          agent: agent.trim(),
+          evidence: (evidence || 'unknown').trim(),
+          relation: (relation || 'unknown').trim(),
+        });
+      }
+    }
+    if (items.length > 0) return items;
+  }
+  return fallbackAgents.map((agent) => ({
+    agent,
+    evidence: 'unknown',
+    relation: 'unknown',
+  }));
+}
+
 function formatSkillRow(row, rawQuery = '') {
+  const compatibleAgents = row.agents ? String(row.agents).split(',').filter(Boolean) : [];
   const skill = {
     id: row.id,
     name: row.name,
@@ -120,14 +165,23 @@ function formatSkillRow(row, rawQuery = '') {
     what_it_does: row.what_it_does || '',
     best_for: safeParseJson(row.best_for, []),
     verdict: row.verdict || '',
-    limitations: [],
+    limitations: safeParseJson(row.limitations, []),
     risk: '',
     installation: '',
     notes: '',
     primary_category: row.primary_category,
     categories: safeParseJson(row.categories, []),
     tags: safeParseJson(row.tags, []),
-    compatible_agents: row.agents ? String(row.agents).split(',').filter(Boolean) : [],
+    compatible_agents: compatibleAgents,
+    agent_compatibility: parseAgentCompatibility(row.agent_pairs, compatibleAgents),
+    primary_resource_type: row.primary_resource_type || '',
+    resource_types: safeParseJson(row.resource_types, []),
+    primary_capability: row.primary_capability || '',
+    work_areas: safeParseJson(row.work_areas, []),
+    environments: safeParseJson(row.environments, []),
+    access_methods: safeParseJson(row.access_methods, []),
+    usage_model: row.usage_model || '',
+    model_compatibility: row.model_compatibility || 'Unknown',
     related_skills: [],
     quality: row.quality,
     status: row.status,
@@ -183,6 +237,8 @@ async function querySkillsFromD1(env, reqUrl) {
   const securityLevels = splitParam(reqUrl.searchParams.get('security'));
   const agents = splitParam(reqUrl.searchParams.get('agent'));
   const tags = splitParam(reqUrl.searchParams.get('tag'));
+  const resourceTypes = splitParam(reqUrl.searchParams.get('resource_type'));
+  const workAreas = splitParam(reqUrl.searchParams.get('work_area'));
   const sort = (reqUrl.searchParams.get('sort') || (rawQuery ? 'relevance' : 'quality')).trim();
   const limit = Math.min(Math.max(Number(reqUrl.searchParams.get('limit')) || 36, 1), 100);
   const offset = Math.max(Number(reqUrl.searchParams.get('offset')) || 0, 0);
@@ -238,6 +294,22 @@ async function querySkillsFromD1(env, reqUrl) {
     }
   }
 
+  if (resourceTypes.length > 0) {
+    const rtClauses = resourceTypes.map(() => '(s.primary_resource_type = ? OR s.resource_types LIKE ?)');
+    where.push(`(${rtClauses.join(' OR ')})`);
+    for (const rt of resourceTypes) {
+      params.push(rt, `%"${rt}"%`);
+    }
+  }
+
+  if (workAreas.length > 0) {
+    const waClauses = workAreas.map(() => 's.work_areas LIKE ?');
+    where.push(`(${waClauses.join(' OR ')})`);
+    for (const wa of workAreas) {
+      params.push(`%"${wa}"%`);
+    }
+  }
+
   const whereSql = where.length > 0 ? `WHERE ${where.join(' AND ')}` : '';
 
   let orderSql = 's.quality DESC, COALESCE(r.stars, 0) DESC';
@@ -284,7 +356,8 @@ async function querySkillsFromD1(env, reqUrl) {
       r.license AS license,
       r.source_type AS source_type,
       r.last_pushed AS last_pushed,
-      GROUP_CONCAT(DISTINCT sa.agent_name) AS agents
+      GROUP_CONCAT(DISTINCT sa.agent_name) AS agents,
+      GROUP_CONCAT(sa.agent_name || '::' || sa.evidence_level || '::' || sa.relation_type, '||') AS agent_pairs
     FROM skills s
     JOIN repositories r ON r.id = s.repo_id
     LEFT JOIN skill_agents sa ON sa.skill_id = s.id
@@ -306,9 +379,25 @@ async function querySkillsFromD1(env, reqUrl) {
   };
 }
 
-export default {
-  async fetch(request, env) {
-    const reqUrl = new URL(request.url);
+const API_CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+};
+
+function withApiCors(response) {
+  const headers = new Headers(response.headers);
+  for (const [k, v] of Object.entries(API_CORS_HEADERS)) {
+    headers.set(k, v);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
+async function handleRoute(request, env, reqUrl) {
 
     // Dynamic sitemap.xml from D1
     if (reqUrl.pathname === '/sitemap.xml' && request.method === 'GET' && env.DB) {
@@ -536,7 +625,8 @@ export default {
             r.license AS license,
             r.source_type AS source_type,
             r.last_pushed AS last_pushed,
-            GROUP_CONCAT(DISTINCT sa.agent_name) AS agents
+            GROUP_CONCAT(DISTINCT sa.agent_name) AS agents,
+            GROUP_CONCAT(sa.agent_name || '::' || sa.evidence_level || '::' || sa.relation_type, '||') AS agent_pairs
           FROM skills s
           JOIN repositories r ON r.id = s.repo_id
           LEFT JOIN skill_agents sa ON sa.skill_id = s.id
@@ -562,7 +652,8 @@ export default {
             r.license AS license,
             r.source_type AS source_type,
             r.last_pushed AS last_pushed,
-            GROUP_CONCAT(DISTINCT sa.agent_name) AS agents
+            GROUP_CONCAT(DISTINCT sa.agent_name) AS agents,
+            GROUP_CONCAT(sa.agent_name || '::' || sa.evidence_level || '::' || sa.relation_type, '||') AS agent_pairs
           FROM skills s
           JOIN repositories r ON r.id = s.repo_id
           LEFT JOIN skill_agents sa ON sa.skill_id = s.id
@@ -750,5 +841,18 @@ export default {
     }
 
     return env.ASSETS.fetch(request);
+}
+
+export default {
+  async fetch(request, env) {
+    const reqUrl = new URL(request.url);
+    if (reqUrl.pathname.startsWith('/api/')) {
+      if (request.method === 'OPTIONS') {
+        return new Response(null, { status: 204, headers: API_CORS_HEADERS });
+      }
+      const res = await handleRoute(request, env, reqUrl);
+      return withApiCors(res);
+    }
+    return handleRoute(request, env, reqUrl);
   },
 };

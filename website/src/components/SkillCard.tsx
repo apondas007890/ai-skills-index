@@ -74,9 +74,10 @@ export function SkillCard({
             href={skill.source}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`Open ${skill.name} source`}
             className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
-            GitHub
+            {skill.source_type === 'github' ? 'GitHub' : 'Source'}
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
           <Link
@@ -112,7 +113,7 @@ export function SkillCard({
           <div className="flex shrink-0 items-center gap-1.5">
             {skill.stars !== null && (
               <span
-                title={`${skill.stars.toLocaleString()} GitHub stars`}
+                title={`${skill.stars.toLocaleString()} GitHub stars (popularity, not quality)`}
                 className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
               >
                 <Star className="h-3 w-3 text-amber-500" />
@@ -134,6 +135,11 @@ export function SkillCard({
         </div>
 
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+          {skill.primary_resource_type && (
+            <span className="inline-flex items-center rounded-md border border-blue-200 bg-blue-50/70 px-2 py-0.5 text-[11px] font-medium text-blue-700 dark:border-blue-800/70 dark:bg-blue-950/50 dark:text-blue-300">
+              {skill.primary_resource_type}
+            </span>
+          )}
           <StatusBadge status={skill.status} size="xs" />
           <span
             title={
@@ -170,8 +176,15 @@ export function SkillCard({
           <RichText text={skill.description} highlightQuery={highlightQuery} />
         </p>
 
-        {skill.best_for.length > 0 && (
+        {skill.primary_capability && (
           <p className="mt-2 truncate text-[11px] text-zinc-500 dark:text-zinc-400">
+            <span className="font-semibold text-zinc-700 dark:text-zinc-300">Capability:</span>{' '}
+            {skill.primary_capability}
+          </p>
+        )}
+
+        {skill.best_for.length > 0 && (
+          <p className="mt-1 truncate text-[11px] text-zinc-500 dark:text-zinc-400">
             <span className="font-semibold text-zinc-700 dark:text-zinc-300">Best for:</span>{' '}
             {skill.best_for[0]}
           </p>

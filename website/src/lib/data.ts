@@ -16,6 +16,8 @@ export interface SkillsQueryParams {
   security?: string[];
   agents?: string[];
   tags?: string[];
+  resourceTypes?: string[];
+  workAreas?: string[];
   sort?: SortOption;
   limit?: number;
   offset?: number;
@@ -87,6 +89,8 @@ export async function fetchSkillsFromD1(params: SkillsQueryParams): Promise<Skil
   if (params.security?.length) qs.set('security', params.security.join(','));
   if (params.agents?.length) qs.set('agent', params.agents.join(','));
   if (params.tags?.length) qs.set('tag', params.tags.join(','));
+  if (params.resourceTypes?.length) qs.set('resource_type', params.resourceTypes.join(','));
+  if (params.workAreas?.length) qs.set('work_area', params.workAreas.join(','));
   if (params.sort) qs.set('sort', params.sort);
   if (params.limit) qs.set('limit', String(params.limit));
   if (params.offset) qs.set('offset', String(params.offset));
@@ -119,12 +123,12 @@ export async function fetchSkillByIdFromD1(id: string): Promise<SkillDetailRespo
 
 export async function checkDuplicateUrlInD1(
   url: string
-): Promise<{ exists: boolean; skillName?: string | null }> {
+): Promise<{ exists: boolean; skillName?: string | null; skillId?: string | null }> {
   try {
     const res = await fetch(`/api/check-url?url=${encodeURIComponent(url)}`);
     if (!res.ok) return { exists: false };
     const data = await res.json();
-    return { exists: Boolean(data.exists), skillName: data.skillName };
+    return { exists: Boolean(data.exists), skillName: data.skillName, skillId: data.skillId };
   } catch {
     return { exists: false };
   }

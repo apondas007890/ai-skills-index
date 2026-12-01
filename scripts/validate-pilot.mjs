@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT_DIR } from './skill-parser.mjs';
+import {
+  VALID_RESOURCE_TYPES,
+  VALID_USAGE_MODELS,
+  VALID_EVIDENCE_LEVELS,
+  VALID_RELATION_TYPES,
+  isPlaceholderBestFor,
+  isMcpBoilerplate,
+  hasNonEnglishProse,
+} from './test-classification.mjs';
+
+const sample20 = JSON.parse(
+  fs.readFileSync(path.join(ROOT_DIR, 'data', 'pilot', 'remediated-sample-20.json'), 'utf8')
+);
+const pilot50 = JSON.parse(
+  fs.readFileSync(path.join(ROOT_DIR, 'data', 'pilot', 'remediated-pilot-50.json'), 'utf8')
+);
+const batch1Path = path.join(ROOT_DIR, 'data', 'remediation', 'batch-1.json');
+const batch1 = fs.existsSync(batch1Path) ? JSON.parse(fs.readFileSync(batch1Path, 'utf8')) : [];
+const allRecords = [...sample20, ...pilot50, ...batch1];
+
+assert.equal(sample20.length, 20, 'Sample must have 20 records');
+assert.equal(pilot50.length, 50, 'Pilot must have 50 records');
+if (fs.existsSync(batch1Path)) {
+  assert.equal(batch1.length, 50, 'Batch 1 must have 50 records');
+}
+
+for (const r of allRecords) {
+  assert.ok(r.clean_description && r.clean_description.length >= 25, `${r.id}: short description too short`);
+  assert.ok(r.what_it_does && r.what_it_does.length >= 40, `${r.id}: detailed description too short`);
+  assert.ok(Array.isArray(r.best_for) && r.best_for.length >= 2, `${r.id}: best_for must have >= 2 items`);
+  assert.equal(isPlaceholderBestFor(r.best_for), false, `${r.id}: placeholder best_for detected`);
+  assert.equal(
+    r.best_for.some((b) => /^Primary goal:/i.test(b)),
+    false,
+    `${r.id}: duplicate Primary goal placeholder detected`
+  );
+  assert.equal(isMcpBoilerplate(r.what_it_does, r.resource_types), false, `${r.id}: MCP boilerplate detected`);
+  assert.ok(VALID_RESOURCE_TYPES.has(r.primary_resource_type), `${r.id}: invalid primary_resource_type`);
+  for (const rt of r.resource_types) {
+    assert.ok(VALID_RESOURCE_TYPES.has(rt), `${r.id}: invalid resource_type ${rt}`);
+  }
+  assert.ok(VALID_USAGE_MODELS.has(r.usage_model), `${r.id}: invalid usage_model`);
+  assert.ok(Array.isArray(r.work_areas) && r.work_areas.length > 0, `${r.id}: work_areas required`);
+  assert.ok(Array.isArray(r.environments) && r.environments.length > 0, `${r.id}: environments required`);
+  assert.ok(Array.isArray(r.access_methods) && r.access_methods.length > 0, `${r.id}: access_methods required`);
+  assert.ok(Array.isArray(r.limitations) && r.limitations.length > 0, `${r.id}: limitations required`);
+  assert.ok(r.evidence_url && r.evidence_url.startsWith('http'), `${r.id}: missing evidence_url`);
+
+  assert.equal(hasNonEnglishProse(r.clean_description), false, `${r.id}: non-English in clean_description`);
+  assert.equal(hasNonEnglishProse(r.what_it_does), false, `${r.id}: non-English in what_it_does`);
+  for (const b of r.best_for) {
+    assert.equal(hasNonEnglishProse(b), false, `${r.id}: non-English in best_for`);
+  }
+
+  if (r.primary_resource_type === 'Directory' || r.primary_resource_type === 'Web Application') {
+    assert.equal(
+      r.agent_compatibility.some((a) => a.relation === 'runs_inside'),
+      false,
+      `${r.id}: Directory/Web App must not claim runs_inside`
+    );
+  }
+  for (const ac of r.agent_compatibility) {
+    assert.ok(VALID_EVIDENCE_LEVELS.has(ac.evidence), `${r.id}: invalid evidence ${ac.evidence}`);
+    assert.ok(VALID_RELATION_TYPES.has(ac.relation), `${r.id}: invalid relation ${ac.relation}`);
+  }
+}
+
+console.log(`Validated all ${allRecords.length} remediated records (20 sample + 50 pilot${batch1.length ? ` + ${batch1.length} batch-1` : ''}) successfully.`);
