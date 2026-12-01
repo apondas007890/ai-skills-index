@@ -205,7 +205,7 @@ export function HomePage() {
           </h1>
 
           <p className="mx-auto mt-2.5 max-w-2xl text-[14px] leading-relaxed text-zinc-600 sm:text-[15px] dark:text-zinc-400">
-            SkillAtlas is an AI resource index where you can search, compare, and inspect {totalSkills ? `${totalSkills.toLocaleString()} ` : ''}tools with transparent quality and security evidence.
+            Discover {totalSkills ? totalSkills.toLocaleString() : 'curated'} indexed AI skills, MCP servers, and workflows — with transparent quality and security evidence.
           </p>
 
           {/* Prominent Centered Search Bar */}

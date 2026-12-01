@@ -1,0 +1,573 @@
+[
+  {
+    "index": 6,
+    "batch": "batch_22",
+    "id": "lornshrimp-lorn-openagenticai",
+    "name": "Lorn.OpenAgenticAI",
+    "primary_category": "coding",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Software engineering workflows",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "A desktop intelligent AI application for enterprises and individuals, it creates a new generation of office automation solutions by integrating large language model capabilities and desktop software operations.",
+    "what_it_does": "This project aims to eliminate the technical barriers of traditional automation tools, allowing users to achieve complex office process automation through natural language or simple visual orchestration. It offers two primary working modes: 1.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: agents, agent-skills"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (5 stars, Apache-2.0 license) and https://raw.githubusercontent.com/lornshrimp/Lorn.OpenAgenticAI/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/lornshrimp/Lorn.OpenAgenticAI/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 10,
+    "batch": "batch_22",
+    "id": "seranking-marketing-automation-plugins",
+    "name": "Marketing Automation Plugins",
+    "primary_category": "business",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "SEO auditing",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Security"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Claude Marketing Skills and Claude Content Skills by SE Ranking and Planable: agent skills for SEO, AI search, content, and social.",
+    "what_it_does": "Provides SEO, marketing, product management, analytics, or business workflow templates. Focused on business, agent-skills and designed to work with claude-code.",
+    "best_for": [
+      "Works with: claude-code",
+      "Key topics: business, agent-skills"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (5 stars, Unknown license) and https://raw.githubusercontent.com/seranking/marketing-automation-plugins/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/seranking/marketing-automation-plugins/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 12,
+    "batch": "batch_22",
+    "id": "swotatmk-fuck-u-code-mcp",
+    "name": "Fuck U Code Mcp",
+    "primary_category": "coding",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Software engineering workflows",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Testing",
+      "DevOps"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "A Shishan code quality analysis service based on the MCP protocol, designed to enable your AI to write high-quality code.",
+    "what_it_does": "Upstream documentation at https://raw.githubusercontent.com/SwotAtmk/fuck-u-code-mcp/HEAD/README.md is primarily non-English; see the source repository for full technical specifications.",
+    "best_for": [
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: coding, agent-skills"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (5 stars, Unknown license) and https://raw.githubusercontent.com/SwotAtmk/fuck-u-code-mcp/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "cursor",
+        "relation": "unknown",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/SwotAtmk/fuck-u-code-mcp/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 13,
+    "batch": "batch_22",
+    "id": "wp-a-paper-refine",
+    "name": "Paper Refine",
+    "primary_category": "research",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Scientific & data research",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Security",
+      "Testing",
+      "Research",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "Chinese-first academic paper polishing and logical reconstruction skills, retaining scientific facts and supporting Codex and Claude Code.",
+    "what_it_does": "Provides structured web research, academic/data analysis, or synthesis capabilities. Focused on academic-writing, chinese, claude-code, codex-skill and designed to work with claude-code, codex.",
+    "best_for": [
+      "Works with: claude-code, codex",
+      "Key topics: academic-writing, chinese, claude-code, codex-skill, manuscript-editing"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (5 stars, MIT license) and https://raw.githubusercontent.com/wp-a/paper-refine/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/wp-a/paper-refine/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 15,
+    "batch": "batch_22",
+    "id": "agent-reach",
+    "name": "Agent-Reach",
+    "primary_category": "research",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Scientific & data research",
+    "work_areas": [
+      "Backend",
+      "Testing",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "A unified CLI and MCP capability layer that gives AI agents zero-API-fee access to read and search GitHub, YouTube, Reddit, Twitter/X, Bilibili, and other platforms through bundled scrapers and public endpoints.",
+    "what_it_does": "Standardizes multi-platform web and social search behind a single agent-reach JSON CLI and MCP server, including a agent-reach doctor diagnostic command to verify and repair underlying toolchains.",
+    "best_for": [
+      "Discovering emerging AI skills across GitHub, Reddit, and YouTube",
+      "Researching developer discussions without paying for multiple platform APIs",
+      "Giving coding agents unified search across social and video platforms"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (115,047 stars, MIT license) and https://raw.githubusercontent.com/Panniantong/agent-reach/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/Panniantong/agent-reach/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 16,
+    "batch": "batch_22",
+    "id": "scrapling",
+    "name": "Scrapling MCP & One-Shot Tools",
+    "primary_category": "mcp",
+    "primary_resource_type": "MCP Server",
+    "resource_types": [
+      "MCP Server",
+      "Agent Platform"
+    ],
+    "primary_capability": "Agent memory & context",
+    "work_areas": [
+      "Backend"
+    ],
+    "environments": [
+      "AI coding agent",
+      "MCP-compatible client"
+    ],
+    "access_methods": [
+      "MCP server source",
+      "Source repository"
+    ],
+    "usage_model": "Connect through MCP",
+    "clean_description": "An adaptive web scraping library with a built-in Model Context Protocol (MCP) server offering stateless one-shot tools (makerequest and browserfetch_once) for extracting clean, LLM-ready content from static and JS-rendered pages.",
+    "what_it_does": "Exposes makerequest for fast HTTP fetching with browser TLS fingerprint impersonation and browserfetch_once for on-demand headless browser rendering, while automatically stripping hidden HTML elements and blocking trackers to reduce prompt-injection risk.",
+    "best_for": [
+      "Reading JS-heavy documentation pages and SPAs",
+      "Extracting clean Markdown/text from candidate skill repositories and docs",
+      "One-off web lookups without maintaining persistent browser sessions",
+      "Reducing prompt-injection surface when feeding web pages to agents"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (105,988 stars, BSD-3-Clause license) and https://scrapling.readthedocs.io/en/latest/ai/mcp-server.html#one-shot-tools. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://scrapling.readthedocs.io/en/latest/ai/mcp-server.html#one-shot-tools",
+    "source_language": "en",
+    "needs_human_review": true,
+    "review_reason": "Upstream README has minimal extractable English prose (image/HTML heavy)."
+  },
+  {
+    "index": 17,
+    "batch": "batch_22",
+    "id": "open-montage",
+    "name": "OpenMontage",
+    "primary_category": "image-video",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Visual & media generation",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "An open-source agentic video production system featuring 100+ tools and hundreds of skill/knowledge files that turn coding assistants into an end-to-end video studio.",
+    "what_it_does": "Orchestrates multi-stage video pipelines—from scriptwriting and asset generation to editing and final synthesis—directly through natural language prompts in your IDE.",
+    "best_for": [
+      "End-to-end automated video creation inside Claude Code or Cursor",
+      "Multi-step YouTube and social video production pipelines",
+      "Exploring large-scale agent skill & tool orchestration patterns"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (83,637 stars, AGPL-3.0 license) and https://raw.githubusercontent.com/OpenMontageInc/OpenMontage/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/OpenMontageInc/OpenMontage/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 19,
+    "batch": "batch_22",
+    "id": "scrapegraph-ai",
+    "name": "ScrapeGraphAI",
+    "primary_category": "automation",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Browser & workflow automation",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "A Python web scraping library that uses LLM-powered graph pipelines to extract structured JSON data from websites and local documents (HTML, XML, JSON, Markdown) without brittle CSS or XPath selectors.",
+    "what_it_does": "Lets you describe the target schema or information you want in natural language, then runs modular scraping graphs over web pages or local files to output structured data resilient to layout changes.",
+    "best_for": [
+      "Extracting structured metadata from diverse skill directories",
+      "Converting messy HTML pages into normalized JSON records",
+      "Building repeatable Python research and data-collection pipelines"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (32,958 stars, MIT license) and https://raw.githubusercontent.com/scrapegraphai/scrapegraph-ai/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/scrapegraphai/scrapegraph-ai/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 20,
+    "batch": "batch_22",
+    "id": "pixelle-video",
+    "name": "Pixelle-Video",
+    "primary_category": "image-video",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Visual & media generation",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "An automated AI short-video engine by ATH-MaaS that generates scripts, AI images, voice narration, and background music from a single text topic using ComfyUI and multiple LLMs.",
+    "what_it_does": "Connects LLMs (GPT, Qwen, DeepSeek, Ollama) with ComfyUI image pipelines and TTS/audio synthesis to produce vertical or horizontal short videos from topic prompts.",
+    "best_for": [
+      "Automated faceless YouTube Shorts, TikTok, or Reels generation",
+      "Local or hybrid Ollama + ComfyUI video workflows",
+      "Batch short-video prototyping from topic lists"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (30,552 stars, Apache-2.0 license) and https://raw.githubusercontent.com/ATH-MaaS/Pixelle-Video/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/ATH-MaaS/Pixelle-Video/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 23,
+    "batch": "batch_22",
+    "id": "video-shotcraft",
+    "name": "Video Shotcraft",
+    "primary_category": "image-video",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Visual & media generation",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "An AI video skill for Claude Code and Codex that turns product pages or specs into editable, cinematic promotional videos built with Remotion.",
+    "what_it_does": "Ships 150+ reusable shot recipe cards, motion previews, beat synchronization, sound design hooks, and automated storyboarding to render crisp React/Remotion video frames without generative video artifacts.",
+    "best_for": [
+      "Product launch demos, SaaS promo videos, and UI showcase reels",
+      "Clean, editable Remotion motion graphics driven by coding agents",
+      "Beat-synced promotional edits with deterministic text rendering"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (22,765 stars, Apache-2.0 license) and https://raw.githubusercontent.com/Vincentwei1021/video-shotcraft/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [
+      {
+        "agent": "claude-code",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "codex",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      }
+    ],
+    "evidence_url": "https://raw.githubusercontent.com/Vincentwei1021/video-shotcraft/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 25,
+    "batch": "batch_22",
+    "id": "hypit",
+    "name": "Hypit",
+    "primary_category": "image-video",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill"
+    ],
+    "primary_capability": "Visual & media generation",
+    "work_areas": [
+      "Frontend",
+      "UI/UX Design",
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "An open-source agent framework and markup language for parsing reference videos into word-anchored workflows (captions, B-roll, effects) to clone or localize video formats.",
+    "what_it_does": "Converts a reference or viral video into structured word-anchored timeline markup rather than a flat script, letting AI agents swap voiceovers, faces, text, or assets cleanly.",
+    "best_for": [
+      "Cloning high-performing short-form or YouTube Shorts video structures",
+      "Creating localized or A/B-tested variations of existing videos",
+      "Word-anchored caption and B-roll timing workflows"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (31,573 stars, unknown license) and https://raw.githubusercontent.com/hypit-ai/hypit/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/hypit-ai/hypit/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 26,
+    "batch": "batch_22",
+    "id": "toonflow-app",
+    "name": "Toonflow App",
+    "primary_category": "image-video",
+    "primary_resource_type": "Agent Platform",
+    "resource_types": [
+      "Agent Platform"
+    ],
+    "primary_capability": "Visual & media generation",
+    "work_areas": [
+      "Backend",
+      "Documentation"
+    ],
+    "environments": [
+      "AI coding agent"
+    ],
+    "access_methods": [
+      "Source repository"
+    ],
+    "usage_model": "Other",
+    "clean_description": "An open-source AI video creation platform for short dramas, comic videos (manju), and animated storytelling using an infinite canvas workspace and AI agents.",
+    "what_it_does": "Parses raw story text, manages character and scene consistency assets, generates outlines and storyboards, and orchestrates multi-provider AI image and video generation with local deployment support.",
+    "best_for": [
+      "Animated storytelling, comic-style videos, and short drama production",
+      "Consistent character and scene asset management across episodes",
+      "Teams wanting an infinite-canvas storyboard workflow"
+    ],
+    "limitations": [
+      "Primary upstream documentation is non-English."
+    ],
+    "verdict": "Evaluated from upstream repository signals (22,927 stars, MIT license) and https://raw.githubusercontent.com/HBAI-Ltd/Toonflow-app/HEAD/README.md. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://raw.githubusercontent.com/HBAI-Ltd/Toonflow-app/HEAD/README.md",
+    "source_language": "non-en",
+    "needs_human_review": true,
+    "review_reason": "Primary upstream README/SKILL.md contains non-English prose requiring human verification."
+  },
+  {
+    "index": 28,
+    "batch": "batch_22",
+    "id": "spicy-api-skills",
+    "name": "Spicy API Skills",
+    "primary_category": "other",
+    "primary_resource_type": "Agent Skill",
+    "resource_types": [
+      "Agent Skill",
+      "MCP Server"
+    ],
+    "primary_capability": "Developer workflow support",
+    "work_areas": [
+      "Backend"
+    ],
+    "environments": [
+      "AI coding agent",
+      "MCP-compatible client"
+    ],
+    "access_methods": [
+      "Agent skill repository",
+      "Source repository"
+    ],
+    "usage_model": "Installable in an AI agent",
+    "clean_description": "An MCP server and agent skill wrapper for SpicyAPI enabling programmatic uncensored (18+) image generation, image-to-video conversion, and chat generation.",
+    "what_it_does": "Exposes SpicyAPI model listing, cost quoting, and generation endpoints to coding assistants via MCP tools and skill instructions (Wayfinity/spicyapi-skills).",
+    "best_for": [
+      "Developers explicitly building 18+ / adult-oriented SpicyAPI integrations",
+      "Inspecting pay-per-use MCP cost-quoting tool patterns"
+    ],
+    "limitations": [
+      "Not sufficiently documented."
+    ],
+    "verdict": "Evaluated from upstream repository signals (5 stars, MIT license) and https://mcpmarket.com/server/spicy-api-skills. Not independently hands-on tested.",
+    "agent_compatibility": [],
+    "evidence_url": "https://mcpmarket.com/server/spicy-api-skills",
+    "source_language": "en",
+    "needs_human_review": true,
+    "review_reason": "Upstream README has minimal extractable English prose (image/HTML heavy)."
+  }
+]

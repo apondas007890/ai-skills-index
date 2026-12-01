@@ -1,0 +1,1084 @@
+[
+  {
+    "index": 1,
+    "batch": "batch_22",
+    "id": "coldteadotai-agent-sync",
+    "name": "Agent Sync",
+    "source": "https://github.com/coldteadotai/agent-sync",
+    "author": "coldteadotai",
+    "stars": 5,
+    "license": "MIT",
+    "primary_category": "mcp",
+    "categories": [
+      "agents",
+      "mcp"
+    ],
+    "tags": [
+      "agents",
+      "agent-skills"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "gemini-cli"
+    ],
+    "current_description": "Carry your AI agent setup to any machine. No daemon, no server, no secrets synced.",
+    "current_what_it_does": "Provides Model Context Protocol (MCP) server integrations or external tool connectors for AI agents. Focused on agents, agent-skills and designed to work with claude-code, codex, cursor, gemini-cli.",
+    "current_best_for": [
+      "Primary goal: Carry your AI agent setup to any machine. No daemon, no server, no secrets synced.",
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: agents, agent-skills"
+    ],
+    "current_verdict": "PROMISING — 5 GitHub stars (MIT license). Review the repository README and SKILL.md before adding to your workspace.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/coldteadotai/agent-sync/HEAD/README.md",
+    "readme_excerpt": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/wordmark-dark.svg\">\n    <img src=\"docs/assets/wordmark-light.svg\" alt=\"AGENT SYNC\" width=\"620\">\n  </picture>\n</p>\n\n<p align=\"center\"><b>Carry your local AI agent setup to any machine.</b></p>\n\n<p align=\"center\">\n  <a href=\"https://www.npmjs.com/package/@coldtea/agent-sync\"><img src=\"https://img.shields.io/npm/v/%40coldtea%2Fagent-sync?color=5c9a8f&label=npm\" alt=\"npm version\"></a>\n  <a href=\"https://github.com/coldteadotai/agent-sync/actions/workflows/ci.yml\"><img src=\"https://github.com/coldteadotai/agent-sync/actions/workflows/ci.yml/badge.svg\" alt=\"CI\"></a>\n  <img src=\"https://img.shields.io/badge/runtime%20dependencies-0-5c9a8f\" alt=\"zero runtime dependencies\">\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-5c9a8f\" alt=\"MIT license\"></a>\n</p>\n\n---\n\nYour skills, subagents, slash commands and memory files live in `~/.claude` on one computer. When you work on a server, a VM or a cloud development environment, none of it is there, and the usual fixes are bad: committing personal config into project repos, opaque disk snapshots, or rsync scripts pointed at a directory that also holds your OAuth tokens.\n\nagent-sync packs the portable part of your setup into a bundle you can read before it goes anywhere, and applies it on the target machine with checks at every step. Secrets never travel — not in files, not in MCP entries, not in env values.\n\n```\n▄▀▀▄ ▄▀▀▀ █▀▀▀ █▄ █ ▀█▀▀    ▄▀▀▀ █  █ █▄ █ ▄▀▀▀\n█▀▀█ █ ▀█ █▀▀  █▀██  █       ▀▀▄  █▀  █▀██ █\n▀  ▀  ▀▀▀ ▀▀▀▀ ▀  ▀  ▀      ▀▀▀   ▀   ▀  ▀  ▀▀▀\ncarry your agent setup anywhere · v0.3.0\n\n┌  Found on this machine\n│\n│  Claude Code   2 skills · settings · 10 hooks · 3 plugins\n│  Codex         memory · settings\n│\n◆  What goes in the bundle?   5 of 8 picked\n│  space picks · enter continues with what is checked\n│\n│  Skills\n│  ● boxd-cli\n│  ● boxd-setup-hermes\n│  Plugins\n│  ○ ponytail\n│  Codex\n│  ● config.toml\n│  ● AGENTS.md\n│\n│  ✕ 5 items never leave this machine · v to view\n└  space pick · enter continue · ? keys\n```\n\n## Install\n\n```sh\nnpm install -g @coldtea/agent-sync\n```\n\nNode 20.6 or newer. On Linux with nvm, `npm install -g` places the `agent-sync` binary in the active Node version's own bin directory — if the command is not found afterwards, your PATH is missing that directory; `nvm use` (or adding `$(npm prefix -g)/bin` to PATH) fixes it, and switching Node versions means reinstalling globals for that version.\n\n## Status\n\nPublished as [`@coldtea/agent-sync`](https://www.npmjs.com/package/@coldtea/agent-sync). Four commands and a guided mode:\n\n| Command | What it does |\n| --- | --- |\n| `scan` | Inventory your local setup and classify every item: portable, needs a secret, or excluded. Reads on",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 2,
+    "batch": "batch_22",
+    "id": "coralogix-cx-skills",
+    "name": "Cx Skills",
+    "source": "https://github.com/coralogix/cx-skills",
+    "author": "coralogix",
+    "stars": 5,
+    "license": "Apache-2.0",
+    "primary_category": "mcp",
+    "categories": [
+      "agents",
+      "mcp"
+    ],
+    "tags": [
+      "agents",
+      "agent-skills"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "gemini-cli"
+    ],
+    "current_description": "Agent skills for Coralogix",
+    "current_what_it_does": "Provides Model Context Protocol (MCP) server integrations or external tool connectors for AI agents. Focused on agents, agent-skills and designed to work with claude-code, codex, cursor, gemini-cli.",
+    "current_best_for": [
+      "Primary goal: Agent skills for Coralogix",
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: agents, agent-skills"
+    ],
+    "current_verdict": "PROMISING — 5 GitHub stars (Apache-2.0 license). Review the repository README and SKILL.md before adding to your workspace.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/coralogix/cx-skills/HEAD/README.md",
+    "readme_excerpt": "# Coralogix Skills\n\n[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![tessl](https://img.shields.io/endpoint?url=https%3A%2F%2Fapi.tessl.io%2Fv1%2Fbadges%2Fcoralogix%2Fopentelemetry-skills)](https://tessl.io/registry/coralogix/opentelemetry-skills)\n\nAgent Skills that provide domain-specific context for Coralogix and OpenTelemetry —\nAPIs, naming conventions, collector behavior, SDK instrumentation, and pipeline patterns.\n\n## Skills\n\n| Skill | Use case | Entry point |\n|---|---|---|\n| `opentelemetry-collector` | OpenTelemetry Collector deployment, configuration, and troubleshooting for Helm, ECS, standalone, and installer flows. | [`skills/opentelemetry/opentelemetry-collector/SKILL.md`](skills/opentelemetry/opentelemetry-collector/SKILL.md) |\n| `opentelemetry-instrumentation` | OpenTelemetry SDK instrumentation for Java, Python, Node.js, .NET, and Go — OTLP exporter setup, Coralogix resource attributes, APM samplers, and debugging missing telemetry. | [`skills/opentelemetry/opentelemetry-instrumentation/SKILL.md`](skills/opentelemetry/opentelemetry-instrumentation/SKILL.md) |\n| `opentelemetry-ottl` | OpenTelemetry Transformation Language for transform, filter, and routing questions across logs, metrics, and traces. | [`skills/opentelemetry/opentelemetry-ottl/SKILL.md`](skills/opentelemetry/opentelemetry-ottl/SKILL.md) |\n| `opentelemetry-semantic-conventions` | Shape: OpenTelemetry telemetry-shape diagnosis for Coralogix APM, Database Monitoring, Span Metrics, Resource Catalog, AI Center, Custom Metrics, and logs/serverless surfaces. | [`skills/opentelemetry/opentelemetry-semantic-conventions/SKILL.md`](skills/opentelemetry/opentelemetry-semantic-conventions/SKILL.md) |\n| `ai-app-instrumentation` | Ingest: instrument a GenAI application with OpenTelemetry `gen_ai.*` spans (model calls with messages, usage and provider, tool calls, agents), run it, and verify it renders in Coralogix AI Center; also verifies existing gen_ai spans. | [`skills/ai-center/ai-app-instrumentation/SKILL.md`](skills/ai-center/ai-app-instrumentation/SKILL.md) |\n\nEvery skill in this repo is continuously evaluated against all three major LLM providers Anthropic, OpenAI & Google to ensure consistent cross-model reliability\n\n## Installation\n\n### Agent Skills CLI, Codex, and other agents\n\nUse this for any tool that supports the [Agent Skills](https://agentskills.io)\nstandard:\n\n```bash\nnpx skills add coralogix/cx-skills\n```\n\nOpenAI Codex can also package these skills as a plugin via\n`.codex-plugin/plugin.json`.\n\n### Claude Code\n\n```bash\n# Add this marketplace\nclaude plugin marketplace add coralogix/cx-skills\n\n# Install the plugin\nclaude plugin install coralogix@cx-skills\n```\n\n### Cursor\n\nVia the UI:\n\n1. Open **Cursor Settings** — **Cmd+Shift+J** (macOS",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 3,
+    "batch": "batch_22",
+    "id": "evo-hq-autoresearch-novelty-bench-scaffold",
+    "name": "Autoresearch Novelty Bench Scaffold",
+    "source": "https://github.com/evo-hq/autoresearch-novelty-bench-scaffold",
+    "author": "evo-hq",
+    "stars": 5,
+    "license": "Unknown",
+    "primary_category": "mcp",
+    "categories": [
+      "agents",
+      "mcp"
+    ],
+    "tags": [
+      "agents",
+      "agent-skills"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "gemini-cli"
+    ],
+    "current_description": "Baseline scaffold for evo-hq/autoresearch-novelty-bench. Renders a snapshot into a workspace, invokes a proposer agent, scores via the bench package.",
+    "current_what_it_does": "Provides Model Context Protocol (MCP) server integrations or external tool connectors for AI agents. Focused on agents, agent-skills and designed to work with claude-code, codex, cursor, gemini-cli.",
+    "current_best_for": [
+      "Primary goal: Baseline scaffold for evo-hq/autoresearch-novelty-bench. Renders a snapshot into a workspace, invokes a proposer agent, scores via the bench package.",
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: agents, agent-skills"
+    ],
+    "current_verdict": "PROMISING — 5 GitHub stars (Unknown license). Review the repository README and SKILL.md before adding to your workspace.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/evo-hq/autoresearch-novelty-bench-scaffold/HEAD/README.md",
+    "readme_excerpt": "# autoresearch-novelty-bench-scaffold\n\nBaseline scaffold for\n[`evo-autoresearch-novelty-bench`](https://github.com/evo-hq/autoresearch-novelty-bench).\n**By [Evo](https://evo-hq.com).**\n\nNear-blank-slate proposer scaffold: the agent gets the goal, the wave\nconstraint, the field-wide best step count, and the current-best\n`variant.py` they're building on — nothing else. It uses its own tools\n(web search, paper retrieval, training-data knowledge) to gather context,\nthen writes N candidate proposals. The judge scores them against the\nsnapshot's future-improvement pool.\n\n---\n\n## Install\n\n```bash\ngit clone https://github.com/evo-hq/autoresearch-novelty-bench-scaffold\ncd autoresearch-novelty-bench-scaffold\npython -m venv .venv && source .venv/bin/activate\npip install -r requirements.txt\n```\n\nYou also need an agent CLI on `PATH`. The built-in adapters know how to\ninvoke:\n- [`claude-code`](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview)\n- [`codex`](https://github.com/openai/codex)\n\nPlus `OPENAI_API_KEY` exported. The default judge backend (`llm-hybrid`)\ncalls `text-embedding-3-large` for retrieval and **gpt-5-mini** with\nreasoning to classify each candidate — ~$0.005 per snapshot\n(~$0.12 for the 24-snapshot test split). Pass `--judge-backend cosine`\non `run.py` for a deterministic, embedding-only judge (~$0.0003/snapshot).\n\n---\n\n## Run the canonical benchmark\n\n```bash\npython run.py --agent claude-code --out /tmp/runs/\n```\n\nThat's it. The default runs the **24-snapshot test split** (fixed,\nreproducible across users) and prints a single benchmark score:\n\n```\n=== BENCHMARK SCORE (test split) ===\n  mean   = +1.234   (over 24 snapshots)\n  median = +0.987\n```\n\nThe per-snapshot breakdown lands in `/tmp/runs/results.csv` + each snapshot's\nown subdir with `_score.json` and the agent's raw outputs.\n\n---\n\n## Development / iteration mode\n\nFor experiments and prompt tuning, run against the dev split (16 snapshots,\nheld out from the leaderboard surface). Sub-sample with `--limit` for fast\niteration:\n\n```bash\n# Full dev split\npython run.py --agent claude-code --split dev --out /tmp/runs/\n\n# Quick smoke test — 3 dev snapshots, in parallel\npython run.py --agent claude-code --split dev --limit 3 --parallel 3 --out /tmp/runs/\n\n# All 40 snapshots (dev + test)\npython run.py --agent claude-code --split all --out /tmp/runs/\n```\n\nThe split assignment is fixed in `snapshots.parquet` — anyone running\n`--split test` gets the same 24 snapshots, so iteration on dev never\ncontaminates your leaderboard run.\n\n---\n\n## Plug in your own agent\n\nIf your agent isn't claude-code or codex, pass a shell template via\n`--agent-cmd` with `{workspace}` as the placeholder:\n\n```bash\npython run.py \\\n    --agent-cmd 'gemini-cli --workdir {workspace} \"Read AGENTS.md and follow it\"' \\",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 4,
+    "batch": "batch_22",
+    "id": "gbessoni-keyword-seo-agent",
+    "name": "Keyword Seo Agent",
+    "source": "https://github.com/gbessoni/keyword-seo-agent",
+    "author": "gbessoni",
+    "stars": 5,
+    "license": "Unknown",
+    "primary_category": "research",
+    "categories": [
+      "research",
+      "agents"
+    ],
+    "tags": [
+      "keyword-research",
+      "seo"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex"
+    ],
+    "current_description": "Keyword research that scores by estimated monthly revenue, not search volume. ORCAS CTR data, intent-based conversion rates, AI Visibility scoring, hyper-local long-tail generation. Installable skill for Claude Code, OpenClaw, Codex.",
+    "current_what_it_does": "Provides structured web research, academic/data analysis, or synthesis capabilities. Focused on keyword-research, seo and designed to work with claude-code, codex.",
+    "current_best_for": [
+      "Primary goal: Keyword research that scores by estimated monthly revenue, not search volume. ORCAS CTR data, intent-based conversion rates, AI Visibility scoring, hyper-local long-tail generation. Installable skill for Claude Code, OpenClaw, Codex.",
+      "Works with: claude-code, codex",
+      "Key topics: keyword-research, seo"
+    ],
+    "current_verdict": "PROMISING — 5 GitHub stars (Unknown license). Review the repository README and SKILL.md before adding to your workspace.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/gbessoni/keyword-seo-agent/HEAD/README.md",
+    "readme_excerpt": "# Keyword Agent\n\nThe first keyword research skill for Claude Code and OpenClaw that scores by estimated monthly revenue, not search volume.\n\nType a service and city. Get back a scored opportunity table with EMR, difficulty, trend, intent, and AI visibility. Runs as a `/keyword-agent` skill in Claude Code or directly from the CLI.\n\n```\n  KEYWORD                                INTENT                   VOL    CPC  CONV%         EMR  DIFFICULTY             TREND  AI VIS   SCORE\n  ────────────────────────────────────── ──────────────────── ─────── ──────  ─────  ──────────  ──────────────────  ────────  ──────  ───────\n  hvac repair austin tx                  Find Local Service       720 $18.40  1.50%  $ 2,949.12  100% easier (0)       ↑ 12%    Low      91.20\n  emergency hvac repair austin           Find Local Service       390 $22.10  1.50%  $ 1,927.98  100% easier (0)       ↑ 28%    Low      88.43\n  how much does hvac repair cost austin  Informational            210 $ 8.30  0.50%  $   392.57   88% easier (6)       ↑ 14%   ⚡ High   83.11\n  hvac companies austin                  Find Local Service     1,600 $ 9.80  1.50%  $ 3,528.00   76% easier (12)      ↓  8%    Low      82.17\n  emergency hvac repair in cedar park    Find Local Service       AI~ $ 3.50  1.50%  $    73.50   90% easier (5)        → 0%   ~ Med    68.11\n  24 hour hvac repair in round rock      Find Local Service       AI~ $ 3.50  1.50%  $    63.00   90% easier (5)        → 0%   ~ Med    67.11\n```\n\n**What it does:**\n- Fetches real search volume, CPC, and competition data via [DataForSEO](https://dataforseo.com)\n- Scores every keyword by Estimated Monthly Revenue, ranking difficulty, and trend\n- Expands into AI-generated hyper-local neighborhood queries that standard tools miss\n- Flags AI Visibility — which keywords are likely to surface in ChatGPT, Perplexity, and Google AI Overviews\n- Imports Google Keyword Planner CSV exports and scores them with the same model\n- Zero dependencies — pure Python 3.8+, runs entirely on your machine\n\n## Setup\n\n### 1. Get DataForSEO credentials\n\nSign up at [dataforseo.com](https://dataforseo.com) — pay-as-you-go, roughly $0.0025 per keyword lookup.\n\n```bash\nexport DATAFORSEO_LOGIN=you@example.com\nexport DATAFORSEO_PASSWORD=your_api_password\n```\n\nAdd to `~/.zshrc` or `~/.bashrc` to persist across sessions.\n\n### 2. Clone\n\n```bash\ngit clone https://github.com/gbessoni/google-keyword-planner\ncd google-keyword-planner\n```\n\nNo pip install. No requirements.txt. Just Python 3.8+.\n\n### 3. Run the web UI\n\n```bash\npython3 scripts/server.py\n```\n\nOpens at `http://localhost:8765`. Enter a keyword, or drag in a Google Keyword Planner CSV export.\n\n### 4. Run as a Claude Code skill\n\nOpen Claude Code in this directory and type:\n\n```\n/keyword-agent hvac repair in austin\n/keyword",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 5,
+    "batch": "batch_22",
+    "id": "indranilbanerjee-aeo-strategist-claude-skill",
+    "name": "Aeo Strategist Claude Skill",
+    "source": "https://github.com/indranilbanerjee/aeo-strategist-claude-skill",
+    "author": "indranilbanerjee",
+    "stars": 5,
+    "license": "MIT",
+    "primary_category": "research",
+    "categories": [
+      "research",
+      "agents"
+    ],
+    "tags": [
+      "aeo",
+      "ai",
+      "answer-engine-optimization",
+      "claude",
+      "claude-cowork"
+    ],
+    "compatible_agents": [
+      "claude-code"
+    ],
+    "current_description": "An open-source AEO strategy skill for Claude that turns user-supplied research into audits, briefs, schema, roadmaps, and reports - with explicit limits on what it can verify.",
+    "current_what_it_does": "Provides structured web research, academic/data analysis, or synthesis capabilities. Focused on aeo, ai, answer-engine-optimization, claude and designed to work with claude-code.",
+    "current_best_for": [
+      "Primary goal: An open-source AEO strategy skill for Claude that turns user-supplied research into audits, briefs, schema, roadmaps, and reports - with explicit limits on what it can verify.",
+      "Works with: claude-code",
+      "Key topics: aeo, ai, answer-engine-optimization, claude, claude-cowork"
+    ],
+    "current_verdict": "PROMISING — 5 GitHub stars (MIT license). Review the repository README and SKILL.md before adding to your workspace.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/indranilbanerjee/aeo-strategist-claude-skill/HEAD/README.md",
+    "readme_excerpt": "# AEO Strategist — Claude Cowork Skill\n\n> **The first open-source enterprise AEO skill for Claude.**  \n> Turn Claude into a fully-equipped Answer Engine Optimization strategist — with deep compliance awareness, 12 industry verticals, and 8 global markets built in.\n\nBuilt by **[Indranil “Neel” Banerjee](https://indranil.in)** — a builder and systems thinker working across AI transformation, marketing engineering, and trustworthy human–AI workflows.\n\n---\n\n## What This Skill Is — and What It Is Not\n\nThis is a **prompt file**. It loads into Claude's context and instructs Claude to behave as a specialist AEO strategist. It generates frameworks, content briefs, schema markup, strategies, reports, and canonical descriptions — based on information you provide combined with Claude's training knowledge of AEO, platforms, and industry compliance.\n\n### What the skill cannot do\n\n**It cannot query AI platforms.** The skill has no ability to open ChatGPT, Gemini, or Perplexity and check what those platforms return for a query. That is platform-locked. No prompt file can do it.\n\n**It cannot check your client's robots.txt, GA4, or Wikidata** on its own. It tells you what to check and how to act on what you find. You do the checking.\n\n**`/research` is a web search mode** — it searches publicly available web pages (news, directories, G2, LinkedIn, Wikidata). It does not test AI platforms.\n\n### The right mental model\n\nYou bring observations. The skill structures them into strategy and production outputs.\n\n**You bring:** what you see when you manually test AI platforms, your GA4 numbers, robots.txt findings, directory coverage, competitive observations.  \n**The skill generates:** strategy, content briefs, schema, tracking templates, reports — compliance-aware and structured.\n\n---\n\n## Why This Still Saves Enormous Time\n\nEven without execution capability, this is where the value sits:\n\n- A compliant content brief for a Pharma client that takes a senior strategist 2 hours → 5 minutes\n- Valid physician JSON-LD with NMC and NABH stacking → 3 minutes\n- A structured competitive gap analysis from your manual observations → 8 minutes\n- A monthly SOV report formatted for a CMO, from the numbers you paste in → 6 minutes\n\n---\n\n## 16 Modes\n\n| Mode | What It Produces |\n|------|-----------------|\n| `/audit` | Gap assessment structured from your manual observations — P1/P2/P3 priorities, compliance section |\n| `/strategy` | Layer A (parametric, 12–24mo) + Layer B (RAG, immediate) full strategy |\n| `/roadmap` | Week-by-week 20-week implementation plan |\n| `/onboard` | New client intake checklist + first-month deliverable schedule |\n| `/competitor` | Competitive gap map structured from your observations + displacement path |\n| `/brief` | 8-element AEO-optimized content brief for writers |",
+    "skill_md_excerpt": "---\nname: aeo-strategist\ndescription: >\n  Enterprise AEO strategist for SEO/AEO practitioners on retainer client work. Use for any\n  AEO or AI visibility task: audits, strategy, content briefs, schema markup, query libraries,\n  competitive displacement, monthly reports, llms.txt, roadmaps, CMO explainers, client\n  onboarding, tracking setup, and PR targeting. Covers 12 verticals (Pharma, BFSI, Real\n  Estate, SaaS, Retail, Healthcare, EdTech, Legal, Manufacturing, Hospitality, Automotive,\n  Media) and 8 markets (India, US, UK, UAE, SEA, Europe, Australia, Africa). Trigger for:\n  AEO audit, AEO strategy, content brief, schema markup, query library, competitor AEO,\n  AI Share of Voice, monthly AEO report, llms.txt, \"why isn't [brand] in AI answers\",\n  \"how do I get cited by ChatGPT/Gemini/Perplexity\", roadmap, new client onboarding,\n  tracking setup, PR targets, parametric knowledge, RAG optimization, AI crawler access,\n  or any generative engine optimization task.\n---\n\n# AEO Strategist — Internal Team Reference\n*For use by AEO practitioners on enterprise retainer client work*\n\n---\n\n## ARCHITECTURE OVERVIEW\n\n```\nSKILL.md          ← You are here. Routing logic + mode templates.\nindustries/       ← Deep vertical files. Load the relevant one(s).\nmarkets/          ← Deep regional files. Load the relevant one(s).\nreferences/       ← Cross-cutting tools: eval criteria, tracking,\n                     platform matrix, query taxonomy, PR targets,\n                     onboarding, monthly workflow, glossary,\n                     troubleshooting.\n```\n\n**Progressive loading rule**: SKILL.md is always in context. Load industry and market files\non demand — only what this client needs. Never load all files at once.\n\n---\n\n## STEP 1: CLIENT CONTEXT INTAKE\n\nCheck if client context is in conv"
+  },
+  {
+    "index": 6,
+    "batch": "batch_22",
+    "id": "lornshrimp-lorn-openagenticai",
+    "name": "Lorn.OpenAgenticAI",
+    "source": "https://github.com/lornshrimp/Lorn.OpenAgenticAI",
+    "author": "lornshrimp",
+    "stars": 5,
+    "license": "Apache-2.0",
+    "primary_category": "mcp",
+    "categories": [
+      "agents",
+      "mcp"
+    ],
+    "tags": [
+      "agents",
+      "agent-skills"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "gemini-cli"
+    ],
+    "current_description": "A desktop intelligent AI application for enterprises and individuals, it creates a new generation of office automation solutions by integrating large language model capabilities and desktop software operations.",
+    "current_what_it_does": "Provides Model Context Protocol (MCP) server integrations or external tool connectors for AI agents. Focused on agents, agent-skills and designed to work with claude-code, codex, cursor, gemini-cli.",
+    "current_best_for": [
+      "Primary goal: A desktop intelligent AI application for enterprises and individuals, which integrates large language model capabilities and desktop software operations to create a new generation of office automation solutions.",
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: agents, agent-skills"
+    ],
+    "current_verdict": "PROMISING — 5 GitHub stars (Apache-2.0 license). Review the repository README and SKILL.md before adding to your workspace.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/lornshrimp/Lorn.OpenAgenticAI/HEAD/README.md",
+    "readme_excerpt": "# Lorn.OpenAgenticAI\n\n## 项目概述\nLorn.OpenAgenticAI是一款面向企业和个人的桌面端智能体AI应用，通过整合大语言模型能力与桌面软件操作，打造全新一代的办公自动化解决方案。本项目旨在消除传统自动化工具的技术门槛，让用户通过自然语言或简单的可视化编排即可实现复杂的办公流程自动化。\n\n## Project Overview\nLorn.OpenAgenticAI is a desktop AI agent application for enterprises and individuals, integrating large language model capabilities with desktop software operations to create a new generation of office automation solutions. This project aims to eliminate the technical barriers of traditional automation tools, allowing users to achieve complex office process automation through natural language or simple visual orchestration.\n\n## 产品价值\n\n- **提升效率**：将重复性、繁琐的办公任务自动化，释放人力资源\n- **降低门槛**：无需编程知识，通过自然语言或拖拽式界面即可创建自动化流程\n- **灵活扩展**：插件化架构支持快速接入新的桌面应用\n- **智能协作**：大模型赋能的上下文理解，使自动化流程更加智能和上下文感知\n\n## Product Value\n\n- **Efficiency Enhancement**: Automate repetitive and tedious office tasks to free up human resources\n- **Lower Barriers**: Create automated workflows through natural language or drag-and-drop interfaces without programming knowledge\n- **Flexible Extension**: Plugin architecture supports rapid integration of new desktop applications\n- **Intelligent Collaboration**: Large model-enabled contextual understanding makes automation workflows smarter and more context-aware\n\n## 核心功能\n\n### Director核心调度引擎\n\nDirector作为系统的中枢神经，负责协调大语言模型与各类桌面应用之间的交互。它提供两种主要的工作模式：\n\n1. **提示词驱动模式（智能助手模式）**\n   - 用户通过自然语言描述任务需求\n   - 系统自动解析任务意图，规划执行路径\n   - 智能调度相关Agents执行具体操作\n   - 适合非技术用户和临时性任务\n\n2. **流程编排模式（专业工作流模式）**\n   - 提供可视化流程设计界面，类似流程图的拖拽体验\n   - 精确控制各Agents的调用顺序、参数和条件分支\n   - 支持保存、编辑和共享工作流模板\n   - 适合固定流程和批量处理场景\n\n## Core Functions\n\n### Director Core Scheduling Engine\n\nDirector serves as the central nervous system, coordinating interactions between large language models and various desktop applications. It offers two primary working modes:\n\n1. **Prompt-Driven Mode (Intelligent Assistant Mode)**\n   - Users describe task requirements through natural language\n   - The system automatically parses task intentions and plans execution paths\n   - Intelligently schedules relevant Agents to perform specific operations\n   - Suitable for non-technical users and temporary tasks\n\n2. **Workflow Orchestration Mode (Professional Workflow Mode)**\n   - Provides a visual process design interface with a flowchart-like drag-and-drop experience\n   - Precisely controls the calling sequence, parameters, and conditional branches of various Agents\n   - Supports saving, editing, and sharing workflow templates\n   - Ideal for fixed processes and batch processing scenarios\n\n### 外围Agents生态\n\nAgents是封装了特定桌面软件操作能力的功能模块，通过标准化的MCP协议与Director进行通信：\n\n- **文档处理Agents**：Word文档编辑、PDF解析与生成\n- **数据处理Agents**：Excel数据分析、数据库操作\n- **演示制作Agents**：PowerPoint幻灯片创建与美化\n- **网络交互Agents**：浏览器自动化、网页信息提取\n- **通信协作Agents**：邮件收发、即时通讯工具交互\n\n每个Agent都专注于特定领域的操作，可独立迭代升级，形成丰富的插件生态。\n\n### Peri",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 7,
+    "batch": "batch_22",
+    "id": "muxuuu-goal-writer",
+    "name": "Goal Writer",
+    "source": "https://github.com/muxuuu/goal-writer",
+    "author": "muxuuu",
+    "stars": 5,
+    "license": "MIT",
+    "primary_category": "mcp",
+    "categories": [
+      "agents",
+      "mcp"
+    ],
+    "tags": [
+      "codex",
+      "codex-skill",
+      "goals",
+      "openai-codex",
+      "prompt-engineering"
+    ],
+    "compatible_agents": [
+      "codex"
+    ],
+    "current_description": "Codex Skill for drafting auditable /goal prompts",
+    "current_what_it_does": "Provides Model Context Protocol (MCP) server integrations or external tool connectors for AI agents. Focused on codex, codex-skill, goals, openai-codex and designed to work with codex.",
+    "current_best_for": [
+      "Primary goal: Codex Skill for drafting auditable /goal prompts",
+      "Works with: codex",
+      "Key topics: codex, codex-skill, goals, openai-codex, prompt-engineering"
+    ],
+    "current_verdict": "PROMISING — 5 GitHub stars (MIT license). Review the repository README and SKILL.md before adding to your workspace.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/muxuuu/goal-writer/HEAD/README.md",
+    "readme_excerpt": "# Goal Writer\n\nGoal Writer is a Codex Skill for turning rough long-running tasks into strong `/goal` prompts.\n\nIt helps Codex ask the right clarifying question, define an evidence-based finish line, and produce a compact Goal that can guide multi-turn work until the target is complete or honestly blocked.\n\n## Why This Exists\n\nCodex Goals work best when the prompt defines a finish line that can be checked against concrete evidence. A vague instruction like \"improve performance\" leaves too much ambiguity around success, verification, and stopping conditions.\n\nGoal Writer converts a rough request into a completion contract:\n\n- outcome: what should be true at the end\n- verification surface: what proves the outcome\n- constraints: what must stay intact\n- boundaries: what Codex may inspect, edit, run, or use\n- iteration policy: how Codex should choose the next attempt\n- blocked stop condition: what Codex should report when progress is blocked\n\nThe skill follows the Goal-writing pattern from OpenAI's Codex Goals guidance: durable objective, evidence-based finish line, bounded continuation, and explicit blocked reporting.\n\n## What It Does\n\nGoal Writer can:\n\n- turn a rough task into a ready-to-use `/goal`\n- refine a weak Goal into a stronger auditable Goal\n- ask one focused clarification question at a time\n- stop after a small number of questions and report the remaining blocker\n- recommend a normal prompt for simple one-turn tasks\n- create Goals for coding, testing, performance, migration, research, experiments, docs, and review follow-through\n\n## Installation\n\nClone this repository into your Codex skills directory:\n\n```bash\nmkdir -p ~/.codex/skills\ngit clone https://github.com/muxuuu/goal-writer.git ~/.codex/skills/goal-writer\n```\n\nRestart Codex so the skill appears in the available skills list.\n\nIf you maintain a shared skills repository, copy the folder into that repository's `skills/` directory:\n\n```bash\ncp -R goal-writer /path/to/Agent_Skills/skills/goal-writer\n```\n\n## Quick Start\n\nAsk Codex to use the skill:\n\n```text\nUse $goal-writer to turn this into a strong /goal:\nI want Codex to keep working on a flaky checkout test until it is fixed.\n```\n\nIf the verification surface is missing, Goal Writer asks one question:\n\n```text\n需要先确认一个关键点：用什么测试命令或连续通过标准判断这个 flaky checkout test 已经修好？\n```\n\nAfter the answer, it produces a Goal:\n\n```text\n/goal Reproduce and fix the flaky checkout test so it passes 20 consecutive runs, verified by `npm test -- checkout`, while preserving checkout API behavior and existing correctness tests. Use the checkout test files, checkout service code, fixtures, and related logs. Between iterations, record the observed failure mode, hypothesis, change, and rerun result. If reproduction stays unavailable or valid paths are exhausted, stop wit",
+    "skill_md_excerpt": "---\nname: \"goal-writer\"\ndescription: \"Use when the user wants to write, refine, audit, or strengthen a Codex `/goal` prompt for long-running work, including debugging, optimization, flaky tests, migrations, refactors, research reproduction, experiment campaigns, and evidence-backed deliverables.\"\n---\n\n# Goal Writer\n\nTurn a rough task into a strong Codex `/goal` prompt. A strong Goal is a thread-scoped completion contract: it defines the target, the evidence that proves progress, the constraints, the working boundary, the iteration rule, and the blocked-stop report.\n\n## Source Principles\n\nThis skill follows the OpenAI Goals practice:\n\n- A Goal fits work with a durable objective, an evidence-based finish line, and a path that may need several turns.\n- Completion must be checked against concrete evidence: tests, benchmarks, logs, files, generated artifacts, command output, or research evidence.\n- The Goal should preserve uncertainty explicitly when exact proof may be unavailable.\n- A vague finish line should trigger clarification before drafting.\n- One-turn edits, simple explanations, short reviews, and single-answer questions should receive a normal prompt recommendation.\n\n## Readiness Gate\n\nBefore writing `/goal`, check whether the request has enough information.\n\nRequired:\n\n- Outcome: what should be true when done.\n- Verification surface: what concrete evidence proves it.\n\nImportant:\n\n- Constraints: behavior, APIs, quality bars, accuracy standards, or files that must stay intact.\n- Boundaries: allowed files, repositories, data, tools, commands, or external sources.\n- Blocked stop condition: when Codex should stop and what it should report.\n\nAsk one concise question when Outcome or Verification surface is absent. Ask one question per turn. Choose the highest-impact absen"
+  },
+  {
+    "index": 8,
+    "batch": "batch_22",
+    "id": "openaccountants-claude-code-plugin",
+    "name": "Claude Code Plugin",
+    "source": "https://github.com/openaccountants/claude-code-plugin",
+    "author": "openaccountants",
+    "stars": 5,
+    "license": "Unknown",
+    "primary_category": "mcp",
+    "categories": [
+      "coding",
+      "agents",
+      "mcp"
+    ],
+    "tags": [
+      "coding",
+      "agent-skills"
+    ],
+    "compatible_agents": [
+      "claude-code"
+    ],
+    "current_description": "OpenAccountants Claude Code plugin — 800+ accountant-verified tax skills via MCP, 190+ jurisdictions, with 6 slash commands and an auto-invoked Agent Skill",
+    "current_what_it_does": "Provides Model Context Protocol (MCP) server integrations or external tool connectors for AI agents. Focused on coding, agent-skills and designed to work with claude-code.",
+    "current_best_for": [
+      "Primary goal: OpenAccountants Claude Code plugin — 800+ accountant-verified tax skills via MCP, 190+ jurisdictions, with 6 slash commands and an auto-invoked Agent Skill",
+      "Works with: claude-code",
+      "Key topics: coding, agent-skills"
+    ],
+    "current_verdict": "PROMISING — 5 GitHub stars (Unknown license). Review the repository README and SKILL.md before adding to your workspace.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/openaccountants/claude-code-plugin/HEAD/README.md",
+    "readme_excerpt": "# OpenAccountants — Claude Code plugin\n\nAdds **800+ accountant-verified tax skills across 190+ jurisdictions** to Claude Code via MCP. Every skill is signed off by a named licensed accountant.\n\n## What you get\n\n| Slash command | What it does |\n|---|---|\n| `/openaccountants:start` | Onboarding — figures out which jurisdiction + workflow applies |\n| `/openaccountants:prepare-vat-return` | Guided VAT / GST / sales-tax return preparation |\n| `/openaccountants:prepare-income-tax` | Annual income tax return for any jurisdiction |\n| `/openaccountants:classify-transactions` | Bank-statement → categorized P&L using local chart of accounts |\n| `/openaccountants:check-deadlines` | Upcoming filing & payment deadlines |\n| `/openaccountants:engage-accountant` | Hand off to a verified human accountant |\n\nPlus an **auto-invoked Agent Skill** at `skills/openaccountants-onboarding/SKILL.md` — Claude will reach for the MCP tools any time the user asks a tax/accounting question, even without an explicit slash command.\n\n## Install\n\n### From the community marketplace (once approved)\n\n```\n/plugin install openaccountants@claude-community\n```\n\n### From this repo directly (works today)\n\n```bash\n/plugin marketplace add openaccountants/claude-code-plugin\n/plugin install openaccountants@openaccountants\n```\n\n### Local dev / test\n\n```bash\nclaude --plugin-dir ./openaccountants-claude-code-plugin\n```\n\n## Try it\n\nAfter install, ask Claude:\n\n> *I'm a YC founder with a Delaware C-corp planning to sell. Walk me through Section 1202 QSBS with the OBBBA 2025 changes.*\n\nClaude will automatically:\n1. Call `start({intent: \"QSBS\", jurisdiction: \"US\"})` (via the auto-invoked Skill)\n2. Call `get_skill({slug: \"us-section-1202-qsbs\"})`\n3. Walk you through the OBBBA-2025 tiered exclusion, the $75M asset cap, the SSTB exclusion list, California non-conformity, and the family-stacking strategy\n4. Surface AUDIT FLASH POINT markers\n5. End with the verified accountant's Calendly link\n\n## What's under the hood\n\nAll commands and the onboarding skill ultimately call the **public OpenAccountants MCP server** at `https://www.openaccountants.com/api/mcp`. The server exposes 5 tools:\n\n| Tool | Purpose |\n|---|---|\n| `start` | Pass intent + jurisdiction → ready-to-execute plan |\n| `list_skills` | List published skills by jurisdiction / category |\n| `get_skill` | Fetch one skill with full markdown + provenance footer |\n| `get_skill_sections` | Same content split into sections (for skills > 25K tokens) |\n| `search_skills` | Keyword search across published content |\n\nAll read-only. No auth, no signup, rate-limited at 60 req/min/IP.\n\n## Jurisdictions\n\nDeep packs for: **Malta · UK · Germany · Italy · France · Spain · Portugal · Ireland · Netherlands · US federal + 24 deep state packs (CA, NY, TX, FL, IL, OH, PA, MA,",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 9,
+    "batch": "batch_22",
+    "id": "scasella-codex-gpt-pro",
+    "name": "Codex Gpt Pro",
+    "source": "https://github.com/scasella/codex-gpt-pro",
+    "author": "scasella",
+    "stars": 5,
+    "license": "MIT",
+    "primary_category": "mcp",
+    "categories": [
+      "automation",
+      "agents",
+      "mcp"
+    ],
+    "tags": [
+      "agent-skills",
+      "browser-use",
+      "chatgpt",
+      "chatgpt-pro",
+      "codex"
+    ],
+    "compatible_agents": [
+      "codex"
+    ],
+    "current_description": "Codex skill that lets Codex prompt ChatGPT Pro through Browser Use or Computer Use.",
+    "current_what_it_does": "Provides Model Context Protocol (MCP) server integrations or external tool connectors for AI agents. Focused on agent-skills, browser-use, chatgpt, chatgpt-pro and designed to work with codex.",
+    "current_best_for": [
+      "Primary goal: Codex skill that lets Codex prompt ChatGPT Pro through Browser Use or Computer Use.",
+      "Works with: codex",
+      "Key topics: agent-skills, browser-use, chatgpt, chatgpt-pro, codex"
+    ],
+    "current_verdict": "PROMISING — 5 GitHub stars (MIT license). Review the repository README and SKILL.md before adding to your workspace.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/scasella/codex-gpt-pro/HEAD/README.md",
+    "readme_excerpt": "# Codex GPT Pro Skill\n\n[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)\n[![Codex skill](https://img.shields.io/badge/Codex-skill-111827)](https://developers.openai.com/codex/skills)\n[![ChatGPT Pro](https://img.shields.io/badge/ChatGPT-Pro-10A37F)](https://chatgpt.com/)\n[![Browser routes](https://img.shields.io/badge/routes-Browser%20Use%20%7C%20Computer%20Use-blue)](#route-tradeoffs)\n\nA small Codex skill for asking ChatGPT Pro from a Codex session.\n\nCodex can run local tools, edit files, inspect repos, and use browser-control plugins. It does not currently give users a direct \"send this to ChatGPT Pro and wait\" command. This skill adds that missing handoff.\n\nWhen you ask Codex to \"ask GPT Pro,\" \"prompt GPT Pro,\" or \"use ChatGPT Pro,\" the skill opens ChatGPT, selects Pro, sends your prompt, waits for the answer, and brings the result back to Codex.\n\n## Problem\n\nWithout this skill, using GPT Pro from Codex is a manual loop:\n\n1. Leave Codex.\n2. Open ChatGPT.\n3. Check that the right account is signed in.\n4. Pick Pro in the model selector.\n5. Paste the prompt.\n6. Wait through the long response.\n7. Copy the answer back into Codex.\n\nThis skill automates that browser loop. It still respects the account boundary: you stay signed in through your browser, and Codex never handles your password, cookies, session tokens, one-time codes, or browser profile files.\n\n## What It Does\n\n- Checks whether Browser Use / Playwright and/or Computer Use are available.\n- Uses Browser Use / Playwright for the in-app browser route.\n- Uses Computer Use for an already-authenticated default browser route.\n- Asks for a first-run default route when both routes are available.\n- Saves that route choice locally in `gpt-pro/preferences.json`.\n- Opens `https://chatgpt.com/`.\n- Starts a new chat unless you ask to continue the current one.\n- Selects `Pro` / `Research-grade intelligence`.\n- Enters your prompt exactly as requested.\n- Waits until the Pro response is complete.\n- Returns the latest assistant answer and the conversation URL.\n\n## What It Will Not Do\n\n- It will not ask for your ChatGPT password, one-time code, recovery code, cookie, token, authorization header, localStorage, sessionStorage, or browser profile.\n- It will not export or persist ChatGPT/OpenAI auth material.\n- It will not bypass login, MFA, CAPTCHA, billing, rate-limit, or account-security prompts.\n- It will not silently use another model if Pro is unavailable.\n- It will not submit a prompt when you explicitly ask for a dry run.\n\n## Requirements\n\n- Codex with Agent Skills support.\n- A ChatGPT account with Pro access.\n- At least one browser-control route available to Codex:\n  - Browser Use / Playwright, for the in-app browser.\n  - Computer Use, for your normal browser.\n- A signed-in ChatGPT sess",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 10,
+    "batch": "batch_22",
+    "id": "seranking-marketing-automation-plugins",
+    "name": "Marketing Automation Plugins",
+    "source": "https://github.com/seranking/marketing-automation-plugins",
+    "author": "seranking",
+    "stars": 5,
+    "license": "Unknown",
+    "primary_category": "business",
+    "categories": [
+      "business",
+      "agents"
+    ],
+    "tags": [
+      "business",
+      "agent-skills"
+    ],
+    "compatible_agents": [
+      "claude-code"
+    ],
+    "current_description": "Claude Marketing Skills and Claude Content Skills by SE Ranking and Planable: agent skills for SEO, AI search, content, and social.",
+    "current_what_it_does": "Provides SEO, marketing, product management, analytics, or business workflow templates. Focused on business, agent-skills and designed to work with claude-code.",
+    "current_best_for": [
+      "Primary goal: Claude Marketing Skills and Claude Content Skills by SE Ranking and Planable: agent skills for SEO, AI search, content, and social.",
+      "Works with: claude-code",
+      "Key topics: business, agent-skills"
+    ],
+    "current_verdict": "PROMISING — 5 GitHub stars (Unknown license). Review the repository README and SKILL.md before adding to your workspace.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/seranking/marketing-automation-plugins/HEAD/README.md",
+    "readme_excerpt": "# Сlaude Marketing Skills & Content Skills: SE Ranking x Planable\n\nOfficial plugin marketplace from [SE Ranking](https://seranking.com) and [Planable](https://planable.io) for marketing automation agents.\n\n- [Claude Marketing Skills](https://seranking.com/claude-marketing-skills.html): 23 skills for SEO, AI Search, paid ads, and social.\n- [Claude Content Skills](https://seranking.com/claude-content-skills.html): 10 skills for briefs, editorial plans, refreshes and social packs.\n\n| Plugin | Skills | Best for |\n| --- | --- | --- |\n| [`content-refresh`](plugins/content-refresh/) | 2 | Standalone refresh flow: diagnose why pages decayed → approve in chat → fact-checked update drafts |\n| [`content-skills`](plugins/content-skills/) | 10 | Content lifecycle pipelines: briefs, editorial plans, refresh, social packs, page recovery |\n| [`ecosystem-skills`](plugins/ecosystem-skills/) | 3 | The joint SE Ranking + Planable use cases: see → act → see again across search, AI answers, and social |\n| [`marketing-skills`](plugins/marketing-skills/) | 23 | Cross-channel marketing: diagnose → act → measure across SEO, AI search, and social |\n\nAll four plugins run on the SE Ranking MCP. `content-skills`, `ecosystem-skills`, and `marketing-skills` pair it with Planable; `content-refresh` pairs it with Firecrawl instead and never touches a social channel. They are designed to install side by side with [`seranking/seo-skills`](https://github.com/seranking/seo-skills) and [`Planable/smm-skills`](https://github.com/Planable/smm-skills).\n\n**Which one?** `ecosystem-skills` is the small, focused bundle — the three use cases the SE Ranking and Planable teams promote together: map your whole footprint, turn search demand into a social campaign, and close the gaps where AI answers ignore your brand. `marketing-skills` is the full cross-channel pipeline (gap matrices, local, PPC counterplay, agency workflows, reporting). They overlap by design and can be installed together: `ecosystem-demand-campaign` and `ecosystem-ai-visibility` are the ecosystem-branded equivalents of `marketing-seo-campaign` and `marketing-ai-campaign`, and the skill names differ so nothing collides. `content-refresh` is the standalone audit → approve → draft flow for existing pages: it diagnoses *why* each page decayed and writes surgical, fact-checked markdown drafts — no Planable, no databases, everything in chat and plain files. (For a rubric-scored batch audit with Planable re-distribution instead, that's `content-refresh-pipeline` inside `content-skills`.)\n\n## Install — Claude Code\n\n```bash\n/plugin marketplace add seranking/marketing-automation-plugins\n/plugin install marketing-skills@marketing-automation-plugins\n```\n\nThe three joint ecosystem use cases:\n\n```bash\n/plugin install ecosystem-skills@marketing-",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 11,
+    "batch": "batch_22",
+    "id": "softaworks-agent-trail",
+    "name": "Agent Trail",
+    "source": "https://github.com/softaworks/agent-trail",
+    "author": "softaworks",
+    "stars": 5,
+    "license": "MIT",
+    "primary_category": "mcp",
+    "categories": [
+      "coding",
+      "agents",
+      "mcp"
+    ],
+    "tags": [
+      "coding",
+      "agent-skills"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex"
+    ],
+    "current_description": "Local web viewer for Claude Code and Codex CLI session history across multiple profiles.",
+    "current_what_it_does": "Provides Model Context Protocol (MCP) server integrations or external tool connectors for AI agents. Focused on coding, agent-skills and designed to work with claude-code, codex.",
+    "current_best_for": [
+      "Primary goal: Local web viewer for Claude Code and Codex CLI session history across multiple profiles.",
+      "Works with: claude-code, codex",
+      "Key topics: coding, agent-skills"
+    ],
+    "current_verdict": "PROMISING — 5 GitHub stars (MIT license). Review the repository README and SKILL.md before adding to your workspace.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/softaworks/agent-trail/HEAD/README.md",
+    "readme_excerpt": "# AgentTrail\n\nLocal (self-hosted) web viewer to browse **Claude Code** and **Codex CLI** conversation history across **multiple profiles**.\n\n[![CI](https://github.com/softaworks/agent-trail/actions/workflows/checks.yml/badge.svg)](https://github.com/softaworks/agent-trail/actions/workflows/checks.yml)\n[![Coverage Status](https://coveralls.io/repos/github/softaworks/agent-trail/badge.svg?branch=main)](https://coveralls.io/github/softaworks/agent-trail?branch=main)\n[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)\n\nAgentTrail scans configured folders (for example `~/.claude/projects` plus backups), lists sessions by project/profile, supports **quick/deep search**, **pinning**, **custom tags**, and live updates (SSE + file watch).\n\nFor the full specification (features, endpoints, UI), see `SPEC.md`.\n\n## Why\n\nMany viewers assume a single session location (usually `~/.claude`). AgentTrail adds:\n\n- **Multi-profile** support via persistent config (`~/.config/agenttrail/config.json`)\n- **Profile-isolated chaining** (sessions only chain within the same profile)\n- **Pins and custom tags** that persist across restarts\n- **Quick search** (client-side) and **deep search** (server-side, scans file content)\n- **Live updates** while `.jsonl` session files change\n- Support for **multiple session sources** (Claude + Codex) with per-profile configuration\n\n## Requirements\n\n- **Bun** `>= 1.0.0`\n\n## Install (local dev)\n\n```bash\nbun install\n```\n\n## Usage\n\n### Quickstart (no install)\n\n```bash\n# Bun\nbunx agenttrail\n\n# npm (still requires Bun installed on your machine)\nnpx -y agenttrail\n```\n\n### Run from source\n\nStart the server:\n\n```bash\nbun run start\n```\n\nOpen:\n\n- `http://localhost:9847`\n\n### CLI\n\nThe entrypoint is a CLI (`src/index.ts`) that starts the Elysia server:\n\n```bash\n# help\nbun run start -- --help\n\n# custom port\nbun run start -- --port 8080\n\n# initialize config (if it doesn't exist yet)\nbun run start -- --init\n```\n\nBuild the executable:\n\n```bash\nbun run build\n./dist/cli.js --help\n```\n\n> If you publish/install this package, you can also run it as `agenttrail` or via `bunx agenttrail`.\n\n## Configuration\n\n### Location\n\n`~/.config/agenttrail/config.json`\n\nYou can override the config location by setting `AGENTTRAIL_CONFIG` to a custom path (useful for testing or isolated instances).\n\nOn first run, if the config file does not exist, AgentTrail creates it and adds a default profile:\n`~/.claude/projects`.\n\n### Profile types (Claude vs Codex)\n\nEach configured profile can declare a `type`:\n\n- `claude` (default): expects Claude Code session layout (example: `~/.claude/projects`)\n- `codex`: expects Codex CLI sessions (default path: `~/.codex/sessions`)\n\nYou can set this in the UI (**Settings**) when adding/editing a profile, or directly in the JSON",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 12,
+    "batch": "batch_22",
+    "id": "swotatmk-fuck-u-code-mcp",
+    "name": "Fuck U Code Mcp",
+    "source": "https://github.com/SwotAtmk/fuck-u-code-mcp",
+    "author": "SwotAtmk",
+    "stars": 5,
+    "license": "Unknown",
+    "primary_category": "mcp",
+    "categories": [
+      "coding",
+      "agents",
+      "mcp"
+    ],
+    "tags": [
+      "coding",
+      "agent-skills"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "gemini-cli"
+    ],
+    "current_description": "A Shishan code quality analysis service based on the MCP protocol, designed to enable your AI to write high-quality code.",
+    "current_what_it_does": "Provides Model Context Protocol (MCP) server integrations or external tool connectors for AI agents. Focused on coding, agent-skills and designed to work with claude-code, codex, cursor, gemini-cli.",
+    "current_best_for": [
+      "Primary goal: A Shishan code quality analysis service based on the MCP protocol, designed to enable your AI to write high-quality code.",
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: coding, agent-skills"
+    ],
+    "current_verdict": "PROMISING — 5 GitHub stars (Unknown license). Review the repository README and SKILL.md before adding to your workspace.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/SwotAtmk/fuck-u-code-mcp/HEAD/README.md",
+    "readme_excerpt": "# 屎山代码质量分析工具 (Fuck-U-Code-MCP)\n\n一个基于MCP协议的屎山代码质量分析服务，旨在让你的AI写出高质量的代码。\n\n## 功能特性\n\n- **多语言支持**: Go、JS/TS、Python、Java、C/C++\n- **屎山指数**: 0~100 分，越高越烂\n- **七维度检测**: 复杂度 / 函数长度 / 注释率 / 错误处理 / 命名 / 重复度 / 结构\n- **彩色终端报告**: 批评也能笑着听\n- **Markdown 输出**: 方便 AI 分析与文档集成\n- **灵活配置**: 摘要 / 详细模式，多语言报告\n\n## 安装依赖\n\n### 使用pip安装\n\n```bash\npip install -r requirements.txt\n```\n\n### 使用uv安装（推荐）\n\n```bash\n# 安装uv（如果尚未安装）\npip install uv\n\n# 使用uv安装依赖\nuv pip install -r requirements.txt\n```\n\n## 启动服务\n\n```bash\npython fuck-u-code-mcp.py\n```\n\n## 在Cursor中配置MCP\n\n在Cursor中使用此工具，需要在设置中配置MCP服务器：\n\n```json\n{\n  \"mcpServers\": {\n    \"fuck-u-code-mcp\": {\n      \"command\": \"python\",\n      \"args\": [\n        \"fuck-u-code-mcp.py\"\n      ]\n    }\n  }\n}\n```\n\n或者使用uv运行：\n\n```json\n{\n  \"mcpServers\": {\n    \"fuck-u-code-mcp\": {\n      \"command\": \"uv\",\n      \"args\": [\n        \"run\",\n        \"python\",\n        \"/项目路径/fuck-u-code-mcp.py\"\n      ]\n    }\n  }\n}\n```\n\n## 使用方法\n\n通过MCP客户端调用 `fuck_u_code_mcp` 工具，必须传入要分析的文件或目录路径，以及以下选项：\n\n### 参数说明\n\n- `path` (必需): 要分析的文件或目录路径\n- `options` (可选): 分析选项\n\n### 常规选项\n\n| 选项 | 简写 | 描述 |\n|------|------|------|\n| --verbose | -v | 显示详细报告 |\n| --top N | -t | 最烂的前 N 个文件 |\n| --issues N | -i | 每文件显示 N 个问题 |\n| --summary | -s | 只看总结，不看过程 |\n| --markdown | -m | 输出 Markdown 格式报告 |\n| --lang | -l | 报告语言 (zh-CN/en-US) |\n| --exclude | -e | 排除指定目录或文件 |\n| --skipindex | -x | 跳过 index.js/ts 文件 |\n\n### 使用示例\n\n```python\n# 通过MCP客户端调用（必须提供path参数）\nresult = client.call_tool(\"fuck_u_code_mcp\", {\n    \"path\": \".\",  # 分析当前目录\n    \"options\": {\n        \"verbose\": True\n    }\n})\n\nresult = client.call_tool(\"fuck_u_code_mcp\", {\n    \"path\": \"/path/to/your/project\",  # 分析指定目录\n    \"options\": {\n        \"top\": 3\n    }\n})\n\nresult = client.call_tool(\"fuck_u_code_mcp\", {\n    \"path\": \"/path/to/your/file.py\",  # 分析指定文件\n    \"options\": {\n        \"lang\": \"en-US\"\n    }\n})\n\nresult = client.call_tool(\"fuck_u_code_mcp\", {\n    \"path\": \".\",  # 分析当前目录\n    \"options\": {\n        \"summary\": True\n    }\n})\n\nresult = client.call_tool(\"fuck_u_code_mcp\", {\n    \"path\": \"/path/to/your/project\",  # 分析指定目录\n    \"options\": {\n        \"exclude\": \"**/test/**\"\n    }\n})\n\nresult = client.call_tool(\"fuck_u_code_mcp\", {\n    \"path\": \".\",  # 分析当前目录\n    \"options\": {\n        \"markdown\": True\n    }\n})\n```\n\n## 高级用法-Markdown 输出\n\n适合 AI 分析、文档集成、CI/CD、团队协作\n\n```python\n# 生成Markdown报告（必须提供path参数）\nresult = client.call_tool(\"fuck_u_code_mcp\", {\n    \"path\": \"/path/to/your/project\",  # 分析指定目录\n    \"options\": {\n        \"markdown\": True\n    }\n})\n# 将结果保存到文件\nwith open(\"report.md\", \"w\") as f:\n    f.write(result)\n```\n\nMarkdown 报告包含：\n- 总体评分\n- 指标表格\n- 问题文件\n- 改进建议\n\n## 脚本说明\n\n项目包含两个预编译的二进制脚本：\n- `fuck-u-code-for-mac`: macOS版本\n- `fuck-u-code-for-win`: Windows版本\n\n服务会根据运行环境自动选择合适的脚本执行。\n\n## 项目参考\n\n本项目基于 [fuck-u-code](https://github.com/Done-0/fuck-u-code.git) 项目开发，感谢原作者的贡献。\n\nfuck-u-code是一款专门揭露屎山代码的质量分析工具，用犀利又搞笑的方式告诉你：",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 13,
+    "batch": "batch_22",
+    "id": "wp-a-paper-refine",
+    "name": "Paper Refine",
+    "source": "https://github.com/wp-a/paper-refine",
+    "author": "wp-a",
+    "stars": 5,
+    "license": "MIT",
+    "primary_category": "research",
+    "categories": [
+      "research",
+      "agents"
+    ],
+    "tags": [
+      "academic-writing",
+      "chinese",
+      "claude-code",
+      "codex-skill",
+      "manuscript-editing"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex"
+    ],
+    "current_description": "Chinese-first academic paper polishing and logical reconstruction skills, retaining scientific facts and supporting Codex and Claude Code.",
+    "current_what_it_does": "Provides structured web research, academic/data analysis, or synthesis capabilities. Focused on academic-writing, chinese, claude-code, codex-skill and designed to work with claude-code, codex.",
+    "current_best_for": [
+      "Primary goal: Chinese-first academic paper polishing and logical reconstruction skills, retaining scientific facts and supporting Codex and Claude Code.",
+      "Works with: claude-code, codex",
+      "Key topics: academic-writing, chinese, claude-code, codex-skill, manuscript-editing"
+    ],
+    "current_verdict": "PROMISING — 5 GitHub stars (MIT license). Review the repository README and SKILL.md before adding to your workspace.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/wp-a/paper-refine/HEAD/README.md",
+    "readme_excerpt": "<div align=\"center\">\n\n# PaperRefine\n\n**修改已有论文：逻辑更清楚，主张更稳，英文更自然。**\n\n不会改动你的科学事实；每一处关键修改都说明为什么。\n\n[![Codex](https://img.shields.io/badge/Codex-Skill-111111)](docs/installation.md#codex-插件安装)\n[![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-D97757)](docs/installation.md#claude-code-插件安装)\n[![CI](https://img.shields.io/github/actions/workflow/status/wp-a/paper-refine/ci.yml?branch=main&label=tests)](https://github.com/wp-a/paper-refine/actions)\n[![Version](https://img.shields.io/badge/version-0.1.0-0A7EA4)](CHANGELOG.md)\n[![License: MIT](https://img.shields.io/badge/license-MIT-2F855A)](LICENSE)\n\n[中文](README.md) | [English](README.en.md)\n\n</div>\n\n## 先看效果\n\n| Before | After |\n| --- | --- |\n| `This excellent model could revolutionize battery management.` | `These results support further evaluation of the model for battery-management applications.` |\n| 回顾性观察研究“证明 X 直接导致 Y，并适用于所有人群” | `X was significantly associated with Y.` 因果与普适性结论被限制到研究设计实际支持的范围。 |\n\nPaperRefine 不只是替换同义词。它先保护数字、引用、术语、比较方向和限定条件，再检查段落逻辑、论点—证据关系与主张边界，最后才改写英文。完整案例见[效果示例](examples/README.md)。\n\n## 为什么有用\n\n- **先改逻辑，再改句子**：处理段落职责、论证顺序、重复和缺失桥接，不在坏逻辑上做表面润色。\n- **高风险优先**：先查标题、摘要结尾、贡献点及因果、机制、泛化、创新性和性能主张，再处理普通语法与措辞。\n- **主张不越过证据**：区分观察、关联、预测、因果、机制、创新性和泛化，不把相关性写成因果性。\n- **中文科研写作友好**：把中文草稿重组为自然英文，而不是逐句直译；默认用中文解释主要修改。\n- **修改可以核对**：支持 Before/After change ledger，并把需要作者判断的项目标记为 `author-check`。\n- **格式保真**：保护 LaTeX 命令、公式、引用键、标签、数值和转义字符。\n\n## 安装\n\n### Codex\n\n```bash\ncodex plugin marketplace add wp-a/paper-refine\ncodex plugin add paper-refine@paper-refine\n```\n\n### Claude Code\n\n```bash\nclaude plugin marketplace add wp-a/paper-refine\nclaude plugin install paper-refine@paper-refine\n```\n\n全局 Skill、项目内 Skill、升级、卸载及从 `nature-polishing` 迁移的方法见[完整安装说明](docs/installation.md)。\n\n## 直接这样用\n\n### Codex\n\n```text\n使用 $paper-refine 润色这段英文论文，保留所有数字、引用和限定条件，并用中文说明关键修改。\n```\n\n### Claude Code 插件\n\n```text\n/paper-refine:paper-refine 把这段中文 Results 改写成严谨、自然的学术英文，不要新增实验或机制。\n```\n\n两端都可以继续使用这样的任务描述：\n\n```text\n检查这段 Discussion 的因果、泛化和创新性主张；给我 Before/After 修改对照。\n```\n\nCodex 使用 `$paper-refine`；通过 Claude Code 插件安装时使用\n`/paper-refine:paper-refine`。两者不是同一种调用语法。自然语言自动选择\n取决于当前模型和运行模式，不作为可靠的安装验证方式。\n\n## 两种工作模式\n\n| 模式 | 适用情况 | 行为 |\n| --- | --- | --- |\n| Quick | 一句话到约三个段落，目标明确 | 直接保护事实、校准主张、润色并复核，不增加无谓提问 |\n| Deep | 长段落、完整章节、逻辑重构或详细修改审计 | `Protect → Diagnose → Calibrate → Rewrite → Naturalize → Verify` |\n\n默认结果包括：\n\n1. `Refined text`：可以直接使用的修改稿。\n2. `Why it is better`：3–5 条中文修改理由。\n3. `Author checks`：仅在科学事实、术语、引用或证据需要作者确认时出现。\n\n## 适用范围\n\nPaperRefine 处理**已经存在的学术文本**：\n\n- 英文论文润色与段落重构\n- 中文科研草稿转学术英文\n- 摘要、引言、方法、结果、讨论、结论、标题和图注\n- 过度主张、因果边界、术语一致性和 LaTeX 保真\n\n它不负责：\n\n- 从零生成整篇论文\n- 搜索文献、补引用或从记忆生成 BibTeX\n- 模拟审稿、回复审稿人或撰写投稿信\n- 数据分析、科研绘图或论文转 PPT\n- 承诺期刊接收、判定作者身份或降低 AI 检测分数\n\n这些边界让自动触发更准确，也避免一个 Skill 接管所有科研任务。\n\n## 示例\n\n- [摘要 Before/After](examples/abstract-before-after.md)\n- [中文转学术英",
+    "skill_md_excerpt": "---\nname: paper-refine\ndescription: >-\n  Use when a user wants to polish, revise, restructure, or translate existing academic manuscript text into clearer publication-ready English, including abstracts, introductions, results, discussions, methods, conclusions, titles, figure legends, Chinese research drafts, claim calibration, overclaim correction, and tracked before/after explanations; also when they ask for 润色论文, 英文润色, 学术润色, 论文改写, 中文转学术英文, or 过度主张检查. Not for writing a full paper from-scratch, literature search, citation discovery, peer-review reports, reviewer responses, paper-to-PPT, or general non-academic translation.\n---\n\n# PaperRefine\n\nRevise existing academic text without changing the science behind it. Improve\nthe argument before polishing its surface, and make every substantive change\nauditable.\n\n## Non-negotiable integrity rules\n\n- Preserve the author's findings, direction of comparison, numerical values,\n  uncertainty, scope, terminology, citations, and stated limitations.\n- Do not fabricate data, references, methods, mechanisms, statistical results,\n  novelty, limitations, or supporting evidence.\n- Do not add plausible confounders, bias types, study structure, future study\n  designs, or recommendations unless the supplied text states them. A safer\n  claim must be the smallest evidence-matched rewrite, not a new methods lesson.\n- This evidence boundary applies to all output sections, including revision\n  reasons and `Author checks`. Ask whether supporting evidence already exists;\n  do not prescribe specific new experiments or infer cohort structure.\n- A source saying `one study` does not imply `one cohort`, one dataset, or one\n  population. Describe missing support as “the supplied text does not provide\n  it”; do not convert absence in the input into a fact"
+  },
+  {
+    "index": 14,
+    "batch": "batch_22",
+    "id": "yuezhiai-jonex-wiki",
+    "name": "Jonex Wiki",
+    "source": "https://github.com/yuezhiai/jonex-wiki",
+    "author": "yuezhiai",
+    "stars": 5,
+    "license": "Apache-2.0",
+    "primary_category": "mcp",
+    "categories": [
+      "agents",
+      "mcp"
+    ],
+    "tags": [
+      "agent",
+      "agent-skills",
+      "knowledge-base",
+      "llm-wiki",
+      "okf"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "gemini-cli"
+    ],
+    "current_description": "Jonex Wiki turns scattered, unstructured, multimodal data into well-structured wiki pages. And you can ask questions based on it, tracing every conclusion back to its sources so each citation can be verified.",
+    "current_what_it_does": "Provides Model Context Protocol (MCP) server integrations or external tool connectors for AI agents. Focused on agent, agent-skills, knowledge-base, llm-wiki and designed to work with claude-code, codex, cursor, gemini-cli.",
+    "current_best_for": [
+      "Primary goal: Jonex Wiki turns scattered, unstructured, multimodal data into well-structured wiki pages. And you can ask questions based on it, tracing every conclusion back to its sources so each citation can be verified.",
+      "Works with: claude-code, codex, cursor, gemini-cli",
+      "Key topics: agent, agent-skills, knowledge-base, llm-wiki, okf"
+    ],
+    "current_verdict": "PROMISING — 5 GitHub stars (Apache-2.0 license). Review the repository README and SKILL.md before adding to your workspace.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/yuezhiai/jonex-wiki/HEAD/README.md",
+    "readme_excerpt": "<p align=\"center\">\n  <strong>Jonex Wiki</strong><br />\n  LLM-Wiki compilation and question answering for enterprise knowledge bases\n</p>\n\n<hr />\n<br />\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white\" alt=\"Python 3.12\" />\n  <img src=\"https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white\" alt=\"FastAPI\" />\n  <img src=\"https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white\" alt=\"PostgreSQL\" />\n  <img src=\"https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white\" alt=\"Docker Compose\" />\n  <img src=\"https://img.shields.io/badge/License-Apache_2.0-0051D8\" alt=\"Apache License 2.0\" />\n</p>\n\n<p align=\"center\">\n  English | <a href=\"README.zh.md\">中文</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"#overview\">Overview</a> |\n  <a href=\"#quick-start\">Quick Start</a> |\n  <a href=\"#cli-reference\">CLI Reference</a> |\n  <a href=\"#docker\">Docker</a> |\n  <a href=\"#configuration\">Configuration</a> |\n  <a href=\"#http-api\">HTTP API</a> |\n  <a href=\"#license\">License</a>\n</p>\n\n<p align=\"center\">\n  <strong>\n  If you find value in Jonex, please ⭐ Star the project to support us.\n  </strong>\n</p>\n\n---\n\n## Overview\n\nJonex Wiki is a standalone **LLM-Wiki** service. It parses documents into structured sources, compiles them into incrementally updatable Wiki bundles, and answers questions through retrieval and multi-hop traversal with traceable citations.\n\nIt does not depend on a specific frontend or platform. It can run as a standalone HTTP service or be embedded in another application as a Python package. Day-to-day usage goes through the `jonex-wiki` CLI: uploading, compiling, querying, and inspecting tasks and pages all work without writing HTTP requests by hand.\n\n<p align=\"center\">\n  <img src=\"./docs/assets/architecture.png\" alt=\"Jonex Wiki architecture pipeline\" width=\"100%\" />\n</p>\n\n### Features\n\n- **Multimodal input**: `.txt`, `.md`, `.json`, `.csv`, `.xlsx` and similar formats use deterministic normalization; PDF, DOCX, PPTX, images, and HTML go through MinerU.\n- **Layered compilation**: source understanding is separated from page organization, with incremental compilation, single-document recompilation, immutable bundles, and version rollback.\n- **Traceable citations**: answer citations bind to specific documents, chunks, page numbers/locations, and source excerpts.\n- **Retrieval**: built-in BM25 lexical retrieval, evidence handles, and multi-hop traversal; no vector database required.\n- **Asynchronous tasks**: upload, parse, compile, and query are all tasks, supporting polling, cancellation, and interruption recovery.\n\n## Quick Start\n\n### Requirements\n\n| Dependency | Requirement |\n| --- | --- |\n| Python | 3.12+ |\n| [uv](https://docs.astral.sh/uv/) | Latest ",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 15,
+    "batch": "batch_22",
+    "id": "agent-reach",
+    "name": "Agent-Reach",
+    "source": "https://github.com/Panniantong/agent-reach",
+    "author": "Panniantong",
+    "stars": 115047,
+    "license": "MIT",
+    "primary_category": "research",
+    "categories": [
+      "research",
+      "automation",
+      "agents"
+    ],
+    "tags": [
+      "web-research",
+      "social-search",
+      "github-discovery",
+      "youtube-search",
+      "mcp",
+      "cli"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor"
+    ],
+    "current_description": "A unified CLI and MCP capability layer that gives AI agents zero-API-fee access to read and search GitHub, YouTube, Reddit, Twitter/X, Bilibili, and other platforms through bundled scrapers and public endpoints.",
+    "current_what_it_does": "Standardizes multi-platform web and social search behind a single agent-reach JSON CLI and MCP server, including a agent-reach doctor diagnostic command to verify and repair underlying toolchains.",
+    "current_best_for": [
+      "Discovering emerging AI skills across GitHub, Reddit, and YouTube",
+      "Researching developer discussions without paying for multiple platform APIs",
+      "Giving coding agents unified search across social and video platforms"
+    ],
+    "current_verdict": "PROMISING — high discovery value for finding new skills across GitHub and social discussions without paid API keys, though multi-platform scrapers require careful maintenance and trust review.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/Panniantong/agent-reach/HEAD/README.md",
+    "readme_excerpt": "\n<h1 align=\"center\">👁️ Agent Reach</h1>\n\n<p align=\"center\">\n  <strong>让 AI Agent 够得着它自己上不去的互联网</strong>\n</p>\n\n<p align=\"center\">\n  让你的 Agent 直接搜索和阅读 X、Reddit、YouTube、小红书……\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/24387\"><img src=\"https://trendshift.io/api/badge/repositories/24387\" alt=\"Trendshift GitHub Trending #1 Repository of the Day\"></a>\n  <a href=\"https://star-history.com/#Panniantong/Agent-Reach&Date\"><img src=\"https://api.star-history.com/badge?repo=Panniantong/Agent-Reach\" alt=\"Star History Rank\" width=\"196\" height=\"55\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge\" alt=\"MIT License\"></a>\n  <a href=\"https://www.python.org/\"><img src=\"https://img.shields.io/badge/Python-3.10+-green.svg?style=for-the-badge&logo=python&logoColor=white\" alt=\"Python 3.10+\"></a>\n  <a href=\"https://github.com/Panniantong/agent-reach/stargazers\"><img src=\"https://img.shields.io/github/stars/Panniantong/agent-reach?style=for-the-badge\" alt=\"GitHub Stars\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"#快速上手\">快速开始</a> · <a href=\"docs/README_en.md\">English</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://discord.gg/FN6hpGrYKg\"><img src=\"https://img.shields.io/badge/Discord-加入社区-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white\" alt=\"加入 Agent Reach Discord 社区\"></a>\n</p>\n\n<p align=\"center\">\n  💬 有问题、想要新平台、或者想看看别人怎么用？来 <a href=\"https://discord.gg/FN6hpGrYKg\">Discord</a> 聊聊。\n</p>\n\n---\n\n## ❤️赞助商\n\n> [想出现在这里？](mailto:pnt01@foxmail.com)\n\n<details>\n<summary>点击展开</summary>\n\n<table>\n<tr>\n<td width=\"180\" align=\"center\"><a href=\"https://get.brightdata.com/bdenai\"><img src=\"docs/assets/sponsors/brightdata.png\" alt=\"Bright Data 亮数据\" width=\"150\"></a></td>\n<td><a href=\"https://get.brightdata.com/bdenai\">Bright Data 亮数据</a> | 全球领先的数据采集基础设施。Scraper Studio 智能爬取器让你用自然语言一键生成爬虫，无需写代码；Unlocker 网站解锁器自动绕过反爬虫机制，轻松采集 Amazon、Google、LinkedIn、TikTok 等复杂网站数据。内置 350+ 现成 API 集成，覆盖电商、社交、搜索、地图等全品类数据源，直接调用开箱即用。1.5 亿+ 全球真实住宅 IP 保障采集稳定性。每月免费 5,000 次请求，<a href=\"https://get.brightdata.com/bdenai\">立即免费注册</a>。</td>\n</tr>\n<tr>\n<td width=\"180\" align=\"center\"><a href=\"https://www.rapidproxy.io/?ref=pann\"><img src=\"docs/assets/sponsors/rapidproxy.png\" alt=\"Rapidproxy\" width=\"150\"></a></td>\n<td><a href=\"https://www.rapidproxy.io/?ref=pann\">RapidProxy</a> 是专为开发者打造的数据采集代理解决方案，提供稳定可靠的住宅代理服务。拥有 9000 万+ 全球住宅 IP，覆盖 200+ 国家和地区，支持智能轮换与精准地理定位，可用于网页抓取、AI 数据采集与训练、SEO 监控、电商数据分析等场景，帮助提升数据采集效率与稳定性。支持 Playwright、Selenium、Puppeteer 等主流自动化框架，流量永久有效，价格低至 $0.55/GB，<a href=\"https://www.rapidproxy.io/?ref=pann\">支持免费测试</a>。</td>\n</tr>\n<tr>\n<td width=\"180\" align=\"center\"><a href=\"https://www.browseract.ai/Agent\"><img src=\"docs/assets/sponsors/browseract.png\" alt=\"BrowserAct\" width=\"150\"></a></td>\n<td><a href=\"https://ww",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 16,
+    "batch": "batch_22",
+    "id": "scrapling",
+    "name": "Scrapling MCP & One-Shot Tools",
+    "source": "https://scrapling.readthedocs.io/en/latest/ai/mcp-server.html#one-shot-tools",
+    "author": "D4Vinci",
+    "stars": 105988,
+    "license": "BSD-3-Clause",
+    "primary_category": "mcp",
+    "categories": [
+      "automation",
+      "research",
+      "agents",
+      "mcp"
+    ],
+    "tags": [
+      "web-scraping",
+      "mcp",
+      "headless-browser",
+      "documentation-extraction",
+      "stealth-http"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "gemini-cli"
+    ],
+    "current_description": "An adaptive web scraping library with a built-in Model Context Protocol (MCP) server offering stateless one-shot tools (makerequest and browserfetch_once) for extracting clean, LLM-ready content from static and JS-rendered pages.",
+    "current_what_it_does": "Exposes makerequest for fast HTTP fetching with browser TLS fingerprint impersonation and browserfetch_once for on-demand headless browser rendering, while automatically stripping hidden HTML elements and blocking trackers to reduce prompt-injection risk.",
+    "current_best_for": [
+      "Reading JS-heavy documentation pages and SPAs",
+      "Extracting clean Markdown/text from candidate skill repositories and docs",
+      "One-off web lookups without maintaining persistent browser sessions",
+      "Reducing prompt-injection surface when feeding web pages to agents"
+    ],
+    "current_verdict": "GOOD — very practical MCP toolset for autonomous skill investigation when standard curl or static fetchers hit JS-rendered pages.",
+    "upstream_status": "ok_web",
+    "evidence_url": "https://scrapling.readthedocs.io/en/latest/ai/mcp-server.html#one-shot-tools",
+    "readme_excerpt": "Scrapling MCP Server: Setup and Scraping Workflows - Scrapling :root{--md-text-font:\"Inter\";--md-code-font:\"JetBrains Mono\"} __md_scope=new URL(\"..\",location),__md_scope.pathname.endsWith(\"/\")||(__md_scope=new URL(__md_scope.pathname+\"/\",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e JSON.parse(t.getItem(_.pathname+\".\"+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+\".\"+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute(\"data-platform\",navigator.platform) function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e(\"js\",new Date),e(\"config\",\"G-CS3DKLY73Z\"),document.addEventListener(\"DOMContentLoaded\",(function(){document.forms.search&&document.forms.search.query.addEventListener(\"blur\",(function(){this.value&&e(\"event\",\"search\",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll(\"[type=submit]\"))a.addEventListener(\"click\",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute(\"data-md-value\");e(\"event\",\"feedback\",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(\".md-feedback__note [data-md-value='\"+d+\"']\");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e(\"config\",\"G-CS3DKLY73Z\",{page_path:t.pathname})}))}));var t=document.createElement(\"script\");t.async=!0,t.src=\"https://www.googletagmanager.com/gtag/js?id=G-CS3DKLY73Z\",document.getElementById(\"__analytics\").insertAdjacentElement(\"afterEnd\",t)} if(\"undefined\"!=typeof __md_analytics){var consent=__md_get(\"__consent\");consent&&consent.analytics&&__md_analytics()} Skip to content Scrapling Scrapling MCP Server: Setup and Scraping Workflows var palette=__md_get(\"__palette\");if(p",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 17,
+    "batch": "batch_22",
+    "id": "open-montage",
+    "name": "OpenMontage",
+    "source": "https://github.com/OpenMontageInc/OpenMontage",
+    "author": "OpenMontageInc",
+    "stars": 83637,
+    "license": "AGPL-3.0",
+    "primary_category": "image-video",
+    "categories": [
+      "image-video",
+      "youtube",
+      "agents"
+    ],
+    "tags": [
+      "video-production",
+      "video-editing",
+      "scriptwriting",
+      "agentic-studio",
+      "pipelines"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor"
+    ],
+    "current_description": "An open-source agentic video production system featuring 100+ tools and hundreds of skill/knowledge files that turn coding assistants into an end-to-end video studio.",
+    "current_what_it_does": "Orchestrates multi-stage video pipelines—from scriptwriting and asset generation to editing and final synthesis—directly through natural language prompts in your IDE.",
+    "current_best_for": [
+      "End-to-end automated video creation inside Claude Code or Cursor",
+      "Multi-step YouTube and social video production pipelines",
+      "Exploring large-scale agent skill & tool orchestration patterns"
+    ],
+    "current_verdict": "GOOD — comprehensive agentic video production suite with strong community adoption, though AGPL-3.0 licensing and multi-tool setup require attention.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/OpenMontageInc/OpenMontage/HEAD/README.md",
+    "readme_excerpt": "**English** | [Português (Brasil)](README_pt-BR.md) | [Español](README_es.md) | [简体中文](README_zh-CN.md)\n\n<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/monty-dark.svg\">\n    <img src=\"assets/monty-light.svg\" alt=\"Monty the Clapper — the official mascot of OpenMontage\" width=\"200\">\n  </picture>\n</p>\n\n<p align=\"center\"><sub><em>Monty the Clapper — the official mascot of OpenMontage</em></sub></p>\n\n<h1 align=\"center\">OpenMontage</h1>\n\n<p align=\"center\"><strong>The first open-source, agentic video production system.</strong></p>\n\n<p align=\"center\">\n  <a href=\"https://openmontage.video\"><img src=\"https://img.shields.io/badge/Website-openmontage.video-d14a28?style=for-the-badge\" alt=\"openmontage.video\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"#start-from-a-video-you-already-love\">Paste A Video</a> &nbsp;·&nbsp;\n  <a href=\"#quick-start\">Quick Start</a> &nbsp;·&nbsp;\n  <a href=\"#try-these-prompts\">Try These Prompts</a> &nbsp;·&nbsp;\n  <a href=\"#pipelines\">Pipelines</a> &nbsp;·&nbsp;\n  <a href=\"#how-it-works\">How It Works</a> &nbsp;·&nbsp;\n  <a href=\"docs/PROVIDERS.md\">Providers</a> &nbsp;·&nbsp;\n  <a href=\"docs/PR_REVIEW_GUIDE.md\">Review Guide</a> &nbsp;·&nbsp;\n  <a href=\"AGENT_GUIDE.md\">Agent Guide</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-AGPLv3-blue.svg\" alt=\"License\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/trending\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\".github/assets/repo-of-the-day-dark.svg\">\n      <img alt=\"🏆 #1 Repository of the Day on GitHub Trending\" src=\".github/assets/repo-of-the-day-light.svg\" height=\"60\">\n    </picture>\n  </a>\n</p>\n\n<p align=\"center\"><strong>Follow The Build</strong></p>\n\n<p align=\"center\">\n  <a href=\"https://www.youtube.com/@OpenMontage\"><img src=\"https://img.shields.io/badge/YouTube-%40OpenMontage-FF0000?style=for-the-badge&logo=youtube&logoColor=white\" alt=\"YouTube\"></a>\n  <a href=\"https://www.instagram.com/openmontageinc/\"><img src=\"https://img.shields.io/badge/Instagram-%40openmontageinc-E4405F?style=for-the-badge&logo=instagram&logoColor=white\" alt=\"Instagram @openmontageinc\"></a>\n  <a href=\"https://x.com/calesthioailabs\"><img src=\"https://img.shields.io/badge/X-%40calesthioailabs-111111?style=for-the-badge&logo=x&logoColor=white\" alt=\"X\"></a>\n  <a href=\"https://github.com/calesthio/OpenMontage/discussions\"><img src=\"https://img.shields.io/badge/Community-GitHub%20Discussions-0b1220?style=for-the-badge&logo=github&logoColor=white\" alt=\"GitHub Discussions\"></a>\n</p>\n\n---\n\n> **Something new is taking shape.**\n>\n> We're building something new for creatives, and we're looking for curious minds to try it early.\n>\n> **[Curious? Take a first look and join the early users.](",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 18,
+    "batch": "batch_22",
+    "id": "open-code-review",
+    "name": "Alibaba Open Code Review",
+    "source": "https://github.com/alibaba/open-code-review",
+    "author": "alibaba",
+    "stars": 56630,
+    "license": "Apache-2.0",
+    "primary_category": "security",
+    "categories": [
+      "coding",
+      "agents",
+      "security"
+    ],
+    "tags": [
+      "code-review",
+      "security",
+      "static-analysis",
+      "pr-review",
+      "enterprise"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor"
+    ],
+    "current_description": "An enterprise-grade hybrid code review system combining deterministic static pipelines with LLM agent skills for precise line-level PR feedback and security checks.",
+    "current_what_it_does": "Runs deterministic diff/AST checks alongside modular agent skills to catch bugs, style violations, and security issues directly on pull requests.",
+    "current_best_for": [
+      "Automated pull request review and security gating",
+      "Combining deterministic linters with LLM reasoning",
+      "Large team code-review workflows"
+    ],
+    "current_verdict": "GOOD — strong hybrid architecture (56k+ stars, Apache-2.0, actively maintained) that avoids pure-LLM review noise.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/alibaba/open-code-review/HEAD/README.md",
+    "readme_excerpt": "<div align=\"center\">\n  <a href=\"https://open-codereview.ai\">\n    <img src=\"imgs/logo-core.svg\" alt=\"OpenCodeReview logo\" width=\"180\" />\n  </a>\n  <h1>OpenCodeReview</h1>\n</div>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/41087?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-41087\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <img src=\"https://trendshift.io/api/badge/repositories/41087\" alt=\"alibaba%2Fopen-code-review | Trendshift\" style=\"width: 280px; height: 60px;\" width=\"280\" height=\"60\" />\n  </a>\n</p>\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/41087\" target=\"_blank\">\n    <img src=\"https://trendshift.io/api/badge/trendshift/repositories/41087/weekly\" alt=\"alibaba%2Fopen-code-review | Trendshift\" style=\"width: 280px; height: 60px;\" width=\"280\" height=\"60\" />\n  </a>\n  <a href=\"https://trendshift.io/repositories/41087\" target=\"_blank\">\n    <img src=\"https://trendshift.io/api/badge/trendshift/repositories/41087/monthly?language=Go\" alt=\"alibaba%2Fopen-code-review | Trendshift\" style=\"width: 280px; height: 60px;\" width=\"280\" height=\"60\" />\n  </a>\n</p>\n<p align=\"center\">\n  <a href=\"https://www.npmjs.com/package/@alibaba-group/open-code-review\"><img alt=\"npm\" src=\"https://img.shields.io/npm/v/@alibaba-group/open-code-review?style=flat-square\" /></a>\n  <a href=\"https://github.com/alibaba/open-code-review/actions/workflows/release.yml\"><img alt=\"Build status\" src=\"https://img.shields.io/github/actions/workflow/status/alibaba/open-code-review/release.yml?style=flat-square\" /></a>\n  <a href=\"https://github.com/alibaba/open-code-review/blob/main/LICENSE\"><img alt=\"License\" src=\"https://img.shields.io/github/license/alibaba/open-code-review?style=flat-square\" /></a>\n  <a href=\"https://deepwiki.com/alibaba/open-code-review\"><img alt=\"Ask DeepWiki\" src=\"https://img.shields.io/badge/Ask-DeepWiki-blue?style=flat-square\" /></a>\n  <a href=\"https://www.bestpractices.dev/projects/13328\"><img alt=\"OpenSSF Best Practices\" src=\"https://img.shields.io/badge/OpenSSF-Gold-D4AF37?style=flat-square\" /></a>\n</p>\n<p align=\"center\">\n  <a href=\"#supported-platforms\"><img alt=\"Windows\" src=\"https://img.shields.io/badge/Windows-supported-blue.svg\" /></a>\n  <a href=\"#supported-platforms\"><img alt=\"macOS\" src=\"https://img.shields.io/badge/macOS-supported-blue.svg\" /></a>\n  <a href=\"#supported-platforms\"><img alt=\"Linux\" src=\"https://img.shields.io/badge/Linux-supported-blue.svg\" /></a>\n  <a href=\"#supported-agents\"><img alt=\"Claude Code\" src=\"https://img.shields.io/badge/Claude_Code-supported-blueviolet.svg\" /></a>\n  <a href=\"#supported-agents\"><img alt=\"Codex\" src=\"https://img.shields.io/badge/Codex-supported-blueviolet.svg\" /></a>\n  <a href=\"#supported-agents\"><img alt=\"Cursor\" src=\"https://img.shields.i",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 19,
+    "batch": "batch_22",
+    "id": "scrapegraph-ai",
+    "name": "ScrapeGraphAI",
+    "source": "https://github.com/scrapegraphai/scrapegraph-ai",
+    "author": "ScrapeGraphAI",
+    "stars": 32958,
+    "license": "MIT",
+    "primary_category": "automation",
+    "categories": [
+      "automation",
+      "research",
+      "agents"
+    ],
+    "tags": [
+      "web-scraping",
+      "structured-extraction",
+      "llm-pipelines",
+      "python",
+      "data-collection"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor"
+    ],
+    "current_description": "A Python web scraping library that uses LLM-powered graph pipelines to extract structured JSON data from websites and local documents (HTML, XML, JSON, Markdown) without brittle CSS or XPath selectors.",
+    "current_what_it_does": "Lets you describe the target schema or information you want in natural language, then runs modular scraping graphs over web pages or local files to output structured data resilient to layout changes.",
+    "current_best_for": [
+      "Extracting structured metadata from diverse skill directories",
+      "Converting messy HTML pages into normalized JSON records",
+      "Building repeatable Python research and data-collection pipelines"
+    ],
+    "current_verdict": "GOOD — strong option for structured metadata extraction when scraping heterogeneous pages, provided an LLM backend (local or API) is configured.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/scrapegraphai/scrapegraph-ai/HEAD/README.md",
+    "readme_excerpt": "## 🚀 **Looking for an even faster and simpler way to scrape at scale (only 5 lines of code)?** Check out our enhanced version at [**ScrapeGraphAI.com**](https://scrapegraphai.com/?utm_source=github&utm_medium=readme&utm_campaign=oss_cta&ut#m_content=top_banner)! 🚀\n\n---\n\n# 🕷️ ScrapeGraphAI: You Only Scrape Once\n\n<p align=\"center\">\n  <a href=\"https://scrapegraphai.com\">\n    <img src=\"media/banner.png\" alt=\"ScrapeGraphAI\" style=\"width: 100%;\">\n  </a>\n</p>\n\n[English](README.md) | [中文](docs/chinese.md) | [日本語](docs/japanese.md)\n| [한국어](docs/korean.md)\n| [Русский](docs/russian.md) | [Türkçe](docs/turkish.md)\n| [Deutsch](docs/german.md)\n| [Español](docs/spanish.md)\n| [français](docs/french.md)\n| [Português](docs/portuguese.md)\n| [Italiano](docs/italian.md)\n\n[![PyPI Downloads](https://static.pepy.tech/personalized-badge/scrapegraphai?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/scrapegraphai)\n\n[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)\n[![](https://dcbadge.vercel.app/api/server/gkxQDAjfeX)](https://discord.gg/gkxQDAjfeX)\n\n<p align=\"center\">\n<a href=\"https://trendshift.io/repositories/15078\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/15078\" alt=\"ScrapeGraphAI%2FScrapegraph-ai | Trendshift\" style=\"width: 250px; height: 55px;\" width=\"250\" height=\"55\"/></a>\n<p align=\"center\">\n\n[ScrapeGraphAI](https://scrapegraphai.com) is a *web scraping* python library that uses LLM and direct graph logic to create scraping pipelines for websites and local documents (XML, HTML, JSON, Markdown, etc.).\n\nJust say which information you want to extract and the library will do it for you!\n\n## 🚀 Integrations\nScrapeGraphAI offers seamless integration with popular frameworks and tools to enhance your scraping capabilities. Whether you're building with Python or Node.js, using LLM frameworks, or working with no-code platforms, we've got you covered with our comprehensive integration options..\n\n<p align=\"center\">\n  <a href=\"https://scrapegraphai.com\">\n    <img src=\"https://raw.githubusercontent.com/ScrapeGraphAI/.github/main/profile/assets/api_banner.png\" alt=\"Web data extraction at scale? Try ScrapeGraphAI cloud\" style=\"width: 100%;\">\n  </a>\n</p>\n\nYou can find more informations at the following [link](https://scrapegraphai.com)\n\n**Integrations**:\n- **API**: [Documentation](https://docs.scrapegraphai.com/introduction)\n- **SDKs**: [Python](https://docs.scrapegraphai.com/sdks/python), [Node](https://docs.scrapegraphai.com/sdks/javascript)\n- **LLM Frameworks**: [Langchain](https://docs.scrapegraphai.com/integrations/langchain), [Llama Index](https://docs.scrapegraphai.com/integrations/llamaindex), [",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 20,
+    "batch": "batch_22",
+    "id": "pixelle-video",
+    "name": "Pixelle-Video",
+    "source": "https://github.com/ATH-MaaS/Pixelle-Video",
+    "author": "ATH-MaaS",
+    "stars": 30552,
+    "license": "Apache-2.0",
+    "primary_category": "image-video",
+    "categories": [
+      "image-video",
+      "youtube",
+      "automation"
+    ],
+    "tags": [
+      "short-video",
+      "comfyui",
+      "faceless-content",
+      "narration",
+      "multi-llm"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor"
+    ],
+    "current_description": "An automated AI short-video engine by ATH-MaaS that generates scripts, AI images, voice narration, and background music from a single text topic using ComfyUI and multiple LLMs.",
+    "current_what_it_does": "Connects LLMs (GPT, Qwen, DeepSeek, Ollama) with ComfyUI image pipelines and TTS/audio synthesis to produce vertical or horizontal short videos from topic prompts.",
+    "current_best_for": [
+      "Automated faceless YouTube Shorts, TikTok, or Reels generation",
+      "Local or hybrid Ollama + ComfyUI video workflows",
+      "Batch short-video prototyping from topic lists"
+    ],
+    "current_verdict": "GOOD — practical end-to-end short-video generator with ComfyUI integration and flexible LLM support.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/ATH-MaaS/Pixelle-Video/HEAD/README.md",
+    "readme_excerpt": "<h1 align=\"center\">🎬 Pixelle-Video —— AI 全自动短视频引擎</h1>\n\n<p align=\"center\"><a href=\"README_EN.md\">English</a> | <b>中文</b></p>\n\n<p align=\"center\">\n  <a href=\"https://www.bilibili.com/video/BV1WzyGBnEVp/?vd_source=e7e7d4ca8db9a18c80f17a24a6582fca\" target=\"_blank\"><img src=\"https://img.shields.io/badge/🎥 视频教程-EA4C89\" alt=\"视频教程\"></a>\n  <a href=\"https://github.com/AIDC-AI/Pixelle-Video/releases\" target=\"_blank\"><img src=\"https://img.shields.io/badge/📦 Windows包-50C878\" alt=\"Windows整合包\"></a>\n  <a href=\"https://aidc-ai.github.io/Pixelle-Video/zh\" target=\"_blank\"><img src=\"https://img.shields.io/badge/📘 使用文档-4A90E2\" alt=\"使用文档\"></a>\n  <a href=\"https://github.com/AIDC-AI/Pixelle-Video/stargazers\"><img src=\"https://img.shields.io/github/stars/AIDC-AI/Pixelle-Video.svg\" alt=\"Stargazers\"></a>\n  <a href=\"https://github.com/AIDC-AI/Pixelle-Video/issues\"><img src=\"https://img.shields.io/github/issues/AIDC-AI/Pixelle-Video.svg\" alt=\"Issues\"></a>\n  <a href=\"https://github.com/AIDC-AI/Pixelle-Video/network/members\"><img src=\"https://img.shields.io/github/forks/AIDC-AI/Pixelle-Video.svg\" alt=\"Forks\"></a>\n  <a href=\"https://github.com/AIDC-AI/Pixelle-Video/blob/main/LICENSE\"><img src=\"https://img.shields.io/github/license/AIDC-AI/Pixelle-Video.svg\" alt=\"License\"></a>\n</p>\n\nhttps://github.com/user-attachments/assets/a42e7457-fcc8-40da-83fc-784c45a8b95d\n\n<br/>\n\n只需输入一个 **主题**，Pixelle-Video 就能自动完成：\n- ✍️ 撰写视频文案  \n- 🎨 生成 AI 配图/视频  \n- 🗣️ 合成语音解说  \n- 🎵 添加背景音乐  \n- 🎬 一键合成视频  \n\n**零门槛，零剪辑经验**，让视频创作成为一句话的事！\n\n\n## 🖥️ Web 界面预览\n\n![Web UI界面](resources/webui.png)\n\n\n## 📋 最近更新\n\n- ✅ **2026-06-01**: 新增直连 API 媒体模型配置，支持在 WebUI 中配置图像/视频模型供应商、Base URL 与代理开关\n- ✅ **2026-01-26**: 新增「动作迁移」模块，上传参考视频和图片进行动作迁移\n- ✅ **2026-01-14**: 新增「数字人口播」和「图生视频」流水线，新增多语言 TTS 音色支持\n- ✅ **2026-01-06**: 新增 RunningHub 48G 显存机器调用支持\n- ✅ **2025-12-28**: 支持 RunningHub 并发限制可配置，优化 LLM 返回结构化数据的逻辑\n- ✅ **2025-12-17**: 支持 ComfyUI API Key 配置，支持 Nano Banana 模型调用，API 接口支持模板自定义参数\n- ✅ **2025-12-10**: 侧边栏内置 FAQ，锁定 edge-tts 版本修复 TTS 服务不稳定问题\n- ✅ **2025-12-08**: 支持固定脚本多种分割方式(段落/行/句子)，优化模板选择交互逻辑支持直接预览选择\n- ✅ **2025-12-06**: 修复视频生成 API 返回 URL 路径处理，支持跨平台兼容\n- ✅ **2025-12-05**: 新增 Windows 整合包下载，优化图片与视频反推工作流\n- ✅ **2025-12-04**: 新增「自定义素材」功能，支持用户上传自己的照片和视频，AI 智能分析生成脚本\n- ✅ **2025-11-18**: 优化 RunningHub 服务调用支持并行处理，新增历史记录页面，支持批量创建视频任务\n\n\n## ✨ 功能亮点\n\n- ✅ **全自动生成** - 输入主题，自动生成完整视频\n- ✅ **AI 智能文案** - 根据主题智能创作解说词，无需自己写脚本\n- ✅ **AI 生成配图** - 每句话都配上精美的 AI 插图\n- ✅ **AI 生成视频** - 支持使用 AI 视频生成模型（如 WAN 2.1）创建动态视频内容\n- ✅ **直连模型 API** - 可直接调用 DashScope、OpenAI、Seedream、Seedance、Kling 等图像/视频生成服务\n- ✅ **AI 生成语音** - 支持 Edge-TTS、Index-TTS 等众多主流 TTS 方案\n- ✅ **背景音乐** - 支持添加 BGM，让视频更有氛围\n- ✅ **视觉风格** - 多种模板可选，打造独特视频风格\n- ✅ **灵活尺寸** - 支持竖屏、横屏等多种视频尺寸\n- ✅ **多种 AI 模型** - 支持 GPT、通义千问、DeepSeek、Ollama 等\n- ✅ **原子能力灵活组合** - 支持 ComfyUI / RunningHub 工作流，也支持直连 API 模型，可按需替换图像、视频、TTS、VLM 等能力\n\n",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 21,
+    "batch": "batch_22",
+    "id": "alirezarezvani-claude-skills",
+    "name": "Claude Skills Collection (410+)",
+    "source": "https://github.com/alirezarezvani/claude-skills",
+    "author": "alirezarezvani",
+    "stars": 30543,
+    "license": "MIT",
+    "primary_category": "business",
+    "categories": [
+      "business",
+      "productivity",
+      "coding",
+      "research"
+    ],
+    "tags": [
+      "product",
+      "marketing",
+      "finance",
+      "engineering",
+      "skill-md"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "gemini-cli"
+    ],
+    "current_description": "Over 410 specialized agent skills, 120+ agents, and custom commands spanning engineering, marketing, product management, compliance, finance, research, and daily productivity.",
+    "current_what_it_does": "Organizes domain-specific skills with customizable references and helper scripts for Claude Code, Codex, Gemini CLI, Cursor, and 8+ other coding agents.",
+    "current_best_for": [
+      "Non-coding business, product, marketing, compliance, and finance workflows inside AI coding agents",
+      "Teams looking for customizable reference templates alongside SKILL.md prompts"
+    ],
+    "current_verdict": "GOOD — massive breadth across business, product, and engineering domains with active maintenance (30k+ stars, MIT).",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/alirezarezvani/claude-skills/HEAD/README.md",
+    "readme_excerpt": "# Claude Code Skills & Plugins\n\n**434 production-ready skills for Claude Code and 12 other coding agents, covering engineering, product, marketing, compliance, finance and the C-suite. We test whether each skill loads when you ask in plain words, and [publish the results](VERIFIED.md).**\n\n[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](https://opensource.org/licenses/MIT)\n[![Skills](https://img.shields.io/badge/Skills-434-brightgreen?style=for-the-badge)](#skills-overview)\n[![Agents](https://img.shields.io/badge/Agents-137-blue?style=for-the-badge)](#agents)\n[![Personas](https://img.shields.io/badge/Personas-7-purple?style=for-the-badge)](#personas)\n[![Commands](https://img.shields.io/badge/Commands-188-orange?style=for-the-badge)](#commands)\n[![Stars](https://img.shields.io/github/stars/alirezarezvani/claude-skills?style=for-the-badge)](https://github.com/alirezarezvani/claude-skills/stargazers)\n[![SkillCheck Validated](https://img.shields.io/badge/SkillCheck-Validated-4c1?style=for-the-badge)](https://getskillcheck.com)\n\n**Works with:** Claude Code · OpenAI Codex · Gemini CLI · OpenClaw · Hermes Agent[^hermes] · Mistral Vibe[^vibe] · Cursor · Aider · Windsurf · Kilo Code · OpenCode · Augment · Antigravity\n\n## Install in one minute\n\n**Claude Code**\n\n```bash\n/plugin marketplace add alirezarezvani/claude-skills\n/plugin install engineering-skills@claude-code-skills\n```\n\n**Codex, Cursor, Gemini CLI, Copilot and other agents** (the open-source [`skills`](https://github.com/vercel-labs/skills) installer)\n\n```bash\nnpx skills add alirezarezvani/claude-skills\n```\n\nMore options for each tool are under [Quick Install](#quick-install).\n\n## Pick your role\n\n| You are | Install | You get |\n|---|---|---|\n| Software engineer | `engineering-skills` | Architecture, code review, TDD, frontend, backend, DevOps, security, QA |\n| Platform or AI engineer | `engineering-advanced-skills` | Agent design, RAG, MCP servers, CI/CD, observability, SLOs, evals |\n| Product manager | `product-skills` | Discovery, RICE, PRDs, user stories, roadmaps, UX research |\n| Delivery lead or scrum master | `pm-skills` | Sprint health, Jira and Confluence, flow metrics, forecasts |\n| Marketer | `marketing-skills` | SEO, answer-engine optimization, copywriting, CRO, email, paid ads |\n| Founder or executive | `c-level-skills` | CEO, CTO, CFO, CMO, CRO and other advisors, board prep, hard calls |\n| Regulated industry | `ra-qm-skills` | ISO 13485, EU MDR, FDA, ISO 27001, SOC 2, GDPR, CAPA, risk files |\n| Finance | `finance-skills` | DCF, budgets, SaaS metrics, month-end close |\n\nInstall with `/plugin install <name>@claude-code-skills`.\n\n## Start with these\n\nEach of these loaded on every plain-language test prompt. [See all verified skills](VERIFIED.md).\n\n| Ski",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 22,
+    "batch": "batch_22",
+    "id": "pm-skills",
+    "name": "PM Skills",
+    "source": "https://github.com/phuryn/pm-skills",
+    "author": "phuryn",
+    "stars": 28340,
+    "license": "MIT",
+    "primary_category": "business",
+    "categories": [
+      "business",
+      "productivity",
+      "agents"
+    ],
+    "tags": [
+      "product-management",
+      "strategy",
+      "discovery",
+      "launch",
+      "workflows"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor"
+    ],
+    "current_description": "A product management agent skills suite with 100+ commands and workflows covering product discovery, PRD writing, strategy, and launch planning.",
+    "current_what_it_does": "Provides structured SKILL.md templates and slash-command workflows for market research, feature scoping, prioritization, and go-to-market checklists.",
+    "current_best_for": [
+      "Drafting PRDs, product specs, and launch plans with AI agents",
+      "Structured product discovery and user-problem framing",
+      "Solo founders and PMs organizing repeatable planning workflows"
+    ],
+    "current_verdict": "GOOD — comprehensive, MIT-licensed product workflow library (28k+ stars) filling the business and productivity gap nicely.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/phuryn/pm-skills/HEAD/README.md",
+    "readme_excerpt": "![GitHub stars](https://img.shields.io/github/stars/phuryn/pm-skills)\n[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](https://github.com/phuryn/pm-skills/blob/main/LICENSE)\n[![Tests](https://github.com/phuryn/pm-skills/actions/workflows/tests.yml/badge.svg)](https://github.com/phuryn/pm-skills/actions/workflows/tests.yml)\n[![Companion: pm-brain](https://img.shields.io/badge/companion-pm--brain-blue)](https://github.com/phuryn/pm-brain)\n[![Companion: product-engineering](https://img.shields.io/badge/companion-product--engineering-blue)](https://github.com/phuryn/product-engineering)\n\n# PM Skills Marketplace: The AI Operating System for Better Product Decisions\n\n> 72 PM skills and 42 chained workflows across 9 plugins. Claude Code, Cowork, and more. From discovery to strategy, execution, launch, growth, and shipping AI-built code. \n\n![PM Skills marketplace: skills, commands, and all 9 plugins at a glance](.docs/images/plugins.png)\n\nDesigned for Claude Code and Cowork. Skills compatible with other AI assistants.\n\n## Start Here\n\nNew idea? → `/discover`  \nNeed strategic clarity? → `/strategy`  \nWriting a PRD? → `/write-prd`  \nPlanning a launch? → `/plan-launch`  \nDefining metrics? → `/north-star`\n\nIf this project helps you, ⭐ the repo.\n\n## Why PM Skills Marketplace?\n\nGeneric AI gives you text. PM Skills Marketplace gives you structure.\n\nEach skill encodes a proven PM framework — discovery, assumption mapping, prioritization, strategy — and walks you through it step by step. You get the rigor of Teresa Torres, Marty Cagan, and Alberto Savoia built into your daily workflow, not sitting on a bookshelf.\n\nThe result: better product decisions, not just faster documents.\n\n## How It Works (Skills, Commands, Plugins)\n\n![Example prompts: a skill and two commands (/write-prd, /ship-check) in action](.docs/images/examples.png)\n\n**Skills** are the building blocks of the marketplace. Each skill gives Claude domain knowledge, analytical frameworks, or a guided workflow for a specific PM task. Some skills also work as reusable foundations that multiple commands share. \n\nSkills are loaded automatically when relevant to the conversation — no explicit invocation needed. If needed (e.g., prioritizing skills over general knowledge), you can **force loading skills** with `/plugin-name:skill-name` or `/skill-name` (Claude will add the prefix).\n\n**Commands** are user-triggered workflows invoked with `/command-name`. They chain one or more skills into an end-to-end process. For example, `/discover` chains four skills together: brainstorm-ideas → identify-assumptions → prioritize-assumptions → brainstorm-experiments.\n\n**Plugins** group related skills and commands into installable packages. Each plugin covers a PM domain — discovery, strategy, e",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 23,
+    "batch": "batch_22",
+    "id": "video-shotcraft",
+    "name": "Video Shotcraft",
+    "source": "https://github.com/Vincentwei1021/video-shotcraft",
+    "author": "Vincentwei1021",
+    "stars": 22765,
+    "license": "Apache-2.0",
+    "primary_category": "image-video",
+    "categories": [
+      "image-video",
+      "youtube",
+      "design"
+    ],
+    "tags": [
+      "remotion",
+      "promo-video",
+      "motion-graphics",
+      "storyboarding",
+      "shot-recipes"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor"
+    ],
+    "current_description": "An AI video skill for Claude Code and Codex that turns product pages or specs into editable, cinematic promotional videos built with Remotion.",
+    "current_what_it_does": "Ships 150+ reusable shot recipe cards, motion previews, beat synchronization, sound design hooks, and automated storyboarding to render crisp React/Remotion video frames without generative video artifacts.",
+    "current_best_for": [
+      "Product launch demos, SaaS promo videos, and UI showcase reels",
+      "Clean, editable Remotion motion graphics driven by coding agents",
+      "Beat-synced promotional edits with deterministic text rendering"
+    ],
+    "current_verdict": "GOOD — practical Remotion-based video skill with 150+ shot recipes and crisp typography/UI rendering.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/Vincentwei1021/video-shotcraft/HEAD/README.md",
+    "readme_excerpt": "<div align=\"center\">\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"./assets/brand/logo-mark-reverse.svg\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"./assets/brand/logo-mark.svg\">\n  <img alt=\"video-shotcraft logo\" src=\"./assets/brand/logo-mark.svg\" width=\"96\" height=\"96\">\n</picture>\n\n# video-shotcraft\n\n<a href=\"#support\"><img src=\"https://img.shields.io/badge/%E2%98%95%20Support%20author-16803C?style=for-the-badge\" alt=\"☕ Support author\" height=\"32\"></a>\n\n**English** | [中文](README_CN.md) | [繁體中文](README_TW.md) | [日本語](README_JA.md) | [Русский](README_RU.md) | [Türkçe](README_TR.md)\n\n[![Gallery](https://img.shields.io/badge/Gallery-live%20previews-d3923c)](https://vincentwei1021.github.io/video-shotcraft/) <a href=\"#wechat-community\"><img src=\"https://img.shields.io/badge/WeChat%20community-07C160?style=flat&amp;logo=wechat&amp;logoColor=white\" alt=\"WeChat community\" height=\"20\"></a>\n[![Showcase](https://img.shields.io/badge/Showcase-community%20videos-7c3aed)](https://vincentwei1021.github.io/video-shotcraft/showcase.html)\n\n[![GitHub stars](https://img.shields.io/github/stars/Vincentwei1021/video-shotcraft)](https://github.com/Vincentwei1021/video-shotcraft/stargazers)\n[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)\n[![Claude Code](https://img.shields.io/badge/Claude%20Code-skill-d97757)](SKILL.md)\n[![Codex](https://img.shields.io/badge/Codex-skill-10a37f)](SKILL.md)\n[![AtomGit Star](https://atomgit.com/VincentWei/video-shotcraft/star/badge.svg)](https://atomgit.com/VincentWei/video-shotcraft)\n\n<a href=\"https://trendshift.io/repositories/88911?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-88911\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/88911\" alt=\"Vincentwei1021%2Fvideo-shotcraft | Trendshift\" width=\"250\" height=\"55\"/></a>\n\n<img src=\"./assets/readme/cover.webp\" width=\"100%\" alt=\"Six Gallery shots, left to right, top to bottom: graze-face-tour, logo-shrink-wordmark-lockup, panel-grid-moves, product-card-progressive-assemble, space-camera-moves · exploded-view, spotlight-hero-card\">\n\n[**▶ Browse all 150 shots in the Gallery**](https://vincentwei1021.github.io/video-shotcraft/) · [**🎬 Watch the Showcase**](https://vincentwei1021.github.io/video-shotcraft/showcase.html)\n\n</div>\n\n## What it does\n\nTell Claude Code or Codex \"make a promo for my product\". The agent captures your real pages, picks shots\nfrom a library of tuned motion recipes, storyboards the film, animates it with\n[Remotion](https://www.remotion.dev/), cuts it to the beat, adds sound design, checks every frame and hands you\na finished MP4 you can keep editing.\n\nIt is not a video generator. Every frame is drawn by code from your own screens",
+    "skill_md_excerpt": "---\nname: video-shotcraft\ndescription: Create cinematic product videos from frontend projects or webpages with Remotion, real page captures, shot cards, the Ink Press template, beat sync and sound design. Use for full product promos, reproducing Ink Press, single shot-card effects, or finding, adding, replacing and aligning sound effects in an existing product video or shot, including candidate-only SFX searches. 用真实页面、镜头卡与 Ink Press 模板制作产品宣传片；用户要求用 video-shotcraft 做视频、复刻模板、制作单镜头，或给已完成的产品片/镜头找音效候选、加音效、换音效、对齐声音时使用。\n---\n\n# video-shotcraft：电影感产品视频制作\n\n一个自包含的制作能力库：124 张镜头配方卡（附 demo 实现源码与动态样片\n画廊）、一支已验收的完整宣传片模板、可复用组件、Freesound 音效选材工具与 BGM 备选、六阶段工作流。\n当前 focus 是 web/桌面产品宣传片，但镜头卡本身是通用动效词汇——\n也可以单独抽卡做任意视频里的单个镜头。\n\n## 调用时先判断任务范围\n\n**仅处理已有视频或镜头的音效**：直接读 `references/sound-design.md` 与\n`references/sfx-sourcing.md`，进入声音选材、分析或对齐步骤，无需重新选择整片创作模式。\n只要候选时执行 `sfx-source.py search` 并给出素材页/试听入口，不下载、不改画面、不渲染；\n动作、材质、目标时长和许可要求已足够搜索时，不要求用户先提供完整视频工程。\n用户已指定音频时沿用该文件，需要测量则执行 `analyze`，不自动搜索替代声音。\n单纯调整 BGM 走 sound-design 的 BGM 流程；静音或明确不要音效时不触发 SFX 搜索。\n\n**新制作完整宣传片**时，再按以下模式继续。\n\n完整宣传片有三种互不合并的模式。在开始素材采集、分镜或实现前，先判断用户\n是否已经明确选择；已经选择时直接执行，不重复询问，也不要改成另一种模式。\n\n1. **直接使用模板**：保持 Ink Press 原有替换流程。读 `template/TEMPLATE.md`，\n   按既有镜头结构替换目标产品的截图、文案和品牌信息。\n2. **自主自由创作**：读 `references/pipeline.md`。Agent 根据用户已有要求和项目\n   内容，自主决定视觉方向、镜头映射、分镜、素材和音频，连续推进到成片；不在\n   产品简报、styleframe、镜头映射或分镜阶段暂停等待用户确认。\n3. **共同创作**：读 `references/guided-free-creation.md`。Agent 先提出有依据的\n   判断和方案，由用户依次确认产品简报、需求决策、视觉方向、镜头映射和最终\n   分镜；分镜放行后再进入 `references/pipeline.md` 的最终素材采集与制作阶段。\n\n用户提供了项目路径、网址、录屏或页面截图但尚未选模式时，先做一次**最小、\n只读的产品检查**：了解产品定位、主要功能、页面视觉、可展示状态和素材风险；\n不修改业务项目、不采集敏感数据、不写视频代码。检查后给出三种模式，并说明：\n\n- Ink Press 是否适合该产品、适合与不适合的具体依据；\n- 自主自由创作与共同创作各自是否适合、预计会保留哪些产品视觉线索；\n- Agent 推荐哪一种模式及其依据和取舍。\n\n然后明确询问：**“根据上面的产品检查，我推荐使用 ×× 模式。要按这个模式继续吗？”**\n同时告知用户：可前往 https://vincentwei"
+  },
+  {
+    "index": 24,
+    "batch": "batch_22",
+    "id": "nvidia-skills",
+    "name": "NVIDIA Official Agent Skills",
+    "source": "https://github.com/NVIDIA/skills",
+    "author": "NVIDIA",
+    "stars": 4167,
+    "license": "Apache-2.0",
+    "primary_category": "agents",
+    "categories": [
+      "agents",
+      "coding",
+      "research"
+    ],
+    "tags": [
+      "nvidia",
+      "cuda",
+      "robotics",
+      "rag",
+      "skill-md",
+      "enterprise"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "kiro"
+    ],
+    "current_description": "NVIDIA's official portable SKILL.md catalog teaching AI coding agents how to work with CUDA-X libraries (cuDF, cuOpt), Isaac robotics, and RAG blueprints.",
+    "current_what_it_does": "Syncs daily from NVIDIA product teams and provides cryptographically signed skill cards (skill.oms.sig) installable individually via npx skills add or discovered via nvidia-skill-finder.",
+    "current_best_for": [
+      "Working with NVIDIA CUDA-X, cuDF, cuOpt, or Isaac simulation workflows",
+      "Learning enterprise-grade skill signing and provenance (SkillEvaluator / SkillSpector)",
+      "Discovering domain-specific GPU programming skills via nvidia-skill-finder"
+    ],
+    "current_verdict": "GOOD — high-trust, officially maintained skill catalog with strong provenance, though specialized for NVIDIA's GPU/robotics ecosystem.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/NVIDIA/skills/HEAD/README.md",
+    "readme_excerpt": "<!-- SPDX-License-Identifier: Apache-2.0 AND CC-BY-4.0 -->\n<!-- Copyright (c) 2026 NVIDIA Corporation. All rights reserved. -->\n\n# NVIDIA Agent Skills and Plugins\n\n**Official, NVIDIA-verified Agent Skills & Plugins for Claude Code, Codex, and other coding agents.**\n\n[![NVIDIA](https://img.shields.io/badge/NVIDIA-Verified-76B900?style=flat&logo=nvidia&logoColor=white)](https://nvidia.com)\n[![Agent Skills Spec](https://img.shields.io/badge/Agent%20Skills-Specification-blue)](https://agentskills.io)\n[![Agent Plugins Spec](https://img.shields.io/badge/Agent%20Plugins-Specification-blue)](https://agent-plugins.org)\n[![Claude Code Plugins](https://img.shields.io/badge/Claude%20Code-Plugins-D97757)](https://code.claude.com/docs/en/plugins-reference)\n[![License](https://img.shields.io/badge/License-Apache%202.0%20%2B%20CC--BY--4.0-green.svg)](#license)\n\n> 📖 **Docs:** [docs.nvidia.com/skills](https://docs.nvidia.com/skills) &nbsp;·&nbsp;\n> 📺 **Livestream:** [From Vulnerable to Verified](https://www.youtube.com/watch?v=sVpKonYJ4D4&list=PL5B692fm6--vEL0FwctKghCpyEnBGAQJA&index=1) &nbsp;·&nbsp;\n> 📝 **Blog:** [NVIDIA Verified Agent Skills: Capability Governance for AI Agents](https://developer.nvidia.com/blog/nvidia-verified-agent-skills-provide-capability-governance-for-ai-agents/)\n\n---\n\nSkills are portable instruction sets that teach AI agents how to use NVIDIA software optimally: Physical AI and robotics workflows, simulation, CUDA-X libraries, RAG and AI Blueprints, and platform tools. Plugins bundle a product's skills, plus a local MCP server where the product needs one, into a single install for Claude Code, Codex, Cursor, and other agents.\n\nThis repository is a catalog of both. Skills are maintained in their respective product repos and mirrored here daily through an automated sync pipeline. Plugins are maintained by product teams in their own repos, mirrored here through a matching plugin sync, and published to build.nvidia.com and the major agent marketplaces. Every skill and every NVIDIA Verified Plugin is signed, scanned, and evaluated before it ships. New skills and plugins are added continuously, so check back for updates. We are building this infrastructure in the open, and contributions are welcome. See the [Roadmap](#roadmap) for what is planned next.\n\n---\n\n## Quickstart\n\nInstall individual **skills** with the [`skills` CLI](https://github.com/vercel-labs/skills), or install a whole product toolset as an NVIDIA Verified **plugin**:\n\n<!-- TODO: run a real install test of every plugin command, and confirm the OpenClaw and Hermes skill paths, before merge. -->\n\n| Agent | Skills | Plugins |\n|-------|--------|---------|\n| **Claude Code** | `npx skills add nvidia/skills --agent claude-code` | `/plugin marketplace add NVIDIA/skills`<br>`/plugin instal",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 25,
+    "batch": "batch_22",
+    "id": "hypit",
+    "name": "Hypit",
+    "source": "https://github.com/hypit-ai/hypit",
+    "author": "hypit-ai",
+    "stars": 31573,
+    "license": "unknown",
+    "primary_category": "image-video",
+    "categories": [
+      "image-video",
+      "youtube",
+      "automation"
+    ],
+    "tags": [
+      "video-cloning",
+      "short-form-video",
+      "captions",
+      "b-roll",
+      "markup-language"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor"
+    ],
+    "current_description": "An open-source agent framework and markup language for parsing reference videos into word-anchored workflows (captions, B-roll, effects) to clone or localize video formats.",
+    "current_what_it_does": "Converts a reference or viral video into structured word-anchored timeline markup rather than a flat script, letting AI agents swap voiceovers, faces, text, or assets cleanly.",
+    "current_best_for": [
+      "Cloning high-performing short-form or YouTube Shorts video structures",
+      "Creating localized or A/B-tested variations of existing videos",
+      "Word-anchored caption and B-roll timing workflows"
+    ],
+    "current_verdict": "PROMISING — clever word-anchored video markup approach for format cloning and variations; license and local setup need verification.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/hypit-ai/hypit/HEAD/README.md",
+    "readme_excerpt": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"./docs/public/hypit-logo-light.svg\">\n    <img alt=\"Hypit\" src=\"./docs/public/hypit-logo-dark.svg\" width=\"400\" height=\"122\">\n  </picture>\n</p>\n\n<h3 align=\"center\">Clone any viral video with AI agents</h3>\n<p align=\"center\">1 command, 100 variants, 100M views.</p>\n\n<p align=\"center\">\n  <a href=\"https://hypit.ai\"><strong>Demo</strong></a>\n  &nbsp;&bull;&nbsp;\n  <a href=\"https://hypit.ai/quickstart/\"><strong>Quickstart</strong></a>\n  &nbsp;&bull;&nbsp;\n  <a href=\"https://hypit.ai/guide/develop/\"><strong>Develop</strong></a>\n  &nbsp;&bull;&nbsp;\n  <a href=\"./README.zh-CN.md\"><strong>简体中文</strong></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/229030\"><img alt=\"Trendshift #1 Repository of the Day\" src=\"https://trendshift.io/api/badge/trendshift/repositories/229030/daily\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/229030\"><img alt=\"Trendshift #1 TypeScript Repository of the Day\" src=\"https://trendshift.io/api/badge/trendshift/repositories/229030/daily?language=TypeScript\"></a>\n  <a href=\"https://trendshift.io/repositories/229030?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-229030\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/229030/weekly?language=TypeScript\" alt=\"hypit-ai/hypit | Trendshift TypeScript Weekly\" width=\"250\" height=\"55\"></a>\n</p>\n\n<p align=\"center\">\n  <img alt=\"Stars\" src=\"https://img.shields.io/github/stars/hypit-ai/hypit?style=flat-square&color=FFD700&logo=github&logoColor=white&label=Stars\">\n  <a href=\"./package.json\"><img alt=\"Node 22.15+\" src=\"https://img.shields.io/badge/Node.js-22.15%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white\"></a>\n  <a href=\"./package.json\"><img alt=\"pnpm 10.33\" src=\"https://img.shields.io/badge/pnpm-10.33-F69220?style=flat-square&logo=pnpm&logoColor=white\"></a>\n  <a href=\"./package.json\"><img alt=\"TypeScript 5.9\" src=\"https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white\"></a>\n  <a href=\"./LICENSE\"><img alt=\"License\" src=\"https://img.shields.io/badge/License-Apache--2.0%20with%20conditions-E3B341?style=flat-square\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://hypit.ai\"><img alt=\"Visit our website\" src=\"https://img.shields.io/badge/Visit%20our%20website-DF3C68?style=for-the-badge&logo=hypit&logoColor=white\"></a>\n  <a href=\"https://discord.gg/85hnyQnxpn\"><img alt=\"Join our Discord\" src=\"https://img.shields.io/badge/Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white\"></a>\n  <a href=\"https://t.me/hypitai\"><img alt=\"Join our Telegram\" src=\"https://img.shields.io/badge/Join%20our%20Teleg",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 26,
+    "batch": "batch_22",
+    "id": "toonflow-app",
+    "name": "Toonflow App",
+    "source": "https://github.com/HBAI-Ltd/Toonflow-app",
+    "author": "HBAI-Ltd",
+    "stars": 22927,
+    "license": "MIT",
+    "primary_category": "image-video",
+    "categories": [
+      "image-video",
+      "agents"
+    ],
+    "tags": [
+      "storyboarding",
+      "animation",
+      "comic-video",
+      "canvas-workflow",
+      "local-deployment"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor"
+    ],
+    "current_description": "An open-source AI video creation platform for short dramas, comic videos (manju), and animated storytelling using an infinite canvas workspace and AI agents.",
+    "current_what_it_does": "Parses raw story text, manages character and scene consistency assets, generates outlines and storyboards, and orchestrates multi-provider AI image and video generation with local deployment support.",
+    "current_best_for": [
+      "Animated storytelling, comic-style videos, and short drama production",
+      "Consistent character and scene asset management across episodes",
+      "Teams wanting an infinite-canvas storyboard workflow"
+    ],
+    "current_verdict": "PROMISING — well-starred MIT-licensed visual storyboarding and animation platform; best suited for narrative/comic video rather than general coding workflows.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/HBAI-Ltd/Toonflow-app/HEAD/README.md",
+    "readme_excerpt": "<img src=\"https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=Toonflow&fontSize=90&fontColor=ffffff&animation=fadeIn&fontAlignY=50\" alt=\"Toonflow\" width=\"100%\" />\n\n<p>\n  <a href=\"https://github.com/HBAI-Ltd/Toonflow-app\">\n    <img src=\"https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white\" alt=\"GitHub\" />\n  </a>\n  &nbsp;|&nbsp;\n  <a href=\"https://gitee.com/HBAI-Ltd/Toonflow-app\">\n    <img src=\"https://img.shields.io/badge/Gitee-C71D23?style=flat-square&logo=gitee&logoColor=white\" alt=\"Gitee\" />\n  </a>\n  &nbsp;|&nbsp;\n  <a href=\"https://atomgit.com/HBAI-Ltd/Toonflow-app\">\n    <img src=\"./docs/images/atomgitLogo.svg\" alt=\"AtomGit\" height=\"20\" />\n  </a>\n</p>\n\n<p align=\"center\">\n  <strong>简体中文</strong> |\n  <a href=\"./docs/readme/readmeZhTw.md\">繁體中文</a> |\n  <a href=\"./docs/readme/readmeEn.md\">English</a> |\n  <a href=\"./docs/readme/readmeJa.md\">日本語</a> |\n  <a href=\"./docs/readme/readmeRu.md\">Русский</a> |\n  <a href=\"./docs/readme/readmeVi.md\">Tiếng Việt</a> |\n  <a href=\"./docs/readme/readmeTh.md\">ไทย</a>\n  <br />\n  <a href=\"./docs/readme/readmeKo.md\">한국어</a> |\n  <a href=\"./docs/readme/readmeHi.md\">हिन्दी</a> |\n  <a href=\"./docs/readme/readmeId.md\">Bahasa Indonesia</a> |\n  <a href=\"./docs/readme/readmeMs.md\">Bahasa Melayu</a> |\n  <a href=\"./docs/readme/readmeFil.md\">Filipino</a> |\n  <a href=\"./docs/readme/readmeBn.md\">বাংলা</a> |\n  <a href=\"./docs/readme/readmeUr.md\">اردو</a>\n  <br />\n  <a href=\"./docs/readme/readmeTa.md\">தமிழ்</a> |\n  <a href=\"./docs/readme/readmeTe.md\">తెలుగు</a> |\n  <a href=\"./docs/readme/readmeMr.md\">मराठी</a> |\n  <a href=\"./docs/readme/readmePa.md\">ਪੰਜਾਬੀ</a> |\n  <a href=\"./docs/readme/readmeAr.md\">العربية</a> |\n  <a href=\"./docs/readme/readmeFa.md\">فارسی</a> |\n  <a href=\"./docs/readme/readmeTr.md\">Türkçe</a>\n</p>\n\n> 🌐 **支持 22 种界面语言** · [查看支持的语言](#languages)\n\n<div align=\"center\">\n\n<p align=\"center\">\n  <img src=\"./docs/images/logo.png\" alt=\"Toonflow Logo\" width=\"120\" height=\"120\" />\n</p>\n\n<h1 align=\"center\">Toonflow｜开源 AI 短剧、漫剧与视频创作平台</h1>\n\n<a href=\"https://git.io/typing-svg\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=FFFFFF&center=true&vCenter=true&width=600&lines=Toonflow;AI%E7%9F%AD%E5%89%A7%E5%B7%A5%E5%8E%82;%E8%AE%A9%E7%81%B5%E6%84%9F%E6%88%90%E4%B8%BA%E7%9C%8B%E5%BE%97%E8%A7%81%E7%9A%84%E6%95%85%E4%BA%8B\" />\n    <img src=\"https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=000000&center=true&vCenter=true&width=600&lines=Toonflow;AI%E7%9F%AD%E5%89%A7%E5%B7%A5%E5%8E%82;%E8%AE%A9%E7%81%B5%E6%84%9F%E6%88%90%E4%B8%BA%E7%9C%8B%E5%BE%97%E8%A7%81%E7%9A%84%E6%95%85%E4%BA%8B\" alt=\"T",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 27,
+    "batch": "batch_22",
+    "id": "youtube-agent-skill",
+    "name": "YouTube Agent Skill",
+    "source": "https://github.com/Jakeschincariol/youtube-agent-skill",
+    "author": "Jakeschincariol",
+    "stars": 7625,
+    "license": "MIT",
+    "primary_category": "youtube",
+    "categories": [
+      "youtube",
+      "agents",
+      "business"
+    ],
+    "tags": [
+      "youtube",
+      "thumbnails",
+      "titles",
+      "video-scripts",
+      "hooks",
+      "content-creation"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor"
+    ],
+    "current_description": "A collection of SKILL.md modules (yt-script and yt-package) built to assist YouTube workflows with hook formulas, title/thumbnail pairing lints, and structured video script generation.",
+    "current_what_it_does": "Guides AI agents through packaging a YouTube video (evaluating title and thumbnail alignment) and drafting retention-focused scripts with proven hook patterns.",
+    "current_best_for": [
+      "Structuring YouTube video hooks and retention scripts",
+      "Checking title and thumbnail concept alignment before filming",
+      "Building repeatable YouTube content pipelines with AI agents"
+    ],
+    "current_verdict": "PROMISING — focused, practical YouTube packaging and scripting skill; needs real-world testing on actual channel workflows to confirm output quality.",
+    "upstream_status": "ok",
+    "evidence_url": "https://raw.githubusercontent.com/Jakeschincariol/youtube-agent-skill/HEAD/README.md",
+    "readme_excerpt": "# The YouTube agent skill\n\nEleven Claude skills that run a YouTube channel. Free, MIT, no signup, no API key, nothing to\nconnect.\n\nOne of them writes your script off 21 hook formulas and scores the hook before you waste a take on\nit. One lints the title and the thumbnail as a single pairing, because writing them separately is\nwhy half of your click surface says the same thing twice. One reads your audience-retention export\nand tells you the exact second people left and what you were saying when they did. One turns a\ntranscript into an edit decision list. One finds the Shorts already hiding inside a long video. One\ngoes and finds what is working in your niche and ranks it by how far each video beat its own\nchannel, not by how big the channel is.\n\n**Nothing gets published until you do it.** These skills write. You upload.\n\n## Install\n\nPaste this into Claude:\n\n```\nhttps://github.com/Jakeschincariol/youtube-agent-skill\n\nInstall this skill, then confirm /yt-script works.\n```\n\nOr do it yourself, in Claude Code:\n\n```bash\ngit clone https://github.com/Jakeschincariol/youtube-agent-skill.git\ncp -r youtube-agent-skill/skills/yt-* ~/.claude/skills/\n```\n\nOr as a plugin:\n\n```\n/plugin marketplace add Jakeschincariol/youtube-agent-skill\n/plugin install youtube-agent\n```\n\nProject-local instead of global: copy the same folders into your repo's `.claude/skills/`. No Claude\nCode at all? Paste any single `SKILL.md` at the top of a chat and it runs as a mode. You lose the six\nPython tools, which is most of the point of `/yt-script`, `/yt-retention` and `/yt-edit`, but the\nrest works.\n\nThen spend ten minutes on [`templates/voice.md`](templates/voice.md). Copy it to\n`~/.claude/youtube/voice.md` and fill it in, or send Claude three of your own videos and say \"write\nmy voice.md from these\". Every skill reads that file. It matters more here than anywhere else,\nbecause you have to say the words out loud.\n\n## The eleven\n\n| command | what it does |\n| --- | --- |\n| `/yt-script` | One idea into a script. Five hooks off [21 formulas](skills/yt-script/hooks.json), scored, then the spoken script with the retention beats marked. |\n| `/yt-package` | Title and thumbnail as one pairing, linted for truncation, duplication and vagueness. |\n| `/yt-edit` | A transcript into an edit decision list: dead air, filler cues, retakes, with timecodes. |\n| `/yt-comment` | The comment section triaged into four piles, then replies in your voice. Says which one to pin. |\n| `/yt-plan` | A week that fits the hours you actually have. One anchor, one cheap one, three Shorts. |\n| `/yt-viral` | What is working in your niche, ranked by multiple over each channel's own median. |\n| `/yt-retention` | Your retention export read properly: hook leak, the cliffs, the slide, and what to change. |\n| `/yt-shorts` | The S",
+    "skill_md_excerpt": ""
+  },
+  {
+    "index": 28,
+    "batch": "batch_22",
+    "id": "spicy-api-skills",
+    "name": "Spicy API Skills",
+    "source": "https://mcpmarket.com/server/spicy-api-skills",
+    "author": "Wayfinity",
+    "stars": 5,
+    "license": "MIT",
+    "primary_category": "other",
+    "categories": [
+      "other",
+      "image-video",
+      "agents"
+    ],
+    "tags": [
+      "mcp",
+      "nsfw",
+      "image-generation",
+      "image-to-video",
+      "paid-api"
+    ],
+    "compatible_agents": [
+      "claude-code",
+      "codex",
+      "cursor"
+    ],
+    "current_description": "An MCP server and agent skill wrapper for SpicyAPI enabling programmatic uncensored (18+) image generation, image-to-video conversion, and chat generation.",
+    "current_what_it_does": "Exposes SpicyAPI model listing, cost quoting, and generation endpoints to coding assistants via MCP tools and skill instructions (Wayfinity/spicyapi-skills).",
+    "current_best_for": [
+      "Developers explicitly building 18+ / adult-oriented SpicyAPI integrations",
+      "Inspecting pay-per-use MCP cost-quoting tool patterns"
+    ],
+    "current_verdict": "NEUTRAL — narrow, adult-only paid API wrapper with minimal community adoption (5 stars on Wayfinity/spicyapi-skills); keep only if specifically targeting that API.",
+    "upstream_status": "ok_web",
+    "evidence_url": "https://mcpmarket.com/server/spicy-api-skills",
+    "readme_excerpt": "Spicy API Skills: Uncensored AI Image &amp; Video Generation (({protect:a})=>{function b(a){return new Promise((b,c)=>{if(document.querySelector(`script[src=\"${a}\"]`))return void b();let d=document.createElement(\"script\");d.src=a,d.async=!0,d.onload=()=>b(),d.onerror=a=>{console.error(\"Error loading script\",a),c(a)},document.head.appendChild(d)})}var c=class a{#a;#b;#c=0;constructor(){let{promise:b,resolve:c}=a.#d();this.#a=b,this.#b=c,this.#e(),window.addEventListener(\"online\",this.#f),window.addEventListener(\"visibilitychange\",this.#f)}getChallenge=async()=>(await this.#g(),await this.#a.then(a=>\"function\"==typeof a?a():a));#f=()=>{if(document.hidden)return;let{promise:b,resolve:c}=a.#d();this.#a=b,this.#b=c,window.V_C=[],window.V_C.push=c;let d=document.querySelector('script[src*=\"c.js\"]');d&&d.remove(),this.#c+=1};#e=()=>{if(window.V_C){let a=window.V_C.pop();a&&this.#b(a)}else window.V_C=[],window.V_C.push=this.#b};#g=()=>{let a=new URL(\"/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/a-4-a/c.js\",window.location.origin);return a.searchParams.set(\"i\",String(this.#c)),a.searchParams.set(\"v\",String(3)),a.searchParams.set(\"h\",window.location.host),b(a.pathname+a.search)};#h=()=>{window.V_C=void 0};static #d(){let a,b;return{promise:new Promise((c,d)=>{a=c,b=d}),resolve:a,reject:b}}},d=class a{#a=!1;#b;constructor(a){this.#b=a}get loaded(){return this.#a}load=async()=>{this.#a||await this.#f()};#c=()=>{if(typeof globalThis.window>\"u\")throw Error(\"KPSDK is not available in the server\");if(!window.KPSDK)throw Error(\"KPSDK is not loaded\");let b=this.#b.map(b=>{let c=a.#e(b.path);return{domain:c.host,path:c.pathname,method:b.method}});try{window.KPSDK.configure(b)}catch(a){console.error(\"Error configuring KPSDK...\",a)}};#f=async()=>{let a=this;ret",
+    "skill_md_excerpt": ""
+  }
+]
