@@ -278,7 +278,7 @@ export function ExplorePage() {
                 type="button"
                 onClick={() => toggleItem(selectedResourceTypes, setSelectedResourceTypes, rt)}
                 aria-pressed={active}
-                className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
+                className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-[background-color,border-color,color,transform] active:scale-95 ${
                   active
                     ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
                     : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
@@ -304,7 +304,7 @@ export function ExplorePage() {
                 type="button"
                 onClick={() => toggleItem(selectedWorkAreas, setSelectedWorkAreas, wa)}
                 aria-pressed={active}
-                className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
+                className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-[background-color,border-color,color,transform] active:scale-95 ${
                   active
                     ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
                     : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
@@ -385,7 +385,7 @@ export function ExplorePage() {
                 type="button"
                 onClick={() => toggleItem(selectedSecurity, setSelectedSecurity, sec)}
                 aria-pressed={active}
-                className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-[background-color,border-color,color,transform] active:scale-95 ${
                   active
                     ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
                     : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
@@ -462,7 +462,7 @@ export function ExplorePage() {
                 key={t.tag}
                 type="button"
                 onClick={() => toggleItem(selectedTags, setSelectedTags, t.tag)}
-                className={`rounded-md border px-2 py-0.5 font-mono text-[11px] transition-colors ${
+                className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] transition-[background-color,border-color,color,transform] active:scale-95 ${
                   active
                     ? 'border-blue-600 bg-blue-600 text-white dark:border-blue-500 dark:bg-blue-500 dark:text-white'
                     : 'border-zinc-200 bg-zinc-50 text-zinc-600 hover:bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
@@ -478,13 +478,13 @@ export function ExplorePage() {
   );
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 border-b border-zinc-200 pb-5 sm:flex-row sm:items-end sm:justify-between dark:border-zinc-800">
+    <div className="space-y-8">
+      <div className="flex flex-col gap-4 border-b border-zinc-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-zinc-800">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <h1 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50">
             Browse Skills
           </h1>
-          <p aria-live="polite" className="mt-1 text-[13px] text-zinc-500 dark:text-zinc-400">
+          <p aria-live="polite" className="mt-1.5 text-[14px] text-zinc-500 dark:text-zinc-400">
             Showing <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100">{totalResults.toLocaleString()}</span> of{' '}
             <span className="font-mono">{totalSkills.toLocaleString()}</span> curated skills
           </p>
@@ -494,7 +494,7 @@ export function ExplorePage() {
           <button
             type="button"
             onClick={() => setMobileFiltersOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 lg:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 transition-transform active:scale-95 lg:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             Filters
@@ -644,12 +644,29 @@ export function ExplorePage() {
           )}
 
           {loading && results.length === 0 ? (
-            <div className="surface-card rounded-2xl p-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
-              Loading skills from Cloudflare D1...
+            <div className="grid min-w-0 gap-6 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true" aria-label="Loading skills">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="h-64 animate-pulse rounded-2xl border border-zinc-200/80 bg-white/70 p-6 dark:border-white/10 dark:bg-zinc-900/50"
+                >
+                  <div className="h-5 w-2/3 rounded-md bg-zinc-200 dark:bg-zinc-800" />
+                  <div className="mt-2 h-3 w-1/4 rounded bg-zinc-200/70 dark:bg-zinc-800/70" />
+                  <div className="mt-4 flex gap-2">
+                    <div className="h-5 w-20 rounded-full bg-zinc-200/80 dark:bg-zinc-800/80" />
+                    <div className="h-5 w-16 rounded-full bg-zinc-200/80 dark:bg-zinc-800/80" />
+                  </div>
+                  <div className="mt-5 space-y-2">
+                    <div className="h-3.5 w-full rounded bg-zinc-200/70 dark:bg-zinc-800/70" />
+                    <div className="h-3.5 w-5/6 rounded bg-zinc-200/70 dark:bg-zinc-800/70" />
+                  </div>
+                </div>
+              ))}
             </div>
           ) : results.length > 0 ? (
             <>
               <div
+                key={`${view}-${selectedCategories.join(',')}-${selectedStatuses.join(',')}-${selectedAgents.join(',')}-${selectedResourceTypes.join(',')}-${selectedWorkAreas.join(',')}-${sort}-${query}`}
                 className={
                   view === 'grid'
                     ? 'grid min-w-0 gap-6 sm:grid-cols-2 xl:grid-cols-3'

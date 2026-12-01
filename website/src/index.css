@@ -21,7 +21,7 @@
     --accent-signal: #d97706;
     --accent-glow: rgba(37, 99, 235, 0.14);
     --hero-dot: rgba(17, 19, 24, 0.08);
-    --hero-radial: rgba(37, 99, 235, 0.09);
+    --hero-radial: rgba(37, 99, 235, 0.15);
     --card-shadow: rgba(17, 19, 24, 0.1);
     --card-glow: rgba(37, 99, 235, 0.18);
 
@@ -45,7 +45,7 @@
     --accent-signal: #f59e0b;
     --accent-glow: rgba(59, 130, 246, 0.22);
     --hero-dot: rgba(243, 245, 249, 0.07);
-    --hero-radial: rgba(59, 130, 246, 0.16);
+    --hero-radial: rgba(59, 130, 246, 0.25);
     --card-shadow: rgba(0, 0, 0, 0.6);
     --card-glow: rgba(59, 130, 246, 0.28);
 
@@ -108,10 +108,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .surface-card,
-  .surface-card:hover {
-    transition: none;
-    transform: none;
+  .surface-card {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 }
 
@@ -141,7 +139,7 @@
 
 .hero-ambient-glow {
   background: radial-gradient(circle, var(--hero-radial) 0%, transparent 70%);
-  animation: heroGlowDrift 10s ease-in-out infinite;
+  animation: heroGlowDrift 6s ease-in-out infinite;
 }
 
 .search-spotlight {
