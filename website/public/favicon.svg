@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
   <title>SkillAtlas</title>
-  <rect width="32" height="32" rx="7" fill="#0F172A"/>
-  <path d="M16 7.5L8.5 23.5M16 7.5L23.5 23.5M11 18.5H21" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="16" cy="7.5" r="2.8" fill="#2563EB"/>
-  <circle cx="8.5" cy="23.5" r="2.3" fill="#FFFFFF"/>
-  <circle cx="23.5" cy="23.5" r="2.3" fill="#FFFFFF"/>
+  <rect width="32" height="32" rx="8" fill="#0F172A"/>
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" stroke="#334155" stroke-opacity="0.75" stroke-width="1.5"/>
+  <path d="M16 4.75L24.5 13.25L16 27.25L7.5 13.25L16 4.75Z" stroke="#F8FAFC" stroke-width="1.65" stroke-linejoin="round"/>
+  <path d="M16 8.5L17.4 12.1L21 13.5L17.4 14.9L16 18.5L14.6 14.9L11 13.5L14.6 12.1L16 8.5Z" fill="#3B82F6"/>
+  <circle cx="16" cy="13.5" r="1.35" fill="#F59E0B"/>
 </svg>

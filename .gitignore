@@ -2,3 +2,6 @@ node_modules/
 website/node_modules/
 .wrangler/
 website/dist/
+website/tsconfig.tsbuildinfo
+.agents/
+db/backup-*.sql

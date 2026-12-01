@@ -3,31 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { BookOpen, Compass, Github, Menu, Moon, PlusCircle, Search, Sun, X } from 'lucide-react';
 import { REPO_GITHUB_URL } from '../lib/constants';
 import { fetchCatalogMeta } from '../lib/data';
-
-/** Crisp geometric Atlas Compass-Diamond mark for SkillAtlas (matches favicon.svg 1:1) */
-function SkillAtlasLogo({ className = 'h-7 w-7' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <rect width="32" height="32" rx="7" fill="#0F172A" />
-      <path
-        d="M16 7.5L8.5 23.5M16 7.5L23.5 23.5M11 18.5H21"
-        stroke="#FFFFFF"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="16" cy="7.5" r="2.8" fill="#2563EB" />
-      <circle cx="8.5" cy="23.5" r="2.3" fill="#FFFFFF" />
-      <circle cx="23.5" cy="23.5" r="2.3" fill="#FFFFFF" />
-    </svg>
-  );
-}
+import { SkillAtlasLogo } from './Logo';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [dark, setDark] = useState<boolean>(() => {
@@ -103,14 +79,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/95 backdrop-blur-sm dark:border-zinc-800 dark:bg-[#0a0b0e]/95">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-5 py-3.5 sm:px-8">
           <div className="flex min-w-0 items-center gap-4 lg:gap-6">
             <Link
               to="/"
               className="flex min-h-[44px] shrink-0 items-center gap-2.5 font-semibold tracking-tight text-zinc-900 dark:text-zinc-100"
             >
               <SkillAtlasLogo className="h-7 w-7 shrink-0" />
-              <span className="text-[15px] font-bold">SkillAtlas</span>
+              <span className="text-[16px] font-bold tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
+                SkillAtlas
+              </span>
             </Link>
 
             <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
@@ -326,16 +304,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
         )}
       </header>
 
-      <main id="main-content" className="mx-auto w-full min-w-0 max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:py-8">
+      <main id="main-content" className="mx-auto w-full min-w-0 max-w-[1400px] flex-1 px-5 py-8 sm:px-8 lg:py-12">
         {children}
       </main>
 
-      <footer className="border-t border-zinc-200 bg-white py-5 text-xs text-zinc-500 dark:border-zinc-800 dark:bg-[#0a0b0e] dark:text-zinc-400">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 px-4 sm:flex-row sm:items-center sm:px-6">
-          <p>
-            <span className="font-semibold text-zinc-800 dark:text-zinc-200">SkillAtlas</span>
-            {' '}— Curated AI Skills Index &amp; Evaluation Knowledge Base
-          </p>
+      <footer className="border-t border-zinc-200 bg-white py-6 text-xs text-zinc-500 dark:border-zinc-800 dark:bg-[#0a0b0e] dark:text-zinc-400">
+        <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-3 px-5 sm:flex-row sm:items-center sm:px-8">
+          <div className="flex items-center gap-2.5">
+            <SkillAtlasLogo className="h-6 w-6 shrink-0" />
+            <p>
+              <span className="font-semibold text-zinc-800 dark:text-zinc-200">SkillAtlas</span>
+              {' '}— Curated AI Skills Index &amp; Evaluation Knowledge Base
+            </p>
+          </div>
           <p className="font-mono">
             Press <kbd className="rounded border border-zinc-300 px-1 py-0.5 dark:border-zinc-700">/</kbd> or{' '}
             <kbd className="rounded border border-zinc-300 px-1 py-0.5 dark:border-zinc-700">Ctrl+K</kbd> to focus search

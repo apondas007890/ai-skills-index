@@ -15,7 +15,7 @@ export function StatusBadge({
   return (
     <span
       title={meta.description}
-      className={`inline-flex items-center rounded-md border font-medium ${sizeClass} ${meta.badgeClass}`}
+      className={`inline-flex items-center rounded-full border font-medium ${sizeClass} ${meta.badgeClass}`}
     >
       {meta.label}
     </span>
