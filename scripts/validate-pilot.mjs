@@ -30,7 +30,9 @@ const batch5Path = path.join(ROOT_DIR, 'data', 'remediation', 'batch-5.json');
 const batch5 = fs.existsSync(batch5Path) ? JSON.parse(fs.readFileSync(batch5Path, 'utf8')) : [];
 const batch6Path = path.join(ROOT_DIR, 'data', 'remediation', 'batch-6.json');
 const batch6 = fs.existsSync(batch6Path) ? JSON.parse(fs.readFileSync(batch6Path, 'utf8')) : [];
-const allRecords = [...sample20, ...pilot50, ...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6];
+const batch7Path = path.join(ROOT_DIR, 'data', 'remediation', 'batch-7.json');
+const batch7 = fs.existsSync(batch7Path) ? JSON.parse(fs.readFileSync(batch7Path, 'utf8')) : [];
+const allRecords = [...sample20, ...pilot50, ...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6, ...batch7];
 
 assert.equal(sample20.length, 20, 'Sample must have 20 records');
 assert.equal(pilot50.length, 50, 'Pilot must have 50 records');
@@ -51,6 +53,9 @@ if (fs.existsSync(batch5Path)) {
 }
 if (fs.existsSync(batch6Path)) {
   assert.equal(batch6.length, 50, 'Batch 6 must have 50 records');
+}
+if (fs.existsSync(batch7Path)) {
+  assert.equal(batch7.length, 50, 'Batch 7 must have 50 records');
 }
 
 for (const r of allRecords) {
@@ -94,4 +99,4 @@ for (const r of allRecords) {
   }
 }
 
-console.log(`Validated all ${allRecords.length} remediated records (20 sample + 50 pilot${batch1.length ? ` + ${batch1.length} batch-1` : ''}${batch2.length ? ` + ${batch2.length} batch-2` : ''}${batch3.length ? ` + ${batch3.length} batch-3` : ''}${batch4.length ? ` + ${batch4.length} batch-4` : ''}${batch5.length ? ` + ${batch5.length} batch-5` : ''}${batch6.length ? ` + ${batch6.length} batch-6` : ''}) successfully.`);
+console.log(`Validated all ${allRecords.length} remediated records (20 sample + 50 pilot${batch1.length ? ` + ${batch1.length} batch-1` : ''}${batch2.length ? ` + ${batch2.length} batch-2` : ''}${batch3.length ? ` + ${batch3.length} batch-3` : ''}${batch4.length ? ` + ${batch4.length} batch-4` : ''}${batch5.length ? ` + ${batch5.length} batch-5` : ''}${batch6.length ? ` + ${batch6.length} batch-6` : ''}${batch7.length ? ` + ${batch7.length} batch-7` : ''}) successfully.`);

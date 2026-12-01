@@ -186,7 +186,8 @@ d:\ai-skills-index\
 | **Catalogue Remediation Batch 4 (50 entries)** | `COMPLETED (STAGED)` | `50` additional non-remediated entries verified against upstream README/SKILL.md (`data/remediation/batch-4.json`, `24` flagged in `batch-4-uncertain.json`, SQL staged in `db/migrations/0007_remediation_batch_4.sql`). Breakdown: `Agent Skill` (`47`), `Directory` (`2`), `MCP Server` (`1`). Not applied to remote D1. |
 | **Catalogue Remediation Batch 5 (50 entries)** | `COMPLETED (STAGED)` | `50` additional non-remediated entries verified against upstream README/SKILL.md (`data/remediation/batch-5.json`, `19` flagged in `batch-5-uncertain.json`, SQL staged in `db/migrations/0008_remediation_batch_5.sql`). Breakdown: `Agent Skill` (`45`), `MCP Server` (`2`), `Directory` (`2`), `Agent Platform` (`1`). Not applied to remote D1. |
 | **Catalogue Remediation Batch 6 (50 entries)** | `COMPLETED (STAGED)` | `50` additional non-remediated entries verified against upstream README/SKILL.md (`data/remediation/batch-6.json`, `15` flagged in `batch-6-uncertain.json`, SQL staged in `db/migrations/0009_remediation_batch_6.sql`). Breakdown: `Agent Skill` (`46`), `Directory` (`2`), `MCP Server` (`1`), `Agent Platform` (`1`). Not applied to remote D1. |
-| **Remaining Catalogue Remediation (778 entries)** | `NOT STARTED` | Remaining remote D1 entries (`1,148 - 370` staged) still need batched upstream-backed remediation. |
+| **Catalogue Remediation Batch 7 (50 entries)** | `COMPLETED (STAGED)` | `50` additional non-remediated entries verified against upstream README/SKILL.md (`data/remediation/batch-7.json`, `17` flagged in `batch-7-uncertain.json`, SQL staged in `db/migrations/0010_remediation_batch_7.sql`). Breakdown: `Agent Skill` (`46`), `Agent Platform` (`2`), `Directory` (`1`), `MCP Server` (`1`). Not applied to remote D1. |
+| **Remaining Catalogue Remediation (728 entries)** | `NOT STARTED` | Remaining remote D1 entries (`1,148 - 420` staged) still need batched upstream-backed remediation. |
 | **Documentation Alignment (`README.md`, `CONTRIBUTING.md`, `AGENTS.md`)** | `COMPLETED` | Rewritten to match D1-first Cloudflare Worker architecture, React `18.3.1`, multi-type classification, and honest trust rules. |
 | **Legacy Root Scripts (`validate`, `build:index`, `security`)** | `NEEDS VERIFICATION` | Need verification against the D1-first architecture (since static `skills/*.md` files are no longer stored in GitHub). |
 
@@ -241,6 +242,20 @@ npx wrangler d1 execute skillatlas-db --remote --yes --file=db/migrations/0002_c
 npm run build
 npx wrangler deploy
 ```
+
+### Bulk Ingestion Pipeline (`5,000+` URLs)
+To process URL lists from `data/inbox/new-skills-5k.txt` safely without touching remote D1:
+```powershell
+# 1. Normalize URLs and deduplicate against remote D1 (/api/skills.json)
+node scripts/bulk-dedupe.mjs
+
+# 2. Fetch upstream metadata/README/SKILL.md, classify via classifyRecord, and stage SQL
+node scripts/bulk-fetch-classify.mjs
+
+# 3. Validate staged SQL (0011_bulk_ingest.sql) and record fields
+node scripts/validate-bulk.mjs
+```
+*(Note: `db/migrations/0011_bulk_ingest.sql` is staged locally and must not be applied to remote D1 without explicit approval.)*
 
 ---
 
