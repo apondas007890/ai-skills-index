@@ -12,11 +12,12 @@ This document was compiled by directly inspecting the workspace at `d:\ai-skills
 - **Database & Migrations:** [`db/schema.sql`](db/schema.sql), [`db/migrations/0002_classification.sql`](db/migrations/0002_classification.sql)
 - **Backend & Frontend Entry Points:** [`worker.js`](worker.js), [`website/src/App.tsx`](website/src/App.tsx), [`website/src/types/skill.ts`](website/src/types/skill.ts), [`website/src/lib/categories.ts`](website/src/lib/categories.ts)
 - **Scripts & Tests:** [`scripts/test-classification.mjs`](scripts/test-classification.mjs), [`scripts/test-local-d1.mjs`](scripts/test-local-d1.mjs), plus directory listings of `scripts/`, `website/src/`, `data/`, `inbox/`, `templates/`, `.agents/skills/`
-- **Git State (`git status --short` & `git log -n 8`):**
-  - Local `HEAD` is at `452e517` (1 commit ahead of `origin/main` at `d7eb7cb`).
-  - Live Cloudflare Worker deployment is at commit `bc265da` (Version ID `d69767d3-a795-43f8-9c01-2aef0f6d7bef`).
-  - **Uncommitted modified files:** `worker.js`, `website/src/components/SkillCard.tsx`, `website/src/lib/data.ts`, `website/src/pages/ExplorePage.tsx`, `website/src/pages/SkillDetailPage.tsx`, `website/src/types/skill.ts`.
-  - **Uncommitted untracked files/dirs:** `db/migrations/`, `scripts/audit-full-catalogue.mjs`, `scripts/test-classification.mjs`, `scripts/test-local-d1.mjs`, `.agents/skills/addyosmani-agent-skills/`, `.wrangler/`.
+- **Git State (`2026-12-02`):**
+  - **Active Remediation Worktree (`D:\ai-skills-index-remediation`):** Branch `feat/catalogue-remediation` based on `377debf` (pre-premium-UI overhaul). Primary worktree (`D:\ai-skills-index`, `feat/premium-ui-redesign`) preserved untouched.
+  - **Transferred & Hardened:** `0027`–`0030` (historical records), hardened `0031_repair_stale_fts_targeted.sql` (`616` unique IDs, `1,232` statements, `maxStmtBytes=694`, `totalBytes=501,038`), Batch 1A–1D scripts/tests, `worker.js`, `batch-12.json`, minimal `'Other'` filter in `ExplorePage.tsx`, and `docs/audit/*` (`db/pre-0027-snapshot.json` excluded).
+  - **Local Verification (`2026-12-02`, Wrangler `4.170.0`):** `test-github-sync.mjs`, `test-classification.mjs`, `validate-pilot.mjs`, `test-search.mjs`, all 5 hardened FTS cases, and backup parser + disposable DB recovery tests **PASSED** locally.
+  - **Production Status:** **NOT EXECUTED** (`skillatlas-db` still has `616` stale FTS rows + `1` duplicate `wshobson-agents`).
+  - **Next Approval Required:** Approve committing `feat/catalogue-remediation` and executing pre-migration `skills_fts` JSON backup + `0031_repair_stale_fts_targeted.sql` against `skillatlas-db`.
 
 ---
 

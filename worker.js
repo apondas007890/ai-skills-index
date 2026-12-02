@@ -150,7 +150,13 @@ function parseAgentCompatibility(rawPairs, fallbackAgents) {
 }
 
 function formatSkillRow(row, rawQuery = '') {
-  const compatibleAgents = row.agents ? String(row.agents).split(',').filter(Boolean) : [];
+  const fallbackAgents = row.agents ? String(row.agents).split(',').filter(Boolean) : [];
+  const agentCompatibility = parseAgentCompatibility(row.agent_pairs, fallbackAgents);
+  const compatibleAgents = row.agent_pairs
+    ? agentCompatibility
+        .filter((a) => a.relation !== 'not_applicable' && a.evidence !== 'not_applicable')
+        .map((a) => a.agent)
+    : fallbackAgents;
   const skill = {
     id: row.id,
     name: row.name,
@@ -281,7 +287,7 @@ async function querySkillsFromD1(env, reqUrl) {
     where.push(
       `EXISTS (SELECT 1 FROM skill_agents sa2 WHERE sa2.skill_id = s.id AND sa2.agent_name IN (${agents
         .map(() => '?')
-        .join(',')}))`
+        .join(',')}) AND sa2.relation_type != 'not_applicable' AND sa2.evidence_level != 'not_applicable')`
     );
     params.push(...agents);
   }

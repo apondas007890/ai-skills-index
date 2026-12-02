@@ -161,6 +161,27 @@ for (const r of allRecords) {
     assert.equal(hasNonEnglishProse(b), false, `${r.id}: non-English in best_for`);
   }
 
+  if (r.id === 'testdriverai-testdriverai') {
+    assert.equal(
+      r.best_for.some((b) => /^(Works with|Key topics):/i.test(b)),
+      false,
+      'testdriverai-testdriverai: stale Works with / Key topics prefix must not exist in best_for'
+    );
+    assert.equal(r.primary_resource_type, 'Library');
+    assert.deepEqual(r.resource_types, ['Library', 'CLI Tool', 'MCP Server', 'Agent Skill']);
+    assert.equal(r.usage_model, 'Use as a library');
+    assert.equal(r.primary_category, 'automation');
+    assert.deepEqual(
+      r.agent_compatibility.map((a) => ({ agent: a.agent, relation: a.relation, evidence: a.evidence })),
+      [
+        { agent: 'cursor', relation: 'connects_via_mcp', evidence: 'declared_by_author' },
+        { agent: 'claude-code', relation: 'runs_inside', evidence: 'declared_by_author' },
+        { agent: 'github-copilot', relation: 'connects_via_mcp', evidence: 'declared_by_author' },
+      ],
+      'testdriverai-testdriverai: must preserve cursor, claude-code, github-copilot without unverified codex'
+    );
+  }
+
   if (r.primary_resource_type === 'Directory' || r.primary_resource_type === 'Web Application') {
     assert.equal(
       r.agent_compatibility.some((a) => a.relation === 'runs_inside'),
