@@ -138,11 +138,37 @@ node scripts/test-classification.mjs
 # Trust label & search logic checks
 node scripts/test-search.mjs
 
+# Two-phase D1 search equivalence & edge-cache checks
+node scripts/test-search-equivalence.mjs
+
+# Canonical snapshot schema, SHA-256 & Scout sync checks
+node scripts/test-catalogue-snapshot.mjs
+
+# FTS backup validation & recovery SQL checks
+node scripts/test-fts-backup-recovery.mjs
+
 # Local D1 schema, migration, and 20-entry query test (requires Wrangler)
 node scripts/test-local-d1.mjs
 ```
 
-See [READFIRST.md](READFIRST.md) for full architecture, D1 schema/migration rules, and deployment checklists, and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
+---
+
+## Canonical Catalogue Snapshot & Scout Sync
+
+SkillAtlas D1 (`skillatlas-db`) is the single source of truth. To avoid hitting Cloudflare D1 free-tier read limits from CLI/agent discovery traffic, SkillAtlas exports a canonical versioned JSON snapshot at [data/catalogue/skills.json](data/catalogue/skills.json) (`skillatlas.catalogue.v1`, `4,541` skills) and syncs an identical copy to [SkillAtlas Scout](https://github.com/apondas007890/skillatlas-scout):
+
+```bash
+# 1. Export regular D1 tables once (skips FTS5 virtual table) & sync to Scout
+node scripts/sync-scout-snapshot.mjs --export-remote
+
+# Or regenerate from an existing D1 SQL export and sync to Scout
+node scripts/sync-scout-snapshot.mjs --from-sql .wrangler/backups/skillatlas-db-export.sql
+
+# Validate the canonical snapshot standalone
+node scripts/validate-catalogue-snapshot.mjs data/catalogue/skills.json
+```
+
+See [docs/catalogue-snapshot-and-sync.md](docs/catalogue-snapshot-and-sync.md) for the full snapshot schema, sync verification, and edge-caching architecture. See [READFIRST.md](READFIRST.md) for D1 schema/migration rules and deployment checklists, and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
 
 ---
 
