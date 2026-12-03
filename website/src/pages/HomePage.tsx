@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowRight, Bot, Search, SlidersHorizontal, Star, X } from 'lucide-react';
 import {
   defaultCategories,
@@ -203,16 +204,32 @@ export function HomePage() {
             <span>skillatlas</span>
           </div>
 
-          <h1 className="mt-4 min-w-0 break-words text-3xl font-bold leading-[1.1] tracking-tight text-zinc-950 sm:text-5xl dark:text-zinc-50">
+          <motion.h1
+            initial={{ opacity: 0, y: -18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ type: 'spring', stiffness: 100, damping: 16 }}
+            className="mt-4 min-w-0 break-words text-3xl font-bold leading-[1.1] tracking-tight text-zinc-950 sm:text-5xl dark:text-zinc-50"
+          >
             Find AI skills you can actually trust.
-          </h1>
+          </motion.h1>
 
-          <p className="animate-fade-up animate-delay-1 mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ type: 'spring', stiffness: 100, damping: 18, delay: 0.08 }}
+            className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400"
+          >
             Browse {totalSkills ? totalSkills.toLocaleString() : 'curated'} indexed agent skills, MCP servers, and workflows backed by hands-on testing and repository signals.
-          </p>
+          </motion.p>
 
           {/* Prominent Centered Search Bar */}
-          <form onSubmit={handleSubmit} className="search-spotlight animate-fade-up animate-delay-2 relative mx-auto mt-6 max-w-2xl rounded-xl transition-shadow">
+          <motion.form
+            onSubmit={handleSubmit}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ type: 'spring', stiffness: 100, damping: 16, delay: 0.15 }}
+            className="search-spotlight relative mx-auto mt-6 max-w-2xl rounded-xl transition-shadow"
+          >
             <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400 dark:text-zinc-500" />
             <input
               type="search"
@@ -228,7 +245,7 @@ export function HomePage() {
             >
               Search
             </button>
-          </form>
+          </motion.form>
 
           {/* Search Suggestions */}
           {!query.trim() && (
@@ -438,13 +455,22 @@ export function HomePage() {
               setQuickCat('all');
               setVisibleCount(12);
             }}
-            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`relative inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
               quickCat === 'all'
-                ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
+                ? 'border-transparent text-white dark:text-zinc-900'
                 : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800'
             }`}
           >
-            All Categories ({meta ? totalSkills : '…'})
+            {quickCat === 'all' && (
+              <motion.span
+                layoutId="home-category-pill"
+                transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                className="absolute inset-0 rounded-lg bg-zinc-900 dark:bg-zinc-100"
+              />
+            )}
+            <span className="relative z-10 flex items-center gap-1.5">
+              All Categories ({meta ? totalSkills : '…'})
+            </span>
           </button>
           {categories
             .filter((c) => c.count > 0)
@@ -456,15 +482,24 @@ export function HomePage() {
                   setQuickCat(cat.id === quickCat ? 'all' : cat.id);
                   setVisibleCount(12);
                 }}
-                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`relative inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   quickCat === cat.id
-                    ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
+                    ? 'border-transparent text-white dark:text-zinc-900'
                     : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800'
                 }`}
               >
-                <CategoryIcon name={cat.icon} className="h-3.5 w-3.5 opacity-80" />
-                {cat.name}
-                <span className="font-mono opacity-60">{cat.count}</span>
+                {quickCat === cat.id && (
+                  <motion.span
+                    layoutId="home-category-pill"
+                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                    className="absolute inset-0 rounded-lg bg-zinc-900 dark:bg-zinc-100"
+                  />
+                )}
+                <span className="relative z-10 flex items-center gap-1.5">
+                  <CategoryIcon name={cat.icon} className="h-3.5 w-3.5 opacity-80" />
+                  {cat.name}
+                  <span className="font-mono opacity-60">{cat.count}</span>
+                </span>
               </button>
             ))}
         </div>
@@ -491,14 +526,23 @@ export function HomePage() {
                   setActiveTab(tab.id);
                   setVisibleCount(36);
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                   activeTab === tab.id
-                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
+                    ? 'text-white dark:text-zinc-900'
                     : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
                 }`}
               >
-                {tab.icon}
-                {tab.label}
+                {activeTab === tab.id && (
+                  <motion.span
+                    layoutId="home-shelf-tab-pill"
+                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                    className="absolute inset-0 rounded-lg bg-zinc-900 dark:bg-zinc-100"
+                  />
+                )}
+                <span className="relative z-10 flex items-center gap-1.5">
+                  {tab.icon}
+                  {tab.label}
+                </span>
               </button>
             ))}
           </div>
@@ -519,8 +563,24 @@ export function HomePage() {
         </div>
 
         {shelfLoading && shelfSkills.length === 0 ? (
-          <div className="surface-card rounded-2xl p-10 text-center text-sm text-zinc-500 dark:text-zinc-400">
-            Loading skills from Cloudflare D1...
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading skills">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div
+                key={i}
+                className="h-64 animate-pulse rounded-2xl border border-zinc-200/80 bg-white/70 p-6 dark:border-white/10 dark:bg-zinc-900/50"
+              >
+                <div className="h-5 w-2/3 rounded-md bg-zinc-200 dark:bg-zinc-800" />
+                <div className="mt-2 h-3 w-1/4 rounded bg-zinc-200/70 dark:bg-zinc-800/70" />
+                <div className="mt-4 flex gap-2">
+                  <div className="h-5 w-20 rounded-full bg-zinc-200/80 dark:bg-zinc-800/80" />
+                  <div className="h-5 w-16 rounded-full bg-zinc-200/80 dark:bg-zinc-800/80" />
+                </div>
+                <div className="mt-5 space-y-2">
+                  <div className="h-3.5 w-full rounded bg-zinc-200/70 dark:bg-zinc-800/70" />
+                  <div className="h-3.5 w-5/6 rounded bg-zinc-200/70 dark:bg-zinc-800/70" />
+                </div>
+              </div>
+            ))}
           </div>
         ) : shelfSkills.length > 0 ? (
           <>

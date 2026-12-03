@@ -12,11 +12,11 @@ This document was compiled by directly inspecting the workspace at `d:\ai-skills
 - **Database & Migrations:** [`db/schema.sql`](db/schema.sql), [`db/migrations/0002_classification.sql`](db/migrations/0002_classification.sql)
 - **Backend & Frontend Entry Points:** [`worker.js`](worker.js), [`website/src/App.tsx`](website/src/App.tsx), [`website/src/types/skill.ts`](website/src/types/skill.ts), [`website/src/lib/categories.ts`](website/src/lib/categories.ts)
 - **Scripts & Tests:** [`scripts/test-classification.mjs`](scripts/test-classification.mjs), [`scripts/test-local-d1.mjs`](scripts/test-local-d1.mjs), plus directory listings of `scripts/`, `website/src/`, `data/`, `inbox/`, `templates/`, `.agents/skills/`
-- **Git State (`git status --short` & `git log -n 8`):**
-  - Local `HEAD` is at `452e517` (1 commit ahead of `origin/main` at `d7eb7cb`).
-  - Live Cloudflare Worker deployment is at commit `bc265da` (Version ID `d69767d3-a795-43f8-9c01-2aef0f6d7bef`).
-  - **Uncommitted modified files:** `worker.js`, `website/src/components/SkillCard.tsx`, `website/src/lib/data.ts`, `website/src/pages/ExplorePage.tsx`, `website/src/pages/SkillDetailPage.tsx`, `website/src/types/skill.ts`.
-  - **Uncommitted untracked files/dirs:** `db/migrations/`, `scripts/audit-full-catalogue.mjs`, `scripts/test-classification.mjs`, `scripts/test-local-d1.mjs`, `.agents/skills/addyosmani-agent-skills/`, `.wrangler/`.
+- **Git & Production State (`2026-12-03`):**
+  - **Canonical Repository (`D:\ai-skills-index`):** Branch `feat/premium-ui-redesign` (integrated `feat/catalogue-remediation`, `0027`–`0031`, Batch 1A–1D scripts/tests, FTS backup/recovery tools, two-phase D1 search optimization + edge caching in `worker.js`, `test-search-equivalence.mjs`, and canonical snapshot `data/catalogue/skills.json` + Scout sync scripts). Temporary worktrees (`ai-skills-index-remediation`, `ai-skills-index-deploy`) removed after integration.
+  - **Production Migration `0031_repair_stale_fts_targeted.sql`:** **EXECUTED AND VERIFIED** against `skillatlas-db` (`616` stale FTS IDs and `wshobson-agents` duplicate repaired; pre-0031 FTS backup and 10 recovery SQL chunks preserved in `.wrangler/backups/`).
+  - **Production Worker:** Version `0309f921-52d3-4f5f-aff7-64259dbc87fb` (from `9ac2a8f`) deployed at `https://skillatlas.apondas007890.workers.dev`. Note: local `worker.js` also includes the `not_applicable` agent-compatibility filter not yet re-deployed.
+  - **Scout Sync:** Canonical snapshot `data/catalogue/skills.json` (`skillatlas.catalogue.v1`, `4,541` skills) is synced to `D:\skillatlas-scout\data\catalogue\skills.json` with matching SHA-256 so Scout runs offline without querying D1.
 
 ---
 
@@ -99,6 +99,7 @@ flowchart TD
 | **Build Tool** | Vite (`@vitejs/plugin-react`) | `^6.0.5` (`^4.3.4`) | [`website/package.json`](website/package.json) |
 | **Styling** | Tailwind CSS (`@tailwindcss/vite`) | `^4.1.0` (`^4.0.0`) | [`website/package.json`](website/package.json) |
 | **Icons** | Lucide React | `^0.468.0` | [`website/package.json`](website/package.json) |
+| **Motion** | Framer Motion | Installed in `website/package.json` | [`website/package.json`](website/package.json) |
 | **Fonts** | Inter, Space Grotesk, JetBrains Mono | Defined in CSS `--font-*` tokens | [`website/src/index.css`](website/src/index.css) |
 | **Edge Runtime** | Cloudflare Worker (`skillatlas`) | `compatibility_date: "2026-11-27"` | [`wrangler.jsonc`](wrangler.jsonc) |
 | **Database** | Cloudflare D1 (`skillatlas-db`) | SQLite + FTS5 (`porter unicode61`), binding `DB` | [`wrangler.jsonc`](wrangler.jsonc), [`db/schema.sql`](db/schema.sql) |
@@ -204,6 +205,7 @@ d:\ai-skills-index\
 | **Catalogue Remediation Batch 22 (28 entries)** | `COMPLETED` | Final `28` non-remediated entries verified against upstream README/SKILL.md (`data/remediation/batch-22.json`, `13` flagged in `batch-22-uncertain.json`, SQL in `db/migrations/0026_remediation_batch_22.sql`). Breakdown: `Agent Skill` (`25`), `Agent Platform` (`2`), `MCP Server` (`1`). |
 | **Original 1,148 Catalogue Remediation** | `100% COMPLETE` | All `1,148 / 1,148` original catalogue entries (`70` pilot + Batches `1–22`) are remediated and validated (`validate-pilot.mjs`). |
 | **Phase 33–35: Premium Hallmark Overhaul (`feat/premium-ui-redesign`)** | `COMPLETED (LOCAL)` | Designed **Atlas Spark** SVG logo (`website/src/components/Logo.tsx`) in header & footer + matching `website/public/favicon.svg?v=3`, widened container (`max-w-[1400px]`) and Explore sidebar (`p-6`, `gap-8 lg:gap-10`), increased `SkillCard.tsx` breathing room (`p-6`, `leading-[1.65]`, reduced badge clutter), added `.bg-hero-atlas` + `.hero-ambient-glow`, staggered card entrance animations, `hover:-translate-y-1 hover:shadow-xl` card lift, `active:scale-95` button micro-interactions, and full Hallmark Floor compliance. Built & verified locally; not deployed. |
+| **Phase 36: High-Fidelity Motion & Interactions (`feat/premium-ui-redesign`)** | `COMPLETED (LOCAL)` | Installed `framer-motion` in `website/`, added spring hero entrance (`HomePage.tsx`), `0.05s` staggered card cascade (`SkillCard.tsx` + `ExplorePage.tsx` filter-keyed grid), `whileHover` (`y: -8, scale: 1.01`) + glowing borders/shadow (`hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)]`), amplified `.hero-ambient-glow` (`0.15` light / `0.25` dark, `6s` loop), `layoutId` sliding active pills for tabs & category filters, and refined `prefers-reduced-motion` guardrail. Built & verified locally; not deployed. |
 | **Documentation Alignment (`README.md`, `CONTRIBUTING.md`, `AGENTS.md`)** | `COMPLETED` | Rewritten to match D1-first Cloudflare Worker architecture, React `18.3.1`, multi-type classification, and honest trust rules. |
 | **Legacy Root Scripts (`validate`, `build:index`, `security`)** | `NEEDS VERIFICATION` | Need verification against the D1-first architecture (since static `skills/*.md` files are no longer stored in GitHub). |
 

@@ -1,4 +1,46 @@
 const SITE_ORIGIN = 'https://skillatlas.apondas007890.workers.dev';
+const CACHE_VERSION = 'v1';
+
+function buildEdgeCacheKey(reqUrl, cacheVersion = CACHE_VERSION) {
+  const cacheUrl = new URL(reqUrl.toString());
+  cacheUrl.searchParams.set('__cv', cacheVersion);
+  return new Request(cacheUrl.toString(), { method: 'GET' });
+}
+
+async function withEdgeCache(request, reqUrl, ctx, env, ttlSeconds, swrSeconds, handler) {
+  const cache = env?.EDGE_CACHE || (typeof caches !== 'undefined' ? caches.default : null);
+  const cacheVersion = env?.CACHE_VERSION || CACHE_VERSION;
+  const cacheKey = cache ? buildEdgeCacheKey(reqUrl, cacheVersion) : null;
+
+  if (cache && cacheKey && request.method === 'GET') {
+    const cached = await cache.match(cacheKey);
+    if (cached) {
+      return new Response(cached.body, cached);
+    }
+  }
+
+  const res = await handler();
+  if (res.status === 200) {
+    const headers = new Headers(res.headers);
+    headers.set('Cache-Control', `public, max-age=${ttlSeconds}, stale-while-revalidate=${swrSeconds}`);
+    const cacheable = new Response(res.body, {
+      status: res.status,
+      statusText: res.statusText,
+      headers,
+    });
+    if (cache && cacheKey && request.method === 'GET') {
+      const putPromise = cache.put(cacheKey, cacheable.clone());
+      if (ctx && typeof ctx.waitUntil === 'function') {
+        ctx.waitUntil(putPromise);
+      } else {
+        await putPromise;
+      }
+    }
+    return cacheable;
+  }
+
+  return res;
+}
 
 const CATEGORY_IDS = [
   'coding',
@@ -150,7 +192,13 @@ function parseAgentCompatibility(rawPairs, fallbackAgents) {
 }
 
 function formatSkillRow(row, rawQuery = '') {
-  const compatibleAgents = row.agents ? String(row.agents).split(',').filter(Boolean) : [];
+  const fallbackAgents = row.agents ? String(row.agents).split(',').filter(Boolean) : [];
+  const agentCompatibility = parseAgentCompatibility(row.agent_pairs, fallbackAgents);
+  const compatibleAgents = row.agent_pairs
+    ? agentCompatibility
+        .filter((a) => a.relation !== 'not_applicable' && a.evidence !== 'not_applicable')
+        .map((a) => a.agent)
+    : fallbackAgents;
   const skill = {
     id: row.id,
     name: row.name,
@@ -250,7 +298,8 @@ async function querySkillsFromD1(env, reqUrl) {
 
   const ftsQuery = rawQuery.length >= 2 ? buildFtsQuery(rawQuery) : '';
   if (ftsQuery) {
-    cteSql = 'WITH fts AS MATERIALIZED (SELECT id, bm25(skills_fts) AS fts_rank FROM skills_fts WHERE skills_fts MATCH ?) ';
+    cteSql =
+      'WITH fts AS MATERIALIZED (SELECT id, bm25(skills_fts) AS fts_rank FROM skills_fts WHERE skills_fts MATCH ?) ';
     joinFts = 'JOIN fts ON fts.id = s.id';
     params.push(ftsQuery);
   } else if (rawQuery) {
@@ -281,7 +330,7 @@ async function querySkillsFromD1(env, reqUrl) {
     where.push(
       `EXISTS (SELECT 1 FROM skill_agents sa2 WHERE sa2.skill_id = s.id AND sa2.agent_name IN (${agents
         .map(() => '?')
-        .join(',')}))`
+        .join(',')}) AND sa2.relation_type != 'not_applicable' AND sa2.evidence_level != 'not_applicable')`
     );
     params.push(...agents);
   }
@@ -312,42 +361,64 @@ async function querySkillsFromD1(env, reqUrl) {
 
   const whereSql = where.length > 0 ? `WHERE ${where.join(' AND ')}` : '';
 
-  let orderSql = 's.quality DESC, COALESCE(r.stars, 0) DESC';
+  let phase1OrderSql = 's.quality DESC, COALESCE(r.stars, 0) DESC';
+  let outerOrderSql = 's.quality DESC, COALESCE(r.stars, 0) DESC';
   switch (sort) {
     case 'relevance':
-      orderSql = ftsQuery ? 'MIN(fts.fts_rank) ASC, s.quality DESC' : 's.quality DESC, COALESCE(r.stars, 0) DESC';
+      phase1OrderSql = ftsQuery ? 'MIN(fts.fts_rank) ASC, s.quality DESC' : 's.quality DESC, COALESCE(r.stars, 0) DESC';
+      outerOrderSql = ftsQuery ? 'p.fts_rank ASC, s.quality DESC' : 's.quality DESC, COALESCE(r.stars, 0) DESC';
       break;
     case 'stars':
-      orderSql = 'COALESCE(r.stars, -1) DESC, s.quality DESC';
+      phase1OrderSql = 'COALESCE(r.stars, -1) DESC, s.quality DESC';
+      outerOrderSql = phase1OrderSql;
       break;
     case 'added':
-      orderSql = 's.added DESC, s.quality DESC';
+      phase1OrderSql = 's.added DESC, s.quality DESC';
+      outerOrderSql = phase1OrderSql;
       break;
     case 'reviewed':
-      orderSql = 's.last_reviewed DESC, s.quality DESC';
+      phase1OrderSql = 's.last_reviewed DESC, s.quality DESC';
+      outerOrderSql = phase1OrderSql;
       break;
     case 'name':
-      orderSql = 's.name COLLATE NOCASE ASC';
+      phase1OrderSql = 's.name COLLATE NOCASE ASC';
+      outerOrderSql = phase1OrderSql;
       break;
     case 'name_desc':
-      orderSql = 's.name COLLATE NOCASE DESC';
+      phase1OrderSql = 's.name COLLATE NOCASE DESC';
+      outerOrderSql = phase1OrderSql;
       break;
     default:
-      orderSql = 's.quality DESC, COALESCE(r.stars, 0) DESC';
+      phase1OrderSql = 's.quality DESC, COALESCE(r.stars, 0) DESC';
+      outerOrderSql = phase1OrderSql;
       break;
   }
 
+  // Keep COUNT(DISTINCT s.id) when fts CTE is joined; COUNT(*) is proven equivalent when !ftsQuery (s.id is PK, r.id is PK)
+  const countExpr = ftsQuery ? 'COUNT(DISTINCT s.id)' : 'COUNT(*)';
   const countSql = `
     ${cteSql}
-    SELECT COUNT(DISTINCT s.id) AS total
+    SELECT ${countExpr} AS total
     FROM skills s
     JOIN repositories r ON r.id = s.repo_id
     ${joinFts}
     ${whereSql}
   `;
 
+  const pagedSelectCols = ftsQuery ? 's.id AS id, MIN(fts.fts_rank) AS fts_rank' : 's.id AS id';
+  const pagedGroupBy = ftsQuery ? 'GROUP BY s.id' : '';
+  const pagedCtePrefix = cteSql ? `${cteSql}, ` : 'WITH ';
   const dataSql = `
-    ${cteSql}
+    ${pagedCtePrefix}paged AS (
+      SELECT ${pagedSelectCols}
+      FROM skills s
+      JOIN repositories r ON r.id = s.repo_id
+      ${joinFts}
+      ${whereSql}
+      ${pagedGroupBy}
+      ORDER BY ${phase1OrderSql}
+      LIMIT ? OFFSET ?
+    )
     SELECT
       s.*,
       r.url AS repo_url,
@@ -358,14 +429,12 @@ async function querySkillsFromD1(env, reqUrl) {
       r.last_pushed AS last_pushed,
       GROUP_CONCAT(DISTINCT sa.agent_name) AS agents,
       GROUP_CONCAT(sa.agent_name || '::' || sa.evidence_level || '::' || sa.relation_type, '||') AS agent_pairs
-    FROM skills s
+    FROM paged p
+    JOIN skills s ON s.id = p.id
     JOIN repositories r ON r.id = s.repo_id
     LEFT JOIN skill_agents sa ON sa.skill_id = s.id
-    ${joinFts}
-    ${whereSql}
     GROUP BY s.id
-    ORDER BY ${orderSql}
-    LIMIT ? OFFSET ?
+    ORDER BY ${outerOrderSql}
   `;
 
   const [countRow, dataRes] = await Promise.all([
@@ -397,7 +466,7 @@ function withApiCors(response) {
   });
 }
 
-async function handleRoute(request, env, reqUrl) {
+async function handleRoute(request, env, reqUrl, ctx) {
 
     // Dynamic sitemap.xml from D1
     if (reqUrl.pathname === '/sitemap.xml' && request.method === 'GET' && env.DB) {
@@ -457,55 +526,54 @@ async function handleRoute(request, env, reqUrl) {
       if (!env.DB) {
         return Response.json({ ok: false, error: 'D1 database binding (DB) is not configured.' }, { status: 503 });
       }
-      try {
-        const [{ results: skillRows }, { results: agentRows }] = await Promise.all([
-          env.DB.prepare('SELECT primary_category, categories, tags FROM skills').all(),
-          env.DB.prepare('SELECT DISTINCT agent_name FROM skill_agents ORDER BY agent_name ASC').all(),
-        ]);
+      return withEdgeCache(request, reqUrl, ctx, env, 600, 600, async () => {
+        try {
+          const [{ results: skillRows }, { results: agentRows }] = await Promise.all([
+            env.DB.prepare('SELECT primary_category, categories, tags FROM skills').all(),
+            env.DB.prepare('SELECT DISTINCT agent_name FROM skill_agents ORDER BY agent_name ASC').all(),
+          ]);
 
-        const primaryCounts = new Map();
-        const catCounts = new Map();
-        const tagCounts = new Map();
+          const primaryCounts = new Map();
+          const catCounts = new Map();
+          const tagCounts = new Map();
 
-        for (const row of skillRows) {
-          primaryCounts.set(row.primary_category, (primaryCounts.get(row.primary_category) || 0) + 1);
-          for (const cat of safeParseJson(row.categories, [])) {
-            catCounts.set(cat, (catCounts.get(cat) || 0) + 1);
+          for (const row of skillRows) {
+            primaryCounts.set(row.primary_category, (primaryCounts.get(row.primary_category) || 0) + 1);
+            for (const cat of safeParseJson(row.categories, [])) {
+              catCounts.set(cat, (catCounts.get(cat) || 0) + 1);
+            }
+            for (const tag of safeParseJson(row.tags, [])) {
+              tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+            }
           }
-          for (const tag of safeParseJson(row.tags, [])) {
-            tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+
+          const categoryCounts = {};
+          for (const id of CATEGORY_IDS) {
+            categoryCounts[id] = {
+              count: catCounts.get(id) || 0,
+              primary_count: primaryCounts.get(id) || 0,
+            };
           }
-        }
 
-        const categoryCounts = {};
-        for (const id of CATEGORY_IDS) {
-          categoryCounts[id] = {
-            count: catCounts.get(id) || 0,
-            primary_count: primaryCounts.get(id) || 0,
-          };
-        }
+          const tags = Array.from(tagCounts.entries())
+            .map(([tag, count]) => ({ tag, count }))
+            .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
+            .slice(0, 80);
 
-        const tags = Array.from(tagCounts.entries())
-          .map(([tag, count]) => ({ tag, count }))
-          .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
-          .slice(0, 80);
-
-        return Response.json(
-          {
+          return Response.json({
             ok: true,
             totalSkills: skillRows.length,
             categoryCounts,
             agents: agentRows.map((r) => r.agent_name),
             tags,
-          },
-          { headers: { 'Cache-Control': 'public, max-age=120' } }
-        );
-      } catch (err) {
-        return Response.json(
-          { ok: false, error: err instanceof Error ? err.message : 'Failed to load metadata.' },
-          { status: 500 }
-        );
-      }
+          });
+        } catch (err) {
+          return Response.json(
+            { ok: false, error: err instanceof Error ? err.message : 'Failed to load metadata.' },
+            { status: 500 }
+          );
+        }
+      });
     }
 
     // Check duplicate URL for /submit
@@ -585,20 +653,22 @@ async function handleRoute(request, env, reqUrl) {
         );
       }
 
-      try {
-        const { total, skills } = await querySkillsFromD1(env, reqUrl);
-        return Response.json({
-          ok: true,
-          total,
-          count: skills.length,
-          skills,
-        });
-      } catch (err) {
-        return Response.json(
-          { ok: false, error: err instanceof Error ? err.message : 'D1 query failed.' },
-          { status: 500 }
-        );
-      }
+      return withEdgeCache(request, reqUrl, ctx, env, 120, 300, async () => {
+        try {
+          const { total, skills } = await querySkillsFromD1(env, reqUrl);
+          return Response.json({
+            ok: true,
+            total,
+            count: skills.length,
+            skills,
+          });
+        } catch (err) {
+          return Response.json(
+            { ok: false, error: err instanceof Error ? err.message : 'D1 query failed.' },
+            { status: 500 }
+          );
+        }
+      });
     }
 
     if (reqUrl.pathname.startsWith('/api/skills/') && request.method === 'GET') {
@@ -614,9 +684,10 @@ async function handleRoute(request, env, reqUrl) {
         return Response.json({ ok: false, error: 'Missing skill id.' }, { status: 400 });
       }
 
-      try {
-        const row = await env.DB.prepare(
-          `
+      return withEdgeCache(request, reqUrl, ctx, env, 120, 300, async () => {
+        try {
+          const row = await env.DB.prepare(
+            `
           SELECT
             s.*,
             r.url AS repo_url,
@@ -633,17 +704,25 @@ async function handleRoute(request, env, reqUrl) {
           WHERE s.id = ?
           GROUP BY s.id
           `
-        )
-          .bind(id)
-          .first();
+          )
+            .bind(id)
+            .first();
 
-        if (!row) {
-          return Response.json({ ok: false, error: 'Skill not found.' }, { status: 404 });
-        }
+          if (!row) {
+            return Response.json({ ok: false, error: 'Skill not found.' }, { status: 404 });
+          }
 
-        const skill = formatSkillRow(row);
-        const { results: relatedRows } = await env.DB.prepare(
-          `
+          const skill = formatSkillRow(row);
+          const { results: relatedRows } = await env.DB.prepare(
+            `
+          WITH paged AS (
+            SELECT s.id
+            FROM skills s
+            JOIN repositories r ON r.id = s.repo_id
+            WHERE s.primary_category = ? AND s.id != ?
+            ORDER BY s.quality DESC, COALESCE(r.stars, 0) DESC
+            LIMIT 3
+          )
           SELECT
             s.*,
             r.url AS repo_url,
@@ -654,17 +733,16 @@ async function handleRoute(request, env, reqUrl) {
             r.last_pushed AS last_pushed,
             GROUP_CONCAT(DISTINCT sa.agent_name) AS agents,
             GROUP_CONCAT(sa.agent_name || '::' || sa.evidence_level || '::' || sa.relation_type, '||') AS agent_pairs
-          FROM skills s
+          FROM paged p
+          JOIN skills s ON s.id = p.id
           JOIN repositories r ON r.id = s.repo_id
           LEFT JOIN skill_agents sa ON sa.skill_id = s.id
-          WHERE s.primary_category = ? AND s.id != ?
           GROUP BY s.id
           ORDER BY s.quality DESC, COALESCE(r.stars, 0) DESC
-          LIMIT 3
           `
-        )
-          .bind(row.primary_category, id)
-          .all();
+          )
+            .bind(row.primary_category, id)
+            .all();
 
         const CATEGORY_NAMES = {
           coding: 'Coding & Development',
@@ -706,12 +784,13 @@ async function handleRoute(request, env, reqUrl) {
           skill,
           related,
         });
-      } catch (err) {
-        return Response.json(
-          { ok: false, error: err instanceof Error ? err.message : 'D1 query failed.' },
-          { status: 500 }
-        );
-      }
+        } catch (err) {
+          return Response.json(
+            { ok: false, error: err instanceof Error ? err.message : 'D1 query failed.' },
+            { status: 500 }
+          );
+        }
+      });
     }
 
     if (reqUrl.pathname === '/api/submit' && request.method === 'POST') {
@@ -843,16 +922,23 @@ async function handleRoute(request, env, reqUrl) {
     return env.ASSETS.fetch(request);
 }
 
+export {
+  CACHE_VERSION,
+  buildEdgeCacheKey,
+  querySkillsFromD1,
+  formatSkillRow,
+};
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const reqUrl = new URL(request.url);
     if (reqUrl.pathname.startsWith('/api/')) {
       if (request.method === 'OPTIONS') {
         return new Response(null, { status: 204, headers: API_CORS_HEADERS });
       }
-      const res = await handleRoute(request, env, reqUrl);
+      const res = await handleRoute(request, env, reqUrl, ctx);
       return withApiCors(res);
     }
-    return handleRoute(request, env, reqUrl);
+    return handleRoute(request, env, reqUrl, ctx);
   },
 };

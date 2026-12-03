@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowUpRight, Bookmark, ChevronRight, GitCompareArrows, Star } from 'lucide-react';
 import type { Skill } from '../types/skill';
 import { STATUS_META } from '../lib/constants';
@@ -33,13 +34,16 @@ export function SkillCard({
   const { isFavorite, toggleFavorite } = useFavorites();
   const comparing = isComparing(skill.id);
   const saved = isFavorite(skill.id);
-  const animStyle = index > 0 ? { animationDelay: `${Math.min(index, 8) * 45}ms` } : undefined;
+  const staggerDelay = Math.min(index, 12) * 0.05;
 
   if (view === 'list') {
     return (
-      <article
-        style={animStyle}
-        className={`animate-fade-up surface-card group min-w-0 flex flex-col gap-4 rounded-2xl border border-zinc-200/80 border-t-2 ${statusMeta.borderAccentClass} bg-white/85 p-6 backdrop-blur-md transition-[border-color,box-shadow,transform,background-color] duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-2xl dark:border-white/10 dark:bg-zinc-900/75 dark:hover:border-white/20 sm:flex-row sm:items-center sm:justify-between`}
+      <motion.article
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, delay: staggerDelay, ease: [0.16, 1, 0.3, 1] }}
+        whileHover={{ y: -8, scale: 1.01, transition: { type: 'spring', stiffness: 320, damping: 24 } }}
+        className={`surface-card group min-w-0 flex flex-col gap-4 rounded-2xl border border-zinc-200/80 border-t-2 ${statusMeta.borderAccentClass} bg-white/85 p-6 backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-300 hover:-translate-y-2 hover:scale-[1.01] hover:border-black/20 hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:border-white/10 dark:bg-zinc-900/75 dark:hover:border-white/30 sm:flex-row sm:items-center sm:justify-between`}
       >
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
@@ -91,14 +95,17 @@ export function SkillCard({
             <ChevronRight className="h-3.5 w-3.5" />
           </Link>
         </div>
-      </article>
+      </motion.article>
     );
   }
 
   return (
-    <article
-      style={animStyle}
-      className={`animate-fade-up surface-card group min-w-0 flex h-full flex-col justify-between rounded-2xl border border-zinc-200/80 border-t-2 ${statusMeta.borderAccentClass} overflow-hidden bg-white/85 backdrop-blur-md transition-[border-color,box-shadow,transform,background-color] duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-2xl dark:border-white/10 dark:bg-zinc-900/75 dark:hover:border-white/20`}
+    <motion.article
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay: staggerDelay, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -8, scale: 1.01, transition: { type: 'spring', stiffness: 320, damping: 24 } }}
+      className={`surface-card group min-w-0 flex h-full flex-col justify-between rounded-2xl border border-zinc-200/80 border-t-2 ${statusMeta.borderAccentClass} overflow-hidden bg-white/85 backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-300 hover:-translate-y-2 hover:scale-[1.01] hover:border-black/20 hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:border-white/10 dark:bg-zinc-900/75 dark:hover:border-white/30`}
     >
       <div className="min-w-0 p-6">
         <div className="flex items-start justify-between gap-2">
@@ -260,6 +267,6 @@ export function SkillCard({
           </div>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

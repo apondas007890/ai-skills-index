@@ -935,41 +935,61 @@
     "batch": "batch_12",
     "id": "testdriverai-testdriverai",
     "name": "Testdriverai",
-    "primary_category": "agents",
-    "primary_resource_type": "Agent Skill",
+    "primary_category": "automation",
+    "primary_resource_type": "Library",
     "resource_types": [
+      "Library",
+      "CLI Tool",
+      "MCP Server",
       "Agent Skill"
     ],
-    "primary_capability": "Agent workflow skills",
+    "primary_capability": "JavaScript SDK & Vitest testing plugin",
     "work_areas": [
-      "Frontend",
-      "UI/UX Design",
-      "Backend",
       "Testing",
-      "Documentation"
+      "Frontend"
     ],
     "environments": [
+      "Local development environment",
+      "Terminal",
+      "MCP-compatible client",
       "AI coding agent"
     ],
     "access_methods": [
-      "Agent skill repository",
-      "Source repository"
+      "Package registry",
+      "Source repository",
+      "MCP server source",
+      "Agent skill repository"
     ],
-    "usage_model": "Installable in an AI agent",
-    "clean_description": "Computer-Use SDK for E2E QA Testing",
-    "what_it_does": "Computer-Use SDK for E2E QA Testing The TestDriver SDK is a JS plugin for vitest that makes it easy to spawn ephemeral devices and use vision-based LLMs to construct detemanistic and reliable tests. 🚀 Quick Start • 📖 Documentation • 💻 Examples • 📖 Pricing • 💬 Discord • 🌐 Website Why TestDriver? Don't ship bugs because flows are too hard to test.",
+    "usage_model": "Use as a library",
+    "clean_description": "A JavaScript SDK and Vitest plugin for end-to-end testing. It runs tests in hosted or self-hosted environments and uses vision-based AI to interact with applications and verify results.",
+    "what_it_does": "TestDriver is a JavaScript SDK for end-to-end testing with Vitest. It launches applications in ephemeral environments, uses vision-based AI to interact with them, and checks application behavior. It supports web apps, desktop apps, and browser or VS Code extensions.",
     "best_for": [
-      "Works with: claude-code, codex",
-      "Key topics: agent, agent-skills, agentic-coding, ai, ai-agent"
+      "Automating E2E QA tests for third-party web apps, desktop apps, and VS Code or Chrome extensions using vision-based LLMs.",
+      "Running Vitest Chrome browser E2E tests in ephemeral cloud sandboxes with video replay."
     ],
     "limitations": [
-      "Not sufficiently documented."
+      "Requirement: Node.js >= 20.19",
+      "Requirement: Vitest >= 4.0.0",
+      "Requirement: TestDriver account",
+      "Requirement: TD_API_KEY",
+      "Limitation: Hosted TestDriver cloud sandbox or supported AWS EC2 self-hosted infrastructure is required.",
+      "Limitation: Not a purely local offline testing solution."
     ],
     "verdict": "Evaluated from upstream repository signals (342 stars, Unknown license) and https://raw.githubusercontent.com/testdriverai/testdriverai/HEAD/README.md. Not independently hands-on tested.",
     "agent_compatibility": [
       {
         "agent": "cursor",
-        "relation": "unknown",
+        "relation": "connects_via_mcp",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "claude-code",
+        "relation": "runs_inside",
+        "evidence": "declared_by_author"
+      },
+      {
+        "agent": "github-copilot",
+        "relation": "connects_via_mcp",
         "evidence": "declared_by_author"
       }
     ],
