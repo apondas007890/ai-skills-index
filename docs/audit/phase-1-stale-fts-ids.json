@@ -1,0 +1,4324 @@
+{
+  "generatedAt": "2026-12-02",
+  "duplicateFtsIds": [
+    {
+      "id": "wshobson-agents",
+      "count": 2
+    }
+  ],
+  "totalStaleCount": 616,
+  "staleRecords": [
+    {
+      "id": "aiscientists-dev-academic-humanizer",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "gabberflast-prose-revision-skill-ht-anthony-lee-zhang",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "internet-court-internet-court-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "kgraph57-mckinsey-style-visualization-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "komako-workshop-digital-oracle",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "leoyeai-openclaw-marketing-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "linklyai-best-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "mhfed-vn-law-check",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "rebelytics-peec-ai-mcp",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "resciencelab-opc-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "agiwhitelist-auteur",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "alvinunreal-lazyskills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "anti-slop-ui",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "bybit-exchange-svg-diagram",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "denissergeevitch-agents-best-practices",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "gabberflast-academic-pptx-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "hubeiqiao-apple-bento-grid",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "ilindaniel-impeccable-lite",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "johell1ns-browser-search",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "leoyeai-agent-master-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "light0305-light-ui-ux",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "manavmishra-zeroslop",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "mankidev-antialgorithm",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "odradekai-harness-engineering-guide",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "skydashnet-material-design-3-ui-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "wholiver-swiftui-design-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "yucezerey-turkish-anti-ai-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "abubakrchan-product-launch-motion",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "affitor-affiliate-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "airsuphq-factory-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "brenoepics-video-to-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "gitroomhq-postiz-agent",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "hubeiqiao-og-video-preview",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "imxv-pretty-mermaid-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "liangdabiao-ecom-details-image",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "mankidev-codixel",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "moskoo-xxg-portrait-rebuild-light",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "sergebulaev-instagram-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "sergebulaev-linkedin-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "talsiach-take-one",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "tejashmakwana-motionmaxxing",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "wu-haotian34-2dimg2motion",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "ybuild-ai-ai-game-art-pipeline-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "0x0funky-agent-game-forge",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "0x0funky-agent-sprite-forge",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "0xsline-short-drama",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "88lin-computer-repair-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "a5c-ai-babysitter",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "aannoo-hcom",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "aaravkashyap12-advise-project-approach",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "abdelstark-awesome-typesafe-jev",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "aboudjem-solidity-style-guide",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "activeing123-mcptoon",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "addyosmani-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "aden-hive-hive",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "adithya-s-k-manim-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "aelfproject-aelf-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "agenmod-immortal-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "agenmod-okr-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "agent-ecosystem-skill-validator",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "agentdock-agentdock",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "agentii-ai-docmeld",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "agentplugins-agent-plugins-spec",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "agentskills-agentskills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "agentsope-skillalchemy",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "agentsope-smartbuy-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "agentworkforce-relay",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "agentworkforce-trajectories",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ai-builder-club-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ai45lab-agentdog",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "aicodeking-leanrea",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "aicodeking-pandacode",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "aigorahub-elves",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "aipexstudio-aipex",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "airsuphq-machine-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "alchaincyf-nuwa-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "alephaitech-doubaoworkguide",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "alephaitech-workbuddyguide",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "alphagbm-investment-masters",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "alvinunreal-oh-my-opencode-slim",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "amal-david-awesome-jev",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "amal-david-pagecast",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "amazingang-old-coder",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "amazingang-skilldb",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "amelnagdy-delegate-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "amelnagdy-guard-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "amplifthq-openmeld",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "antfu-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "antonbabenko-terraform-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "antongulin-coolify-paperclip-deployer",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "antopolskiy-kanban-md",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "antvis-mcp-server-chart",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "apify-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "apiotrowski-afk-commercial-legal-pl",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "appautomaton-document-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "appautomaton-latex-arxiv-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ar9av-obsidian-wiki",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "arpahls-skillware",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "atlanai-atlan-plugins",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "atomicstrata-llm-wiki-compiler",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "avdlee-swift-concurrency-agent-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "avdlee-swiftui-agent-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "avivsinai-agent-message-queue",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "avivsinai-langfuse-mcp",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "awslabs-aidlc-workflows",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ayi-ai-ayi-nonviolent-communication",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ayi-ai-nie-grassroots-logic",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ayushrajsinghparihar-apple-human-interface-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "azhi-ss-cursorcli2api",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "backnotprop-pstack",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "backtrue-budget-review-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "bagelhole-devops-security-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "baidu-netdisk-bdpan-storage",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "baidu-netdisk-mcp",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "basecamp-basecamp-cli",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "basecamp-hey-cli",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "bevibing-socrates-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "bevibing-tutor-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "bino5150-lumina",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "biotender-max-drugui",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "blackbelttechnology-pi-agent-dashboard",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "blader-napkin",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "bonigarcia-context-engineering",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "bookleme-bookleme",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "boringmarketer-meta-ads-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "bowenliang123-markdown-exporter",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "boyang-hu-website-rebuild-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "bruc3van-agent-skills-guard",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "bruc3van-bruce-drawio",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "btsouth-toolport",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "bubbuild-bub-walkman",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "bubbuild-bub",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "butterbase-ai-butterbase-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "caru-ini-stack-diagram",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "cathrynlavery-openclaw-ops",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "caylent-tufte-data-viz",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "chengyi-ai-cy-carousel-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "chrichuang218-codex-plugin-repair-windows-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "cisco-ai-defense-skill-scanner",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "citrolabs-ego-lite",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "cloudai-x-claude-workflow-v2",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "cloudai-x-threejs-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "cloudflare-cloudflare-os",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "cloudflare-security-audit-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "coco-research-coco",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "code-and-sorts-awesome-copilot-agents",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "codeaholicguy-ai-devkit",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "codealive-ai-ai-driven-development",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "codelytv-agent-harness",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "coldteadotai-abide",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "coldteadotai-agent-sync",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "composiohq-awesome-claude-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "computerlovetech-agr",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "coralogix-canopy",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "coralogix-cx-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "corespeed-io-zypher-agent",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "cotal-ai-cotal",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "creminiai-skillpack",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ctxrs-ctx",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "dabingfy-dot-solo-to-team-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "dagoste-squadra",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "daleseo-korean-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "danium-lateral-thinking",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "danjdewhurst-hcloud-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "darkrishabh-agent-skills-eval",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "datopian-portaljs",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "davila7-aixp",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "davila7-claude-code-templates",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "dceoy-speckit-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "deusyu-translate-book",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "djfksjd-patent-search-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "dmmulroy-cloudflare-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "dmmulroy-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "doccker-cc-use-exp",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "docker-mcp-gateway",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "dojocodinglabs-hacienda-cr",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "dongshuyan-compass-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "dotnet-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "dougtrajano-pydantic-ai-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "dunhkpcc-claude-guardian",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "duyunzhoudyz-dyz-med-paper-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "dynatrace-dynatrace-for-ai",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "earthtojake-remotehost-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "earthtojake-step-parts",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "eatmoreduck-skillmanager",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "eclipse-theia-theia-ide",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "eclipse-theia-theia",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ecnu-icalk-autoskill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ecnu-icalk-ell-stulife",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "eigent-ai-toolathlon-gym",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ekar-is-okf-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "el4cteo-fast-anything",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "epoko77-ai-korean-bill-debate-mcp",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "epsilon617-codex-academic-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "erkamyaman-rust-anything",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "eugeniughelbur-doceo",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "evalstate-fast-agent",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "evalstate-mcp-hfspace",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "everyinc-charlie-cfo-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "everyinc-proof-sdk",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "evo-hq-autoresearch-novelty-bench-scaffold",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "evol-ai-skillcompass",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "evolsb-claude-legal-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "eyadkelleh-apple-foundation-models-claude-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "eyadkelleh-awesome-skills-security",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "fadewalk-serenity-stock-choke",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "fanzr-arch-numerologist-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "feimacode-copilot-alternatives",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "fengzhenfei-carrel",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "first-fluke-oh-my-agent",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "fluxcd-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "forgecad-forgecad-public-kit",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "forward-future-loopy",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "forward-future-relay",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "foryourhealth111-pixel-vibe-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "francyjglisboa-agent-skills-platform",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "francyjglisboa-us-crop-monitor-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "gamedev-skills-awesome-gamedev-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ganyuanran-aegis",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "gentleman-programming-gentle-ai",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ghostsecurity-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "github-awesome-copilot",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "glebis-claude-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "gokapso-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "gokapso-whatsapp-support-agent",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "gokayfem-shader-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "golbin-agents-md",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "goldziher-ai-rulez",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "google-elephant-goldfish-model",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "google-health-api-google-health-cli",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "google-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "gosuda-dalgona",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "gosuda-portal-tunnel",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "gotalab-cc-sdd",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "gotalab-skillport",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "goul4rt-lgpd-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "goul4rt-mcp-discord",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "guangshu100-bidmaster-pro",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "guangshu100-wellhealth",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "hanzohanzhe-grandet",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "haorantang97-labart",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "haorantang97-personal-ontology",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "hazenix-ai-dev-interview-simulator",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "hesreallyhim-a-list-of-claude-code-agents",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "hesreallyhim-awesome-claude-code",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "himself65-auth-spec",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "hqhq1025-skill-optimizer",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "htdt-godogen",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "hyhmrright-brooks-lint",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "hyperb1iss-unifly",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "iblinkq-project-cairn",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ilindaniel-ponytail-lite",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "impertio-studio-frappe-claude-skill-package",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "index-login-mobilere-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "innei-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "internscience-agents-a1",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "itsmostafa-aws-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jabrena-plinth",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jackyst0-awesome-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jakeschincariol-day-trader-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jakeschincariol-replica-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jal-co-agent-plugin-sdk",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jal-co-pi-skills-sh",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jangviktor-web-likeskill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jangviktor-web-nihaixia",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jaypokale-chisle",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jdrhyne-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jdubois-dr-jskill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jeremylongshore-tons-of-skills-marketplace",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jetbrains-thinkrail",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jfarcand-mirroir-mcp",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jfarcand-mirroir-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jhljx-recsys-industrial-book",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jiabaobei-skills-constitution",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jimliu-baoyu-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jimmysadek-strategic-partner",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jmagly-aiwg",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jnmetacode-agency-agents-zh",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jnmetacode-superpowers-zh",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "johell1ns-drinks-sommelier",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "johnpapa-ai-ready",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "joonghyun-lee-frieren-oh-my-antigravity",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "journione-ai-journione-planning-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "jsonbored-awesome-claude",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "juneyaooo-nihaisha-nishi-tcm",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "k-dense-ai-claude-scientific-writer",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kalarislabs-skill-doctor",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kangarooking-cangjie-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kangarooking-kangarooking-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "karanjot786-agent-skills-cli",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kazupon-gunshi",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kewang0622-kaogong-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kharmanskyi-open-steps",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kimlawtech-korean-certified-mail",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kimlawtech-korean-contracts",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kingcharleslzy-ai-claude-code-deepseek-3p-parity-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kingselyjoe-awesome-legal-dsh",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kitlangton-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kkkkhazix-khazix-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kklimuk-docx-cli",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "komako-workshop-stringers",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "krillinai-aigateway",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kubesphere-kubesphere",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kukemc-bili-cli",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kwalus-canopy",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kyure-a-agent-skills-nix",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kyure-a-mcp-svakom-samneo",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "kyy-logs-code-review-gate-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "l0ng-ai-papr",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "lackeyjb-playwright-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "langfuse-langfuse",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "langfuse-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "laolaoshiren-claude-code-skills-zh",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "larashero3-dotcom-lieflat-charts",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "larashero3-dotcom-lieflat-less-ai-tone",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "lawve-ai-awesome-legal-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "lc044-trailsnap",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "lennney-stop-that-shit",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "leon-drq-openagentskill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "leonardomso-rust-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "leopiney-linus-torvalds-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "li-evan-bloomtutor",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "light0305-light-science",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ling-stack-org-ling-stack",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "linzzzzzz-zhuzi-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "llm-xiaoye-cc-connect-obsidian-knowledge-import",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "lornshrimp-lorn-openagenticai",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "lovisdotio-skills-fal-ai",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "luochang212-skill-zoo",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "magnus919-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "magnus919-hermes-council",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "majiayu000-claude-skill-registry",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "margelo-react-native-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "marketcalls-vectorbt-backtesting-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "marktechpost-ai-media-inc-ai-guides-reports",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "marvae-douban-cli",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "mattgierhart-prd-driven-context-engineering",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "mattnowdev-thinking-partner",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "maxritter-qualitylayer",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "membranedev-application-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "mememeow-studio-mememeow",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "memtensor-memos",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "meta-quest-agentic-tools",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "meta-quest-unity-mcp-extensions",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "metadist-synaplan-desktop",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "metaevo-ai-meta-context-engineering",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "metalbear-co-mirrord",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "metalbear-co-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "mex-memory-mex",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "miaoqichuan-mqc-female-lawyer-brandcast",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "miaoqichuan-new-litigation-visualization",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "michael-denyer-agent-formal-verify",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "michael-denyer-pstack-claude",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "michaelshimeles-rstack",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "microsoftdocs-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "miint-sunny-nai5-prompting",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "milady-ai-milady",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "minara-ai-minara-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "mindscale-noah-mindmemos",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "minimax-ai-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "minorun365-agent-book",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "minorun365-minorun-marp-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "misaka-mikoto-tech-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "mliu98-awesome-human-distillation",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "mmalmi-hashtree",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "mmalmi-nostr-vpn",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "modulestf-modulestf",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "mohitagw15856-pm-claude-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "momozi1996-awesome-ai-persona-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "morganlinton-beautifulrust",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "morluto-awesome-reverse-engineering",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "morluto-rea",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "moshuying-pitchcraft",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "muxuuu-goal-writer",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "mvschwarz-openrig-world",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "mvschwarz-openrig",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "mxyhi-always-on-memory-agent",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "mxyhi-ok-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "nagi-ovo-dsh-find-plugins",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "nagi-studio-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "nano-muse-nanomuse",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "naodeng-awesome-qa-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "neeeophytee-finding-unknowns-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "nicholasspisak-excalidraw",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "nicholasspisak-openclaw-prime-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "nishant-tiwari24-skills-for-hackathon",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "noobnooc-agent",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "nucliweb-webperf-debugging-devtools-mcp",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "nucliweb-webperf-snippets",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "nurettincoban-ai-prd-workflow",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "nuwa-skills-awesome-nuwa",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "nuwa-skills-montessori-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "odevio-odevio-cli",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "odradekai-bundles-forge",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "off-grid-ai-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ohad6k-emulo",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "oldcircle-holmes-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "oliver-zehentleitner-keep-the-why",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "omagents-omagents",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "op7418-humanizer-zh",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "openaccountants-claude-code-plugin",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "openaccountants-openaccountants",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "openclaw-clawhub",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "openqa-cn-codexqa",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "openqa-cn-jev-browser",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "openqodex-openqodex",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "opensensenova-sensenova-roborsi",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "optim-agent-optim-agent",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "osovv-grace-marketplace",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "othmanadi-planning-with-files",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "owainlewis-blueprint",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "pablonax-ultracode-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "paperclipai-clipmart",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "paperclipai-paperclip",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "partme-ai-full-stack-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "patch-gg-cloud-blender-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "pbakaus-agent-reviews",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "pc-style-skill-view",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "pc-style-x-md",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "pedrohcgs-claude-code-my-workflow",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "pedrohcgs-claude-mini",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "petrkindlmann-qa-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "pinvou-pinvou-agent",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "plannotator-effective-html",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "plmbr-nbi-ai-agent-example",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "plmbr-notebook-intelligence",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "pluviobyte-rnskill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "pramoddutta-aitesterblueprint4x",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "pramoddutta-qaskills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "pranshuchittora-simvyn",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "prekuter-dryforge",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "pseudo-longinus-quant-buddy-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "pskoett-pskoett-ai-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "pskoett-self-improving-agent",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "qcri-codebadger",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "qdrant-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "quailyquaily-aqua",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "qufei1993-skills-hub",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "railly-agentfiles",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "read2017-jianghushuo-oral-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "realzillionx-inspireskill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "rebelytics-one-skill-to-rule-them-all",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "refly-ai-refly-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "refly-ai-refly",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "reinamaccredy-maestro",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "reticlehq-reticle",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "rollingsirius-tradegit",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "romainsimon-paperasse",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "romainsimon-skills-for-decision-making",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "rorkai-app-store-connect-cli-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "russellenvy-three-man-team",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "sahir619-fable-method",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "samber-cc-skills-golang",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "samber-cc-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "santosomar-ai-agents-for-cybersecurity",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "santosomar-mitre-attack-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "saurabhkumar8112-cyclomatic-complexity-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "scasella-codex-gpt-pro",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "scrapecreators-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "seb1n-awesome-ai-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "sepehr071-iran-mcp",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "serejaris-telegram-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "shaom-svg-hand-drawn-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "shenli-distributed-system-testing",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "shenysun-skills-manager",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "shinpr-ai-coding-project-boilerplate",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "shinpr-mcp-local-rag",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "shinyobjectz-raea-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "shizhilya-yuan",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "shouldnotappearcalm-a-share-mcp",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "sivaprasadreddy-sdd-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "sivaprasadreddy-sivalabs-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "skilld-dev-skilld",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "skilld-dev-vue-ecosystem-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "skillmatic-ai-awesome-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "skrun-dev-skrun",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "skydoves-compose-performance-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "sloemo01-diorama",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "sloemo01-hermes-skills-bundle",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "socialpranker-deepdive",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "softaworks-agent-toolkit",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "softaworks-agent-trail",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "software-mansion-argent",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "sparkofspike-brain4agent",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "specstoryai-getspecstory",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "specstoryai-specflow",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "spielewoy-autoprompt-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "superagents-lab-xcode27-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "superior-trade-superior-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "suyuan2022-bilibili-subtitle-fetcher-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "suyuan2022-suyuan-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "svd-ai-lab-sim-cli",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "swaylq-master-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "sweetcornna-mathodology",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "swiftlysingh-excalidraw-cli",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "swotatmk-fuck-u-code-mcp",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "swotatmk-infinite-creation",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "tabooharmony-roblox-brain",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "taishi-i-awesome-chatgpt-repositories",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "taishi-i-awesome-japanese-nlp-resources",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "tanviet12-vbsec",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "tarantulacorrect-github-copilot-app",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "technomadcode-ai-product-development-toolkit",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "telagod-pi-agent-colony",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "tencent-browserskill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "tencentcloudbase-cloudbase-ai-toolkit",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "tencentmusic-modus",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "tencentmusic-qqmusic-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "thelunarcompany-lunar",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "theplannerivan-planners-form",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "theplannerivan-sparkling",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "thevibeworks-awesome-pi-agent",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "thevibeworks-claude-code-docs",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "thinkinaixyz-go-mcp",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "threerocks-hand-drawn-styles",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "tianfuzhibuyuci-readme-visual-kit",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "tigerless-labs-autoharness",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "titanwings-distilly",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "titanwings-ex-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "tjboudreaux-cc-thinking-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "tmchow-agent-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "tobihagemann-turbo",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "topconstableinlet67-github-copilot-app",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "topoteretes-cognee",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "toppatronweave-github-copilot-app",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "tourmind-com-tourmind-booking-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "trackersnailgrip-github-copilot-app",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "trailofbits-skills-curated",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "trapbladesmith-github-copilot-app",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "trapkrostride-github-copilot-app",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "trina-app-trina-ax-cp",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "trina-app-trina-ax",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "tsonglew-adhd-md",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "tsonglew-dutis",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "turquoiseconsultant-github-copilot-app",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "undefined-ui-explain-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "undefined-ui-second-brain-os",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "utopai-research-pai-code",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "uucz-moyu",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "uvwt-agentdock",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "uvwt-nexusdock",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "uxpilot-ai-user-interview-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "vaibhavarora14-job-application-agent",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "varnan-tech-meta-ads-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "vast-ai-pyworker",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "vikashloomba-copilot-mcp",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "vikashloomba-mcp-server-playwright",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "virgiliojr94-book-to-skill-use-cases",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "virgiliojr94-book-to-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "vishalsachdev-canvas-mcp",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "visionforge-ou-foreman",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "vistyy-nopus",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "vladimir-human-ru-marketplace-mcp",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "voltagent-awesome-openclaw-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "vueuse-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "vuk97-forward-implementation-first",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "w8123-enterpriseagentframework",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "waynesutton-builder-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "wellwelwel-lagune",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "wellwelwel-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "wenziai-wenzi-xiaohongshu-workflow",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "wesammustafa-claude-code-quest",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "wesammustafa-opencode-primer",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "wheelry-deep-skill-finder",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "win4r-museai-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "withqwerty-football-docs",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "withqwerty-nutmeg",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "workersio-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "wp-a-nature-academic-search",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "wuyoscar-internal-safety-collapse",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "xiaomoboy-pi-bluebook",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "xixu-me-apds",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "xixu-me-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "xr843-master-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "yan-labs-serenity-aleabitoreddit",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "yaoapp-yao",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "yaojingang-yao-meta-skill",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ycc-lover-research-starter-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "yibie-jev-engineering-zh",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "yibie-skills-manager",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "yikart-aitoearn-mcp-server-deprecated",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "yikart-aitoearn",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "yizhiyanhua-ai-skills-updater",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ystemsrx-sql-to-er",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "ythx-101-x-tweet-fetcher",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "yuezhiai-jonex-wiki",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "zanwei-skiller",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "zgcagi-zgcm-1",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "zhen-bo-smell-check",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "zhixiangluo-10xproductivity",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "zhouwei713-luobo-ppt",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "zjunlp-skillnet",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "zxkane-aws-skills",
+      "name_diff": 0,
+      "desc_diff": 0,
+      "what_diff": 1,
+      "tags_diff": 0
+    },
+    {
+      "id": "0xpili-simplified-technical-english",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "blader-humanizer",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "dodaios-ste80-humanizer",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "dpro-at-tel-agent",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "flop-labs-technocore-chat",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "othmanadi-plandeck",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "pablonax-premortem-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "ayushrajsinghparihar-weaponized-curiosity",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "brycewang-stanford-auto-empirical-research-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "foryourhealth111-pixel-research-innovation-explorer",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "muxuuu-serenity-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "wholiver-math-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "pashov-skills",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "tripleyak-skillforge",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "frontend-slides",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "loki-mode",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "seomator-seo-audit",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "claude-d3js-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "geo-optimizer",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "beautiful-prose",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "ghostpaw-affinity",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "pypict-skill",
+      "name_diff": 0,
+      "desc_diff": 1,
+      "what_diff": 0,
+      "tags_diff": 0
+    },
+    {
+      "id": "wshobson-agents",
+      "name_diff": 1,
+      "desc_diff": 1,
+      "what_diff": 1,
+      "tags_diff": 1
+    }
+  ]
+}

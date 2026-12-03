@@ -36,6 +36,7 @@ const RESOURCE_TYPE_OPTIONS = [
   'IDE Extension',
   'Agent Platform',
   'Directory',
+  'Other',
 ];
 
 const WORK_AREA_OPTIONS = [
