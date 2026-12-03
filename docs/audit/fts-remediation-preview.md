@@ -62,7 +62,7 @@ WHERE rowid NOT IN (
 | **D1 Write Volume** | `~1,233` FTS row ops (`616` inserts + `617` deletes) | `~9,083` FTS row ops (`4,541` inserts + `4,542` deletes) |
 | **Data-Loss Risk** | Low (insert-first keeps newest row even if `DELETE` fails) | Low (same insert-first + `MAX(rowid)` pattern) |
 | **Failure / Retry** | Idempotent per-ID; safe to retry | Idempotent across full table; safe to retry |
-| **Recommendation** | **Hardened & Selected for Phase 2 (`db/migrations/0031_repair_stale_fts_targeted.sql`)** (`616` unique IDs, `1,232` statements, `maxStmtBytes=694`, `totalBytes=501,038`; **local 5-case FTS + backup recovery tests PASSED**; **Production status: NOT EXECUTED**) | **Recommended once after Batches 4–6** to guarantee full-table parity |
+| **Recommendation** | **Hardened & Selected for Phase 2 (`db/migrations/0031_repair_stale_fts_targeted.sql`)** (`616` unique IDs, `1,232` statements, `maxStmtBytes=694`, `totalBytes=501,038`; **Production status: EXECUTED AND VERIFIED**, pre-0031 backup preserved in `.wrangler/backups/skills-fts-pre-0031.json`) | **Recommended once after Batches 4–6** to guarantee full-table parity |
 
 ---
 

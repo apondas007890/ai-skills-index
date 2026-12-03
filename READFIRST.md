@@ -12,12 +12,11 @@ This document was compiled by directly inspecting the workspace at `d:\ai-skills
 - **Database & Migrations:** [`db/schema.sql`](db/schema.sql), [`db/migrations/0002_classification.sql`](db/migrations/0002_classification.sql)
 - **Backend & Frontend Entry Points:** [`worker.js`](worker.js), [`website/src/App.tsx`](website/src/App.tsx), [`website/src/types/skill.ts`](website/src/types/skill.ts), [`website/src/lib/categories.ts`](website/src/lib/categories.ts)
 - **Scripts & Tests:** [`scripts/test-classification.mjs`](scripts/test-classification.mjs), [`scripts/test-local-d1.mjs`](scripts/test-local-d1.mjs), plus directory listings of `scripts/`, `website/src/`, `data/`, `inbox/`, `templates/`, `.agents/skills/`
-- **Git State (`2026-12-02`):**
-  - **Active Remediation Worktree (`D:\ai-skills-index-remediation`):** Branch `feat/catalogue-remediation` based on `377debf` (pre-premium-UI overhaul). Primary worktree (`D:\ai-skills-index`, `feat/premium-ui-redesign`) preserved untouched.
-  - **Transferred & Hardened:** `0027`–`0030` (historical records), hardened `0031_repair_stale_fts_targeted.sql` (`616` unique IDs, `1,232` statements, `maxStmtBytes=694`, `totalBytes=501,038`), Batch 1A–1D scripts/tests, `worker.js`, `batch-12.json`, minimal `'Other'` filter in `ExplorePage.tsx`, and `docs/audit/*` (`db/pre-0027-snapshot.json` excluded).
-  - **Local Verification (`2026-12-02`, Wrangler `4.170.0`):** `test-github-sync.mjs`, `test-classification.mjs`, `validate-pilot.mjs`, `test-search.mjs`, all 5 hardened FTS cases, and backup parser + disposable DB recovery tests **PASSED** locally.
-  - **Production Status:** **NOT EXECUTED** (`skillatlas-db` still has `616` stale FTS rows + `1` duplicate `wshobson-agents`).
-  - **Next Approval Required:** Approve committing `feat/catalogue-remediation` and executing pre-migration `skills_fts` JSON backup + `0031_repair_stale_fts_targeted.sql` against `skillatlas-db`.
+- **Git & Production State (`2026-12-03`):**
+  - **Canonical Repository (`D:\ai-skills-index`):** Branch `feat/premium-ui-redesign` (integrated `feat/catalogue-remediation`, `0027`–`0031`, Batch 1A–1D scripts/tests, FTS backup/recovery tools, two-phase D1 search optimization + edge caching in `worker.js`, `test-search-equivalence.mjs`, and canonical snapshot `data/catalogue/skills.json` + Scout sync scripts). Temporary worktrees (`ai-skills-index-remediation`, `ai-skills-index-deploy`) removed after integration.
+  - **Production Migration `0031_repair_stale_fts_targeted.sql`:** **EXECUTED AND VERIFIED** against `skillatlas-db` (`616` stale FTS IDs and `wshobson-agents` duplicate repaired; pre-0031 FTS backup and 10 recovery SQL chunks preserved in `.wrangler/backups/`).
+  - **Production Worker:** Version `0309f921-52d3-4f5f-aff7-64259dbc87fb` (from `9ac2a8f`) deployed at `https://skillatlas.apondas007890.workers.dev`. Note: local `worker.js` also includes the `not_applicable` agent-compatibility filter not yet re-deployed.
+  - **Scout Sync:** Canonical snapshot `data/catalogue/skills.json` (`skillatlas.catalogue.v1`, `4,541` skills) is synced to `D:\skillatlas-scout\data\catalogue\skills.json` with matching SHA-256 so Scout runs offline without querying D1.
 
 ---
 
